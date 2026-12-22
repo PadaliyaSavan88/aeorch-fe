@@ -97,7 +97,7 @@ function ScanFlow() {
         <div style={{ width: '100%' }}>
           {(stage === 'input' || stage === 'discovering') && (
             <div style={{ ...card, textAlign: 'center' }}>
-              <div style={iconBox('#3CD07022')}>
+              <div style={iconBox('color-mix(in srgb, var(--action) 13%, transparent)')}>
                 <Search className="w-6 h-6" style={{ color: SITE_ACCENT }} />
               </div>
               <h1 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px', letterSpacing: '-0.01em' }}>Scan your website</h1>
@@ -106,7 +106,7 @@ function ScanFlow() {
               </p>
 
               {error && (
-                <div style={{ marginBottom: 20, padding: '12px 14px', borderRadius: 8, background: '#E0533C1a', border: '1px solid #E0533C55', fontSize: 13, color: '#E0533C', textAlign: 'left' }}>
+                <div style={{ marginBottom: 20, padding: '12px 14px', borderRadius: 8, background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', fontSize: 13, color: 'var(--bad)', textAlign: 'left' }}>
                   {error}
                 </div>
               )}
@@ -120,14 +120,14 @@ function ScanFlow() {
                   placeholder="yourwebsite.com"
                   required
                   disabled={stage === 'discovering'}
-                  className="focus:!border-[#3CD070] focus:!outline-none"
+                  className="focus:!border-action focus:!outline-none"
                   style={{ width: '100%', boxSizing: 'border-box', background: theme.bg, border: `1px solid ${theme.border}`, borderRadius: 8, padding: '14px 16px', fontSize: 15, color: theme.textPrimary, fontFamily: 'inherit' }}
                 />
                 <button
                   type="submit"
                   disabled={stage === 'discovering'}
                   className="flex items-center justify-center gap-2"
-                  style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '14px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: stage === 'discovering' ? 'default' : 'pointer', opacity: stage === 'discovering' ? 0.7 : 1, fontFamily: 'inherit' }}
+                  style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '14px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: stage === 'discovering' ? 'default' : 'pointer', opacity: stage === 'discovering' ? 0.7 : 1, fontFamily: 'inherit' }}
                   onMouseEnter={e => stage !== 'discovering' && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
                   onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
                 >
@@ -145,8 +145,8 @@ function ScanFlow() {
 
           {stage === 'confirm' && discover && (
             <div style={card}>
-              <div style={iconBox('#D99E3222')}>
-                <AlertTriangle className="w-6 h-6" style={{ color: '#D99E32' }} />
+              <div style={iconBox('var(--warn-soft)')}>
+                <AlertTriangle className="w-6 h-6" style={{ color: 'var(--warn)' }} />
               </div>
               <h2 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 16px', textAlign: 'center' }}>Credit limit reached</h2>
 
@@ -175,7 +175,7 @@ function ScanFlow() {
                 <button
                   onClick={() => startScan(true)}
                   className="flex items-center justify-center gap-2"
-                  style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
+                  style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
                   onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
                   onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
                 >
@@ -184,7 +184,7 @@ function ScanFlow() {
                 </button>
                 <button
                   onClick={() => setStage('input')}
-                  className="transition-colors hover:!border-[#3CD070]"
+                  className="transition-colors hover:!border-action"
                   style={{ border: `1px solid ${theme.border}`, background: 'none', color: theme.textPrimary, padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
                 >
                   Cancel
@@ -202,7 +202,7 @@ function ScanFlow() {
 
           {(stage === 'queued' || stage === 'polling') && (
             <div style={{ ...card, textAlign: 'center' }}>
-              <div className="animate-pulse" style={iconBox('#3CD07022')}>
+              <div className="animate-pulse" style={iconBox('color-mix(in srgb, var(--action) 13%, transparent)')}>
                 <Search className="w-6 h-6" style={{ color: SITE_ACCENT }} />
               </div>
               <h2 style={{ fontSize: 19, fontWeight: 700, margin: '0 0 8px' }}>Scanning your website…</h2>

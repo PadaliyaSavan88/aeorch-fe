@@ -62,7 +62,7 @@ export default function FreeToolBody() {
       ? `${blockedBots.length} of ${result.botAccess.length} AI bots blocked: ${blockedBots.map(b => b.engine).join(', ')}`
       : `All ${result.botAccess.length} checked AI bots allowed`
     : '';
-  const summaryColor = blockedBots.length > 0 ? '#E0533C' : '#3CD070';
+  const summaryColor = blockedBots.length > 0 ? 'var(--bad)' : 'var(--action)';
 
   const aiPluginJsonText = result?.generatedAiPluginJson ? JSON.stringify(result.generatedAiPluginJson, null, 2) : '';
   const filesToGenerate = result
@@ -89,7 +89,7 @@ export default function FreeToolBody() {
   return (
     <>
       <section style={{ maxWidth: 680, margin: '0 auto', padding: '80px 24px 20px', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: '#D99E32', background: '#D99E3226', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
+        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--warn)', background: 'var(--warn-soft)', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
           Free · no login
         </div>
         <h1 style={{ fontSize: 38, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 14px' }}>llms.txt generator</h1>
@@ -105,13 +105,13 @@ export default function FreeToolBody() {
             onChange={e => setUrl(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') runCheck(); }}
             placeholder="https://youragency.com"
-            className="focus:!border-[#3CD070] focus:!outline-none"
+            className="focus:!border-action focus:!outline-none"
             style={{ flex: 1, minWidth: 220, background: theme.card, border: `1px solid ${theme.border}`, borderRadius: 8, padding: '14px 16px', fontSize: 15, color: theme.textPrimary, fontFamily: 'ui-monospace,monospace', transition: 'border-color 150ms ease' }}
           />
           <button
             onClick={runCheck}
             disabled={checking || !url.trim()}
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '14px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: checking ? 'default' : 'pointer', opacity: checking || !url.trim() ? 0.7 : 1 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '14px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: checking ? 'default' : 'pointer', opacity: checking || !url.trim() ? 0.7 : 1 }}
             onMouseEnter={e => !checking && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
           >
@@ -120,7 +120,7 @@ export default function FreeToolBody() {
         </div>
 
         {error && (
-          <div style={{ marginTop: 16, padding: '12px 14px', borderRadius: 8, background: '#E0533C1a', border: '1px solid #E0533C55', fontSize: 13.5, color: '#E0533C' }}>
+          <div style={{ marginTop: 16, padding: '12px 14px', borderRadius: 8, background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', fontSize: 13.5, color: 'var(--bad)' }}>
             {error}
           </div>
         )}
@@ -135,7 +135,7 @@ export default function FreeToolBody() {
               <button
                 onClick={runCheck}
                 disabled={checking}
-                className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070]"
+                className="transition-colors hover:!border-action hover:!text-action"
                 style={{ background: 'none', border: `1px solid ${theme.border}`, padding: '6px 14px', borderRadius: 6, fontSize: 12, fontWeight: 600, color: theme.textSecondary, cursor: checking ? 'default' : 'pointer' }}
               >
                 Regenerate check
@@ -143,7 +143,7 @@ export default function FreeToolBody() {
             </div>
 
             {filesToGenerate.length === 0 ? (
-              <div style={{ padding: 24, textAlign: 'center', fontSize: 13.5, color: '#3CD070', fontWeight: 500 }}>
+              <div style={{ padding: 24, textAlign: 'center', fontSize: 13.5, color: 'var(--action)', fontWeight: 500 }}>
                 ✓ llms.txt and ai-plugin.json are already present — nothing to generate.
               </div>
             ) : (
@@ -174,7 +174,7 @@ export default function FreeToolBody() {
                   <button onClick={download} className="transition-opacity hover:!opacity-85" style={{ background: theme.textPrimary, color: theme.bg, border: 'none', padding: '10px 18px', borderRadius: 7, fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
                     Download files
                   </button>
-                  <button onClick={copy} className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070]" style={{ background: 'none', border: `1px solid ${theme.border}`, padding: '10px 18px', borderRadius: 7, fontWeight: 600, fontSize: 13, color: theme.textPrimary, cursor: 'pointer' }}>
+                  <button onClick={copy} className="transition-colors hover:!border-action hover:!text-action" style={{ background: 'none', border: `1px solid ${theme.border}`, padding: '10px 18px', borderRadius: 7, fontWeight: 600, fontSize: 13, color: theme.textPrimary, cursor: 'pointer' }}>
                     Copy to clipboard
                   </button>
                 </div>
@@ -185,14 +185,14 @@ export default function FreeToolBody() {
       </section>
 
       <section style={{ maxWidth: 680, margin: '100px auto 0', padding: '32px 24px', background: SITE_CTA_BG, borderRadius: '6px 6px 0 0', textAlign: 'center' }}>
-        <div style={{ color: '#F9F9F8', fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Want the full audit?</div>
-        <p style={{ color: '#D7DED9', fontSize: 14, margin: '0 0 20px' }}>
+        <div style={{ color: 'var(--on-action)', fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Want the full audit?</div>
+        <p style={{ color: 'var(--on-action)', fontSize: 14, margin: '0 0 20px' }}>
           Full scans rank every fix by impact, compare you to competitors, and export white-label for clients.
         </p>
         <Link
           href="/scan"
           className="transition-transform hover:!-translate-y-0.5"
-          style={{ display: 'inline-block', background: '#F9F9F8', color: SITE_CTA_BG, padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
+          style={{ display: 'inline-block', background: 'var(--on-action)', color: SITE_CTA_BG, padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
         >
           Run a full scan
         </Link>
@@ -203,7 +203,7 @@ export default function FreeToolBody() {
         <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 24 }}>
           {STEPS.map((s, i) => (
             <div key={s.title} style={{ textAlign: 'center' }}>
-              <div style={{ width: 30, height: 30, borderRadius: '50%', background: '#3CD07026', color: '#3CD070', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
+              <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'color-mix(in srgb, var(--action) 15%, transparent)', color: 'var(--action)', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
                 {i + 1}
               </div>
               <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 6px' }}>{s.title}</h3>

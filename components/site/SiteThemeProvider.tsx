@@ -20,37 +20,35 @@ export function useSiteTheme(): SiteThemeContextValue {
 }
 
 export default function SiteThemeProvider({ children }: { children: ReactNode }) {
-  const [themeName, setThemeName] = useState<SiteThemeName>('dark');
+  // The inline script in app/layout.tsx has already set data-theme before first paint
+  // (saved choice, then system preference, then light). Read it back rather than guessing.
+  const [themeName, setThemeName] = useState<SiteThemeName>('light');
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') setThemeName(saved);
+    if (document.documentElement.getAttribute('data-theme') === 'dark') setThemeName('dark');
   }, []);
 
   function toggleTheme() {
     setThemeName(prev => {
       const next = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(STORAGE_KEY, next);
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Storage can be unavailable (private mode); the toggle still works for this visit.
+      }
       return next;
     });
   }
 
   const theme = SITE_THEMES[themeName];
 
-  // CSS custom properties so server-rendered content (e.g. MDX post body) can stay theme-reactive
-  // without needing to know the theme at render time.
-  const rootStyle = {
-    '--site-bg': theme.bg,
-    '--site-card': theme.card,
-    '--site-border': theme.border,
-    '--site-text': theme.textPrimary,
-    '--site-text-secondary': theme.textSecondary,
-    '--site-code-bg': `${theme.textSecondary}14`,
+  const rootStyle: CSSProperties = {
     background: theme.bg,
     color: theme.textPrimary,
     minHeight: '100vh',
-    fontFamily: 'var(--font-inter), Roboto, system-ui, sans-serif',
-  } as CSSProperties;
+    fontFamily: 'var(--font-sans)',
+  };
 
   return (
     <SiteThemeContext.Provider value={{ themeName, theme, toggleTheme }}>

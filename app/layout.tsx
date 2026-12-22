@@ -1,13 +1,28 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Schibsted_Grotesk, Spline_Sans_Mono } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 
-const inter = Inter({
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-schibsted',
   display: 'swap',
 });
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-spline',
+  display: 'swap',
+});
+
+/**
+ * Runs before first paint so the page never flashes the wrong theme. Order: the visitor's
+ * saved choice (same localStorage key the toggle has always used), then their system
+ * preference, then light. SiteThemeProvider reads the attribute this sets.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem('aeorch-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
@@ -55,7 +70,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
   icons: {
-    icon: '/favicon.png',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', type: 'image/png', sizes: '48x48' },
+    ],
     apple: '/apple-touch-icon.png',
   },
 };
@@ -75,8 +93,9 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" data-theme="light" className={`${schibsted.variable} ${splineMono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

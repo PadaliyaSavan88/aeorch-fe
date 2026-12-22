@@ -4,24 +4,12 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SiteThemeProvider, { useSiteTheme } from '@/components/site/SiteThemeProvider';
 import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
-
-function Logo() {
-  const { themeName } = useSiteTheme();
-  return (
-    <img
-      src={themeName === 'dark' ? '/logo/icon-dark.png' : '/logo/icon-light.png'}
-      alt="Aeorch"
-      width={26}
-      height={26}
-      style={{ flexShrink: 0, borderRadius: 6 }}
-    />
-  );
-}
+import Logo from '@/components/site/Logo';
 
 const SCAN_STEPS = ['Crawled 84 pages', 'Checked structured data', 'Scored content quality', 'Checked AI citation coverage'];
 
 const nextButtonStyle = {
-  background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '14px 24px', borderRadius: 8,
+  background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '14px 24px', borderRadius: 8,
   fontWeight: 600, fontSize: 15, cursor: 'pointer', width: '100%', fontFamily: 'inherit',
 } as const;
 
@@ -36,12 +24,11 @@ function OnboardingBody() {
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <header style={{ padding: '20px 48px', borderBottom: `1px solid ${theme.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, width: 'fit-content' }}>
-          <Logo />
-          <span style={{ fontSize: 17, fontWeight: 700, color: theme.textPrimary }}>Aeorch</span>
+          <Logo height={26} />
         </Link>
         <button
           onClick={toggleTheme}
-          className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070] focus:outline focus:outline-2 focus:outline-[#3CD070] focus:outline-offset-2"
+          className="transition-colors hover:!border-action hover:!text-action focus:outline focus:outline-2 focus:outline-action focus:outline-offset-2"
           style={{ background: 'none', border: `1px solid ${theme.border}`, color: theme.textSecondary, padding: '7px 12px', borderRadius: 20, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}
         >
           {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
@@ -66,7 +53,7 @@ function OnboardingBody() {
               value={url}
               onChange={e => setUrl(e.target.value)}
               placeholder="https://yourclient.com"
-              className="focus:!border-[#3CD070] focus:!outline-none"
+              className="focus:!border-action focus:!outline-none"
               style={{ width: '100%', boxSizing: 'border-box', background: theme.card, border: `1px solid ${theme.border}`, borderRadius: 8, padding: '14px 16px', fontSize: 15, color: theme.textPrimary, fontFamily: 'ui-monospace,monospace', marginBottom: 20 }}
             />
             <button onClick={next} style={nextButtonStyle} onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)} onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}>
@@ -82,7 +69,7 @@ function OnboardingBody() {
             <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 24 }}>
               {SCAN_STEPS.map(s => (
                 <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0' }}>
-                  <div style={{ width: 18, height: 18, borderRadius: '50%', background: SITE_ACCENT, color: '#121314', fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>✓</div>
+                  <div style={{ width: 18, height: 18, borderRadius: '50%', background: SITE_ACCENT, color: 'var(--on-action)', fontSize: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>✓</div>
                   <span style={{ fontSize: 14 }}>{s}</span>
                 </div>
               ))}
@@ -132,7 +119,7 @@ function OnboardingBody() {
             </div>
             <Link
               href="/signup"
-              style={{ display: 'block', textAlign: 'center', background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+              style={{ display: 'block', textAlign: 'center', background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
               onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
               onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
             >

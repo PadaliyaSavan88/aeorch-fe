@@ -9,7 +9,8 @@ import SiteThemeProvider, { useSiteTheme } from '@/components/site/SiteThemeProv
 import AppShell from '@/components/site/AppShell';
 import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
 
-const BRAND_COLORS = ['#3CD070', '#D99E32', '#E0533C', '#2A4736'];
+// Sample colors an agency can pick for its White-label report. Not Aeorch colors.
+const BRAND_COLORS = ['#0F5566', '#2F4B8A', '#7A3B69', '#191916'];
 
 interface Me {
   id: string;
@@ -223,19 +224,19 @@ function SettingsBody() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, flex: 1, minWidth: 0, width: '100%' }}>
             <div>
               <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Agency name</label>
-              <input disabled={!canManage} value={agencyName} onChange={e => setAgencyName(e.target.value)} className="focus:!border-[#3CD070] focus:!outline-none" style={inputStyle} />
+              <input disabled={!canManage} value={agencyName} onChange={e => setAgencyName(e.target.value)} className="focus:!border-action focus:!outline-none" style={inputStyle} />
             </div>
             <div>
               <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Website</label>
-              <input disabled={!canManage} value={agencyUrl} onChange={e => setAgencyUrl(e.target.value)} className="focus:!border-[#3CD070] focus:!outline-none" style={{ ...inputStyle, fontFamily: 'ui-monospace,monospace' }} />
+              <input disabled={!canManage} value={agencyUrl} onChange={e => setAgencyUrl(e.target.value)} className="focus:!border-action focus:!outline-none" style={{ ...inputStyle, fontFamily: 'ui-monospace,monospace' }} />
             </div>
             {canManage && (
               <div>
-                {profileError && <p style={{ color: '#E0533C', fontSize: 13, margin: '0 0 10px' }}>{profileError}</p>}
+                {profileError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: '0 0 10px' }}>{profileError}</p>}
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: savingProfile ? 'default' : 'pointer', opacity: savingProfile ? 0.7 : 1 }}
+                  style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: savingProfile ? 'default' : 'pointer', opacity: savingProfile ? 0.7 : 1 }}
                   onMouseEnter={e => !savingProfile && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
                   onMouseLeave={e => !savingProfile && (e.currentTarget.style.background = SITE_CTA_BG)}
                 >
@@ -259,15 +260,15 @@ function SettingsBody() {
           <button
             onClick={toggleWhiteLabel}
             disabled={!canManage}
-            className="focus:!outline focus:!outline-2 focus:!outline-[#3CD070] focus:!outline-offset-2"
+            className="focus:!outline focus:!outline-2 focus:!outline-action focus:!outline-offset-2"
             style={{
               width: 44, height: 26, borderRadius: 14, border: 'none', padding: 3, cursor: canManage ? 'pointer' : 'default',
-              background: org.whiteLabel ? '#3CD070' : theme.border, display: 'flex',
+              background: org.whiteLabel ? 'var(--action)' : theme.border, display: 'flex',
               justifyContent: org.whiteLabel ? 'flex-end' : 'flex-start', transition: 'background 150ms ease',
               opacity: canManage ? 1 : 0.6,
             }}
           >
-            <div style={{ width: 20, height: 20, borderRadius: '50%', background: '#F9F9F8' }} />
+            <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--on-action)' }} />
           </button>
         </div>
 
@@ -288,7 +289,7 @@ function SettingsBody() {
               />
             ))}
           </div>
-          {brandingError && <p style={{ color: '#E0533C', fontSize: 13, margin: '10px 0 0' }}>{brandingError}</p>}
+          {brandingError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: '10px 0 0' }}>{brandingError}</p>}
         </div>
       </div>
 
@@ -301,7 +302,7 @@ function SettingsBody() {
           {canManage && (
             <button
               onClick={() => setAddingMember(a => !a)}
-              style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '9px 16px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+              style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '9px 16px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
             >
               + Add member
             </button>
@@ -317,13 +318,13 @@ function SettingsBody() {
               value={newMemberEmail}
               onChange={e => setNewMemberEmail(e.target.value)}
               placeholder="teammate@youragency.com"
-              className="focus:!border-[#3CD070] focus:!outline-none"
+              className="focus:!border-action focus:!outline-none"
               style={{ ...inputStyle, flex: 1, minWidth: 220 }}
             />
             <button
               type="submit"
               disabled={memberSubmitting}
-              style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: memberSubmitting ? 'default' : 'pointer', opacity: memberSubmitting ? 0.7 : 1 }}
+              style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: memberSubmitting ? 'default' : 'pointer', opacity: memberSubmitting ? 0.7 : 1 }}
             >
               {memberSubmitting ? 'Adding…' : 'Add'}
             </button>
@@ -337,7 +338,7 @@ function SettingsBody() {
             <p style={{ fontSize: 11.5, color: theme.textSecondary, margin: 0, width: '100%' }}>
               They need an existing Aeorch account — this adds them, it doesn&apos;t send an email invite yet.
             </p>
-            {memberError && <p style={{ color: '#E0533C', fontSize: 13, margin: 0, width: '100%' }}>{memberError}</p>}
+            {memberError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: 0, width: '100%' }}>{memberError}</p>}
           </form>
         )}
 
@@ -367,7 +368,7 @@ function SettingsBody() {
                 <button
                   onClick={() => handleRemoveMember(m._id)}
                   disabled={memberActionId === m._id}
-                  className="transition-colors hover:!text-[#E0533C]"
+                  className="transition-colors hover:!text-[var(--bad)]"
                   style={{ background: 'none', border: 'none', color: theme.textSecondary, fontSize: 12, cursor: 'pointer', padding: 4 }}
                 >
                   Remove

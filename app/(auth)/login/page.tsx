@@ -8,21 +8,9 @@ import { authApi } from '@/lib/api';
 import { saveTokens } from '@/lib/auth';
 import SiteThemeProvider, { useSiteTheme } from '@/components/site/SiteThemeProvider';
 import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
+import Logo from '@/components/site/Logo';
 
 const GOOGLE_AUTH_URL = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
-
-function Logo() {
-  const { themeName } = useSiteTheme();
-  return (
-    <img
-      src={themeName === 'dark' ? '/logo/icon-dark.png' : '/logo/icon-light.png'}
-      alt="Aeorch"
-      width={26}
-      height={26}
-      style={{ flexShrink: 0, borderRadius: 6 }}
-    />
-  );
-}
 
 function LoginForm() {
   const { theme, themeName, toggleTheme } = useSiteTheme();
@@ -58,12 +46,11 @@ function LoginForm() {
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <header style={{ padding: '20px 48px', borderBottom: `1px solid ${theme.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, width: 'fit-content' }}>
-          <Logo />
-          <span style={{ fontSize: 17, fontWeight: 700, color: theme.textPrimary }}>Aeorch</span>
+          <Logo height={26} />
         </Link>
         <button
           onClick={toggleTheme}
-          className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070] focus:outline focus:outline-2 focus:outline-[#3CD070] focus:outline-offset-2"
+          className="transition-colors hover:!border-action hover:!text-action focus:outline focus:outline-2 focus:outline-action focus:outline-offset-2"
           style={{ background: 'none', border: `1px solid ${theme.border}`, color: theme.textSecondary, padding: '7px 12px', borderRadius: 20, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}
         >
           {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
@@ -75,7 +62,7 @@ function LoginForm() {
         <p style={{ fontSize: 14, color: theme.textSecondary, margin: '0 0 32px' }}>Welcome back, pick up where you left off.</p>
 
         {error && (
-          <div style={{ marginBottom: 20, padding: '12px 14px', borderRadius: 8, background: '#E0533C1a', border: '1px solid #E0533C55', fontSize: 13.5, color: '#E0533C' }}>
+          <div style={{ marginBottom: 20, padding: '12px 14px', borderRadius: 8, background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', fontSize: 13.5, color: 'var(--bad)' }}>
             {error}
           </div>
         )}
@@ -89,7 +76,7 @@ function LoginForm() {
             placeholder="you@youragency.com"
             required
             autoComplete="email"
-            className="focus:!border-[#3CD070] focus:!outline-none"
+            className="focus:!border-action focus:!outline-none"
             style={inputStyle}
           />
 
@@ -102,7 +89,7 @@ function LoginForm() {
               placeholder="••••••••"
               required
               autoComplete="current-password"
-              className="focus:!border-[#3CD070] focus:!outline-none"
+              className="focus:!border-action focus:!outline-none"
               style={{ ...inputStyle, marginBottom: 24, paddingRight: 40 }}
             />
             <button
@@ -118,7 +105,7 @@ function LoginForm() {
             type="submit"
             disabled={loading}
             style={{
-              display: 'block', width: '100%', textAlign: 'center', background: SITE_CTA_BG, color: '#F9F9F8',
+              display: 'block', width: '100%', textAlign: 'center', background: SITE_CTA_BG, color: 'var(--on-action)',
               padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, marginBottom: 20,
               border: 'none', cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'inherit',
             }}
@@ -137,7 +124,7 @@ function LoginForm() {
 
         <a
           href={GOOGLE_AUTH_URL}
-          className="transition-colors hover:!border-[#3CD070]"
+          className="transition-colors hover:!border-action"
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: '100%', boxSizing: 'border-box',
             border: `1px solid ${theme.border}`, borderRadius: 8, padding: '12px 14px', fontSize: 14, fontWeight: 600,

@@ -1,5 +1,8 @@
 import type { Config } from 'tailwindcss';
 
+/** Every color, radius and font reads the design tokens in app/globals.css, so it follows the theme. */
+const token = (name: string) => `var(--${name})`;
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,35 +12,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        },
-        navy: {
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
-        },
-        cyan: {
-          400: '#22d3ee',
-          500: '#06b6d4',
-          600: '#0891b2',
-        },
+        surface: { DEFAULT: token('surface'), raised: token('surface-raised'), sunken: token('surface-sunken') },
+        line: { DEFAULT: token('line'), strong: token('line-strong') },
+        ink: { DEFAULT: token('ink'), muted: token('ink-muted') },
+        highlight: { DEFAULT: token('highlight'), soft: token('highlight-soft') },
+        'on-highlight': token('on-highlight'),
+        action: token('action'),
+        'on-action': token('on-action'),
+        score: { DEFAULT: token('score'), track: token('score-track') },
+        good: { DEFAULT: token('good'), soft: token('good-soft') },
+        warn: { DEFAULT: token('warn'), soft: token('warn-soft') },
+        bad: { DEFAULT: token('bad'), soft: token('bad-soft') },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: [token('font-sans')],
+        mono: [token('font-mono')],
       },
-      backgroundImage: {
-        'gradient-brand': 'linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0891b2 100%)',
-        'gradient-hero':  'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #164e63 100%)',
+      borderRadius: {
+        sm: token('radius-sm'),
+        md: token('radius-md'),
+        lg: token('radius-lg'),
+      },
+      boxShadow: {
+        hover: token('shadow-hover'),
+        focus: token('focus-ring'),
+      },
+      maxWidth: {
+        content: token('content-max'),
+        prose: token('prose-max'),
+      },
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0, 0, 0.2, 1)',
+      },
+      transitionDuration: {
+        DEFAULT: '150ms',
       },
     },
   },

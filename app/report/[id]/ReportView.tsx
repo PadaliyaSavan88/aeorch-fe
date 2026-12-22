@@ -95,14 +95,14 @@ interface ReportData {
 
 // ─── Severity / score colors (fixed hex, matching the rest of the redesign) ────
 
-const SEVERITY_COLOR: Record<Issue['severity'], string> = { high: '#E0533C', medium: '#D99E32', low: '#3CD070' };
-const EFFORT_COLOR: Record<TopIssue['effort'], string> = { easy: '#3CD070', medium: '#D99E32', hard: '#E0533C' };
+const SEVERITY_COLOR: Record<Issue['severity'], string> = { high: 'var(--bad)', medium: 'var(--warn)', low: 'var(--good)' };
+const EFFORT_COLOR: Record<TopIssue['effort'], string> = { easy: 'var(--good)', medium: 'var(--warn)', hard: 'var(--bad)' };
 const EFFORT_LABEL: Record<TopIssue['effort'], string> = { easy: 'Quick fix', medium: 'Moderate fix', hard: 'Heavier fix' };
 
 function scoreColor(score: number) {
-  if (score >= 80) return { ring: '#3CD070', label: 'Good' };
-  if (score >= 50) return { ring: '#D99E32', label: 'Needs Work' };
-  return { ring: '#E0533C', label: 'Poor' };
+  if (score >= 80) return { ring: 'var(--score)', label: 'Good' };
+  if (score >= 50) return { ring: 'var(--score)', label: 'Needs work' };
+  return { ring: 'var(--score)', label: 'Poor' };
 }
 
 // ─── Score Gauge ──────────────────────────────────────────────────────────────
@@ -144,7 +144,7 @@ function StatCard({ label, value, sub, color, delta }: { label: string; value: s
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 4 }}>
         <span style={{ fontSize: 28, fontWeight: 700, color: color ?? theme.textPrimary }}>{value}</span>
         {delta !== undefined && delta !== 0 && (
-          <span style={{ fontSize: 12.5, fontWeight: 600, color: delta > 0 ? '#3CD070' : '#E0533C' }}>
+          <span style={{ fontSize: 12.5, fontWeight: 600, color: delta > 0 ? 'var(--action)' : 'var(--bad)' }}>
             {delta > 0 ? '▲' : '▼'} {delta > 0 ? '+' : ''}{delta}
           </span>
         )}
@@ -174,14 +174,14 @@ function ScoreSparkline({ scores }: { scores: number[] }) {
       <polyline
         points={points.join(' ')}
         fill="none"
-        stroke={lastUp ? '#3CD070' : '#E0533C'}
+        stroke={lastUp ? 'var(--action)' : 'var(--bad)'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {points.map((p, i) => {
         const [x, y] = p.split(',');
-        return <circle key={i} cx={x} cy={y} r={i === points.length - 1 ? 3 : 2} fill={theme.card} stroke={lastUp ? '#3CD070' : '#E0533C'} strokeWidth={1.5} />;
+        return <circle key={i} cx={x} cy={y} r={i === points.length - 1 ? 3 : 2} fill={theme.card} stroke={lastUp ? 'var(--action)' : 'var(--bad)'} strokeWidth={1.5} />;
       })}
     </svg>
   );
@@ -192,7 +192,7 @@ function ScoreSparkline({ scores }: { scores: number[] }) {
 function SeverityBadge({ severity }: { severity: Issue['severity'] }) {
   const c = SEVERITY_COLOR[severity];
   return (
-    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `${c}22`, color: c, textTransform: 'capitalize' }}>
+    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `color-mix(in srgb, ${c} 13%, transparent)`, color: c, textTransform: 'capitalize' }}>
       {severity}
     </span>
   );
@@ -201,7 +201,7 @@ function SeverityBadge({ severity }: { severity: Issue['severity'] }) {
 function EffortBadge({ effort }: { effort: TopIssue['effort'] }) {
   const c = EFFORT_COLOR[effort];
   return (
-    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `${c}22`, color: c }}>
+    <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `color-mix(in srgb, ${c} 13%, transparent)`, color: c }}>
       {EFFORT_LABEL[effort]}
     </span>
   );
@@ -210,7 +210,7 @@ function EffortBadge({ effort }: { effort: TopIssue['effort'] }) {
 // ─── Top Priority Fixes ───────────────────────────────────────────────────────
 
 const dimensionLabel: Record<TopIssue['dimension'], string> = {
-  seo: 'SEO', aeo: 'AEO', geo: 'GEO', authority: 'Authority', aiCompatibility: 'AI Compat.',
+  seo: 'SEO', aeo: 'AEO', geo: 'GEO', aiCompatibility: 'AI compat.', authority: 'Authority',
 };
 
 function PriorityFixCard({ rank, issue }: { rank: number; issue: TopIssue }) {
@@ -221,7 +221,7 @@ function PriorityFixCard({ rank, issue }: { rank: number; issue: TopIssue }) {
   return (
     <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 20 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-        <div style={{ width: 26, height: 26, borderRadius: '50%', background: ring, color: '#fff', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ width: 26, height: 26, borderRadius: '50%', background: ring, color: 'var(--on-action)', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {rank}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -236,7 +236,7 @@ function PriorityFixCard({ rank, issue }: { rank: number; issue: TopIssue }) {
             {issue.samplePages.length > 0 ? (
               <button
                 onClick={() => setOpen(o => !o)}
-                className="transition-colors hover:!text-[#5ddb8c]"
+                className="transition-colors hover:!text-[var(--action)]"
                 style={{ fontSize: 12, fontWeight: 600, color: SITE_ACCENT, display: 'flex', alignItems: 'center', gap: 4, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
               >
                 Affects {issue.pagesAffected} page{issue.pagesAffected !== 1 ? 's' : ''}
@@ -249,7 +249,7 @@ function PriorityFixCard({ rank, issue }: { rank: number; issue: TopIssue }) {
               <ul style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4, padding: 0, listStyle: 'none' }}>
                 {issue.samplePages.map((p, i) => (
                   <li key={i}>
-                    <a href={p} target="_blank" rel="noopener noreferrer" className="transition-colors hover:!text-[#3CD070]" style={{ fontSize: 12, color: theme.textSecondary, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <a href={p} target="_blank" rel="noopener noreferrer" className="transition-colors hover:!text-action" style={{ fontSize: 12, color: theme.textSecondary, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {p}
                     </a>
                   </li>
@@ -270,7 +270,7 @@ function TopIssuesSection({ topIssues }: { topIssues: TopIssue[] }) {
   const { theme } = useSiteTheme();
   if (topIssues.length === 0) {
     return (
-      <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 24, display: 'flex', alignItems: 'center', gap: 8, color: '#3CD070', fontSize: 14, fontWeight: 500 }}>
+      <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 24, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--action)', fontSize: 14, fontWeight: 500 }}>
         <CheckCircle2 className="w-4 h-4" /> No issues found — this site is in great shape.
       </div>
     );
@@ -340,7 +340,7 @@ function CitationTeaser({ url }: { url: string }) {
         </p>
         <Link
           href={`/agency/citations?siteId=${state.siteId}`}
-          className="transition-colors hover:!text-[#5ddb8c]"
+          className="transition-colors hover:!text-[var(--action)]"
           style={{ fontSize: 13, fontWeight: 600, color: SITE_ACCENT }}
         >
           View citation checks →
@@ -357,7 +357,7 @@ function CitationTeaser({ url }: { url: string }) {
       </p>
       <Link
         href="/agency"
-        className="transition-colors hover:!text-[#5ddb8c]"
+        className="transition-colors hover:!text-[var(--action)]"
         style={{ fontSize: 13, fontWeight: 600, color: SITE_ACCENT }}
       >
         {state.kind === 'no-org' ? 'Set up an agency workspace →' : 'Add this site to track it →'}
@@ -378,11 +378,11 @@ function IssueGroup({ severity, issues }: { severity: Issue['severity']; issues:
     <div style={{ borderRadius: 8, border: `1px solid ${theme.border}`, overflow: 'hidden', marginBottom: 8 }}>
       <button
         onClick={() => setOpen(o => !o)}
-        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: `${c}14`, textAlign: 'left', border: 'none', cursor: 'pointer' }}
+        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: `color-mix(in srgb, ${c} 8%, transparent)`, textAlign: 'left', border: 'none', cursor: 'pointer' }}
       >
         <span style={{ width: 8, height: 8, borderRadius: '50%', background: c, flexShrink: 0 }} />
         <span style={{ fontSize: 13, fontWeight: 600, color: c, textTransform: 'capitalize', flex: 1 }}>{severity} severity</span>
-        <span style={{ color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 8px', borderRadius: 20, background: c }}>{issues.length}</span>
+        <span style={{ color: 'var(--surface)', fontSize: 11, fontWeight: 700, padding: '1px 8px', borderRadius: 20, background: c }}>{issues.length}</span>
         {open ? <ChevronUp className="w-4 h-4" style={{ color: theme.textSecondary }} /> : <ChevronDown className="w-4 h-4" style={{ color: theme.textSecondary }} />}
       </button>
       {open && (
@@ -404,7 +404,7 @@ function IssueGroup({ severity, issues }: { severity: Issue['severity']; issues:
                   <td style={{ padding: '10px 14px', color: theme.textSecondary }}>{issue.recommendation ?? '—'}</td>
                   <td style={{ padding: '10px 14px', fontSize: 12, color: theme.textSecondary, maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {issue.page
-                      ? <a href={issue.page} target="_blank" rel="noopener noreferrer" className="transition-colors hover:!text-[#3CD070]" style={{ color: theme.textSecondary, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{issue.page}</a>
+                      ? <a href={issue.page} target="_blank" rel="noopener noreferrer" className="transition-colors hover:!text-action" style={{ color: theme.textSecondary, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{issue.page}</a>
                       : '—'}
                   </td>
                 </tr>
@@ -420,7 +420,7 @@ function IssueGroup({ severity, issues }: { severity: Issue['severity']; issues:
 function IssuePanel({ issues }: { issues: Issue[] }) {
   if (issues.length === 0) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '16px 0', color: '#3CD070', fontSize: 13, fontWeight: 500 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '16px 0', color: 'var(--action)', fontSize: 13, fontWeight: 500 }}>
         <CheckCircle2 className="w-4 h-4" /> No issues found on this dimension
       </div>
     );
@@ -443,8 +443,8 @@ const dimensionMeta: Record<string, { label: string; Icon: React.ComponentType<{
   seo: { label: 'SEO — Search Engine Optimisation', Icon: Search },
   aeo: { label: 'AEO — Answer Engine Optimisation', Icon: BookOpen },
   geo: { label: 'GEO — Generative Engine Optimisation', Icon: Cpu },
+  aiCompatibility: { label: 'AI compatibility', Icon: Bot },
   authority: { label: 'Authority & Trust', Icon: ShieldCheck },
-  aiCompatibility: { label: 'AI Compatibility', Icon: Bot },
 };
 
 function DimensionCard({ name, data }: { name: string; data: DimensionResult }) {
@@ -460,7 +460,7 @@ function DimensionCard({ name, data }: { name: string; data: DimensionResult }) 
     <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, overflow: 'hidden' }}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="transition-colors hover:![background:#ffffff08]"
+        className="transition-colors hover:!bg-surface-sunken"
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 14, padding: '14px 18px', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
       >
         <div style={{ width: 34, height: 34, borderRadius: 8, background: theme.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -472,8 +472,8 @@ function DimensionCard({ name, data }: { name: string; data: DimensionResult }) 
             <span style={{ fontSize: 11, color: theme.textSecondary }}>{data.totalChecks} checks</span>
             {highCount > 0 && <span style={{ fontSize: 11, fontWeight: 600, color: SEVERITY_COLOR.high }}>{highCount} high</span>}
             {medCount > 0 && <span style={{ fontSize: 11, fontWeight: 600, color: SEVERITY_COLOR.medium }}>{medCount} medium</span>}
-            {lowCount > 0 && <span style={{ fontSize: 11, fontWeight: 600, color: '#3CD070' }}>{lowCount} low</span>}
-            {data.issues.length === 0 && <span style={{ fontSize: 11, fontWeight: 600, color: '#3CD070' }}>All clear</span>}
+            {lowCount > 0 && <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--action)' }}>{lowCount} low</span>}
+            {data.issues.length === 0 && <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--action)' }}>All clear</span>}
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
@@ -497,7 +497,7 @@ function BotGrid({ botAccess }: { botAccess: BotAccessResult[] }) {
   const { theme } = useSiteTheme();
   if (!botAccess?.length) return null;
 
-  const statusColor = { allowed: '#3CD070', blocked: '#E0533C', unspecified: theme.textSecondary };
+  const statusColor = { allowed: 'var(--good)', blocked: 'var(--bad)', unspecified: theme.textSecondary };
   const StatusIcon = ({ status }: { status: BotAccessResult['status'] }) => {
     if (status === 'allowed') return <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />;
     if (status === 'blocked') return <XCircle className="w-3.5 h-3.5 flex-shrink-0" />;
@@ -509,7 +509,7 @@ function BotGrid({ botAccess }: { botAccess: BotAccessResult[] }) {
       {botAccess.map((b, i) => {
         const c = statusColor[b.status];
         return (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, fontSize: 12, fontWeight: 500, background: `${c}14`, border: `1px solid ${c}33`, color: c }}>
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, fontSize: 12, fontWeight: 500, background: `color-mix(in srgb, ${c} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${c} 20%, transparent)`, color: c }}>
             <StatusIcon status={b.status} />
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{b.engine}</div>
@@ -528,9 +528,9 @@ function FileStatusRow({ has, name }: { has: boolean; name: string }) {
   const { theme } = useSiteTheme();
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderBottom: `1px solid ${theme.border}` }}>
-      {has ? <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: '#3CD070' }} /> : <XCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#E0533C' }} />}
+      {has ? <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--action)' }} /> : <XCircle className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--bad)' }} />}
       <code style={{ fontSize: 13.5, flex: 1 }}>{name}</code>
-      <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, color: has ? '#3CD070' : '#E0533C', background: has ? '#3CD07022' : '#E0533C22' }}>
+      <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, color: has ? 'var(--action)' : 'var(--bad)', background: has ? 'color-mix(in srgb, var(--action) 13%, transparent)' : 'var(--bad-soft)' }}>
         {has ? 'Found' : 'Missing'}
       </span>
     </div>
@@ -564,8 +564,8 @@ function GeneratedFile({ title, content, filename, description }: { title: strin
       {open && (
         <div style={{ borderTop: `1px solid ${theme.border}`, padding: '10px 18px 18px' }}>
           <p style={{ fontSize: 11.5, color: theme.textSecondary, margin: '0 0 10px' }}>{description ?? 'Add this file to the root of your web server to improve AI engine discoverability.'}</p>
-          <pre style={{ fontSize: 11.5, color: '#e2e8f0', background: '#1e293b', borderRadius: 8, padding: 14, overflowX: 'auto', maxHeight: 280, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{content}</pre>
-          <button onClick={download} style={{ marginTop: 10, background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '8px 16px', borderRadius: 6, fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>
+          <pre style={{ fontSize: 11.5, color: 'var(--ink)', background: 'var(--surface-sunken)', fontFamily: 'var(--font-mono)', borderRadius: 8, padding: 14, overflowX: 'auto', maxHeight: 280, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{content}</pre>
+          <button onClick={download} style={{ marginTop: 10, background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '8px 16px', borderRadius: 6, fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>
             Download {filename}
           </button>
         </div>
@@ -583,7 +583,7 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
     <div style={{ marginBottom: 32 }}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="transition-colors hover:!text-[#3CD070]"
+        className="transition-colors hover:!text-action"
         style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left', marginBottom: 14, background: 'none', border: 'none', cursor: 'pointer', color: theme.textPrimary }}
       >
         <h2 style={{ fontSize: 15, fontWeight: 700, flex: 1, margin: 0 }}>{title}</h2>
@@ -651,10 +651,10 @@ function ReportBody({ id }: { id: string }) {
     return (
       <AppShell maxWidth={420}>
         <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 32, textAlign: 'center' }}>
-          <XCircle className="w-10 h-10 mx-auto mb-4" style={{ color: '#E0533C' }} />
+          <XCircle className="w-10 h-10 mx-auto mb-4" style={{ color: 'var(--bad)' }} />
           <h2 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 8px' }}>Could not load report</h2>
           <p style={{ color: theme.textSecondary, fontSize: 13.5, margin: '0 0 20px' }}>{error ?? 'Report not found.'}</p>
-          <Link href="/dashboard" style={{ display: 'block', textAlign: 'center', background: '#2A4736', color: '#F9F9F8', padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}>
+          <Link href="/dashboard" style={{ display: 'block', textAlign: 'center', background: 'var(--action)', color: 'var(--on-action)', padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}>
             ← Back to Dashboard
           </Link>
         </div>
@@ -668,7 +668,7 @@ function ReportBody({ id }: { id: string }) {
         <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 32, textAlign: 'center' }}>
           <h2 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 8px' }}>{data.status === 'failed' ? 'Scan failed' : 'Report not ready yet'}</h2>
           <p style={{ color: theme.textSecondary, fontSize: 13.5, margin: '0 0 20px', textTransform: 'capitalize' }}>Status: {data.status}</p>
-          <Link href="/dashboard" style={{ display: 'block', textAlign: 'center', background: '#2A4736', color: '#F9F9F8', padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}>
+          <Link href="/dashboard" style={{ display: 'block', textAlign: 'center', background: 'var(--action)', color: 'var(--on-action)', padding: '12px 24px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}>
             ← Back to Dashboard
           </Link>
         </div>
@@ -689,8 +689,8 @@ function ReportBody({ id }: { id: string }) {
   const blockedCount = (aiMeta?.botAccess ?? []).filter(b => b.status === 'blocked').length;
   const totalBots = (aiMeta?.botAccess ?? []).length;
 
-  const dimensions = ['seo', 'aeo', 'geo', 'authority', 'aiCompatibility'] as const;
-  const gaugeLabels: Record<string, string> = { seo: 'SEO', aeo: 'AEO', geo: 'GEO', authority: 'Authority', aiCompatibility: 'AI Compat.' };
+  const dimensions = ['seo', 'aeo', 'geo', 'aiCompatibility', 'authority'] as const;
+  const gaugeLabels: Record<string, string> = { seo: 'SEO', aeo: 'AEO', geo: 'GEO', aiCompatibility: 'AI compat.', authority: 'Authority' };
 
   const generatedLlmTxt = aiMeta?.generatedLlmTxt;
   const generatedAiPlugin = aiMeta?.generatedAiPluginJson
@@ -711,10 +711,10 @@ function ReportBody({ id }: { id: string }) {
           </p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <Link href="/agency/competitors" className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070]" style={{ border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: '10px 16px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>
+          <Link href="/agency/competitors" className="transition-colors hover:!border-action hover:!text-action" style={{ border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: '10px 16px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>
             Compare competitors
           </Link>
-          <Link href={`/agency/export?scanId=${_id}`} style={{ background: '#2A4736', color: '#F9F9F8', padding: '10px 16px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>
+          <Link href={`/agency/export?scanId=${_id}`} style={{ background: 'var(--action)', color: 'var(--on-action)', padding: '10px 16px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>
             Export PDF
           </Link>
         </div>
@@ -730,7 +730,7 @@ function ReportBody({ id }: { id: string }) {
           delta={priorScores.length > 0 ? finalScore - priorScores[priorScores.length - 1] : undefined}
         />
         <StatCard label="Pages Scanned" value={pagesAnalysed} sub={coverage ? `${coverage.discovered} found · ${coverage.failed} failed` : undefined} />
-        <StatCard label="AI Bots Blocked" value={blockedCount} sub={totalBots ? `of ${totalBots} checked` : undefined} color={blockedCount > 0 ? '#E0533C' : '#3CD070'} />
+        <StatCard label="AI Bots Blocked" value={blockedCount} sub={totalBots ? `of ${totalBots} checked` : undefined} color={blockedCount > 0 ? 'var(--bad)' : 'var(--action)'} />
         <StatCard label="Total Issues" value={totalIssues} sub="across all checks" />
       </div>
 
@@ -778,7 +778,7 @@ function ReportBody({ id }: { id: string }) {
 
       {/* AI Compatibility Files */}
       {aiMeta && (
-        <Section title="AI Compatibility Files">
+        <Section title="AI compatibility files">
           <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: '0 20px' }}>
             <FileStatusRow has={!!aiMeta.hasLlmTxt} name="/llms.txt" />
             {aiMeta.hasLlmsFullTxt !== undefined && <FileStatusRow has={!!aiMeta.hasLlmsFullTxt} name="/llms-full.txt" />}
@@ -850,7 +850,7 @@ function ReportBody({ id }: { id: string }) {
       {/* Footer */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: theme.textSecondary, borderTop: `1px solid ${theme.border}`, paddingTop: 20, marginTop: 8 }}>
         <span>Powered by <span style={{ fontWeight: 600, color: theme.textPrimary }}>Aeorch</span></span>
-        <button onClick={openFullHtmlReport} className="transition-colors hover:!text-[#3CD070]" style={{ display: 'flex', alignItems: 'center', gap: 4, color: theme.textSecondary, background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, padding: 0 }}>
+        <button onClick={openFullHtmlReport} className="transition-colors hover:!text-action" style={{ display: 'flex', alignItems: 'center', gap: 4, color: theme.textSecondary, background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, padding: 0 }}>
           Full HTML report <ExternalLink className="w-3 h-3" />
         </button>
       </div>

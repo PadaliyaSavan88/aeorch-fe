@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { categoryColor, SITE_ACCENT, SITE_ACCENT_HOVER } from '@/lib/siteTheme';
+import { categoryColor, SITE_ACCENT, SITE_ACCENT_HOVER, scoreLabel } from '@/lib/siteTheme';
 import type { BlogFaqItem } from '@/lib/blog';
 
 export interface BlogReaderPost {
@@ -51,12 +51,12 @@ export default function BlogReaderClient({ post, children }: { post: BlogReaderP
             letterSpacing: '.04em',
             textTransform: 'uppercase',
             color: catColor,
-            background: `${catColor}22`,
+            background: `color-mix(in srgb, ${catColor} 13%, transparent)`,
             padding: '4px 10px',
             borderRadius: 20,
           }}
         >
-          {post.category}
+          {scoreLabel(post.category)}
         </span>
         <span style={{ fontSize: 12.5, color: theme.textSecondary }}>
           {fmtDate(post.publishedAt)} · {post.readingTime} min read · {post.author}

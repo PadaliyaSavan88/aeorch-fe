@@ -37,11 +37,11 @@ interface Scan {
 }
 
 const STATUS_COLOR: Record<string, string> = {
-  queued: '#8E918F', running: '#D99E32', completed: '#3CD070', failed: '#E0533C',
+  queued: 'var(--ink-muted)', running: 'var(--warn)', completed: 'var(--good)', failed: 'var(--bad)',
 };
 
 function StatusBadge({ status, theme }: { status: string; theme: { textSecondary: string } }) {
-  const c = STATUS_COLOR[status] ?? '#8E918F';
+  const c = STATUS_COLOR[status] ?? 'var(--ink-muted)';
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, color: theme.textSecondary, textTransform: 'capitalize' }}>
       <span style={{ width: 6, height: 6, borderRadius: '50%', background: c, flexShrink: 0 }} />
@@ -64,7 +64,7 @@ function DeltaBadge({ delta }: { delta: number }) {
   if (delta === 0) return null;
   const up = delta > 0;
   return (
-    <span style={{ fontSize: 12, fontWeight: 600, color: up ? SITE_ACCENT : '#E0533C' }}>
+    <span style={{ fontSize: 12, fontWeight: 600, color: up ? SITE_ACCENT : 'var(--bad)' }}>
       {up ? '▲' : '▼'} {up ? '+' : ''}{delta}
     </span>
   );
@@ -103,7 +103,7 @@ function DashboardBody() {
     ? new Date(user.creditResetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     : '—';
 
-  const card: React.CSSProperties = { border: `1px solid ${theme.border}88`, borderRadius: 6, background: theme.card, padding: 24 };
+  const card: React.CSSProperties = { border: `1px solid color-mix(in srgb, ${theme.border} 53%, transparent)`, borderRadius: 6, background: theme.card, padding: 24 };
   const iconWrap: React.CSSProperties = { width: 34, height: 34, borderRadius: 8, border: `1px solid ${theme.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 };
   const tag: React.CSSProperties = { fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 4, background: theme.bg, color: theme.textSecondary, textTransform: 'capitalize' };
 
@@ -136,7 +136,7 @@ function DashboardBody() {
           <Link
             href="/scan"
             className="flex items-center justify-center gap-2"
-            style={{ marginTop: 16, background: SITE_CTA_BG, color: '#F9F9F8', padding: '11px', borderRadius: 8, fontWeight: 600, fontSize: 13.5 }}
+            style={{ marginTop: 16, background: SITE_CTA_BG, color: 'var(--on-action)', padding: '11px', borderRadius: 8, fontWeight: 600, fontSize: 13.5 }}
             onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
           >
@@ -165,7 +165,7 @@ function DashboardBody() {
               <button
                 onClick={copyReferralLink}
                 title="Copy link"
-                className="transition-colors hover:!border-[#3CD070]"
+                className="transition-colors hover:!border-action"
                 style={{ flexShrink: 0, padding: 8, borderRadius: 6, border: `1px solid ${theme.border}`, background: 'none', cursor: 'pointer' }}
               >
                 {copied ? <Check className="w-4 h-4" style={{ color: SITE_ACCENT }} /> : <Copy className="w-4 h-4" style={{ color: theme.textSecondary }} />}
@@ -176,17 +176,17 @@ function DashboardBody() {
 
         {/* Premium CTA */}
         <div style={{ ...card, background: SITE_CTA_BG }}>
-          <div style={{ width: 38, height: 38, borderRadius: 10, background: '#ffffff1a', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-            <Sparkles className="w-5 h-5" style={{ color: '#F9F9F8' }} />
+          <div style={{ width: 38, height: 38, borderRadius: 10, background: 'color-mix(in srgb, var(--on-action) 10%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+            <Sparkles className="w-5 h-5" style={{ color: 'var(--on-action)' }} />
           </div>
-          <h3 style={{ fontWeight: 700, fontSize: 16, color: '#F9F9F8', margin: '0 0 4px' }}>Upgrade</h3>
-          <p style={{ color: '#D7DED9', fontSize: 13.5, margin: '0 0 18px' }}>
+          <h3 style={{ fontWeight: 700, fontSize: 16, color: 'var(--on-action)', margin: '0 0 4px' }}>Upgrade</h3>
+          <p style={{ color: 'var(--on-action)', fontSize: 13.5, margin: '0 0 18px' }}>
             Unlimited credits, API access, scheduled scans, and white-label reports.
           </p>
           <Link
             href="/pricing"
             className="flex items-center justify-center"
-            style={{ width: '100%', boxSizing: 'border-box', padding: '11px', borderRadius: 8, background: '#F9F9F8', color: SITE_CTA_BG, fontWeight: 600, fontSize: 13.5 }}
+            style={{ width: '100%', boxSizing: 'border-box', padding: '11px', borderRadius: 8, background: 'var(--on-action)', color: SITE_CTA_BG, fontWeight: 600, fontSize: 13.5 }}
           >
             View plans
           </Link>
@@ -195,9 +195,9 @@ function DashboardBody() {
 
       {/* Recent scans */}
       <div style={{ border: 'none', background: 'transparent', marginBottom: 36 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 0 14px', borderBottom: `1px solid ${theme.border}88` }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 0 14px', borderBottom: `1px solid color-mix(in srgb, ${theme.border} 53%, transparent)` }}>
           <h2 style={{ fontWeight: 700, fontSize: 15, margin: 0 }}>Recent scans</h2>
-          <Link href="/scan" className="transition-colors hover:!text-[#5ddb8c]" style={{ fontSize: 13, color: SITE_ACCENT, fontWeight: 600 }}>New scan →</Link>
+          <Link href="/scan" className="transition-colors hover:!text-[var(--action)]" style={{ fontSize: 13, color: SITE_ACCENT, fontWeight: 600 }}>New scan →</Link>
         </div>
 
         {scans.length === 0 ? (
@@ -205,12 +205,12 @@ function DashboardBody() {
             <Clock className="w-9 h-9" style={{ color: theme.border, marginBottom: 12 }} />
             <p style={{ fontSize: 13.5, fontWeight: 600, margin: '0 0 4px' }}>No scans yet</p>
             <p style={{ fontSize: 12, color: theme.textSecondary, margin: '0 0 20px' }}>Run your first scan to see results here.</p>
-            <Link href="/scan" style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '10px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>Run a scan</Link>
+            <Link href="/scan" style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '10px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13 }}>Run a scan</Link>
           </div>
         ) : (
           <div>
             {scans.map(scan => (
-              <div key={scan._id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', borderBottom: `1px solid ${theme.border}88`, gap: 16 }}>
+              <div key={scan._id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', borderBottom: `1px solid color-mix(in srgb, ${theme.border} 53%, transparent)`, gap: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                   <StatusBadge status={scan.status} theme={theme} />
                   <div style={{ minWidth: 0 }}>
@@ -229,7 +229,7 @@ function DashboardBody() {
                     </span>
                   )}
                   {scan.status === 'completed' && (
-                    <Link href={`/report/${scan._id}`} className="flex items-center gap-1 transition-colors hover:!text-[#5ddb8c]" style={{ fontSize: 13, color: SITE_ACCENT }}>
+                    <Link href={`/report/${scan._id}`} className="flex items-center gap-1 transition-colors hover:!text-[var(--action)]" style={{ fontSize: 13, color: SITE_ACCENT }}>
                       Report <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                   )}
@@ -242,7 +242,7 @@ function DashboardBody() {
 
       {/* Features & Learn links */}
       <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16 }}>
-        <Link href="/features" className="flex items-center transition-colors hover:!border-[#3CD070]" style={{ ...card, gap: 16 }}>
+        <Link href="/features" className="flex items-center transition-colors hover:!border-action" style={{ ...card, gap: 16 }}>
           <div style={iconWrap}>
             <Sparkles className="w-4 h-4" style={{ color: theme.textSecondary }} />
           </div>
@@ -252,7 +252,7 @@ function DashboardBody() {
           </div>
           <ArrowRight className="w-4 h-4" style={{ color: theme.textSecondary, marginLeft: 'auto', flexShrink: 0 }} />
         </Link>
-        <Link href="/blog" className="flex items-center transition-colors hover:!border-[#3CD070]" style={{ ...card, gap: 16 }}>
+        <Link href="/blog" className="flex items-center transition-colors hover:!border-action" style={{ ...card, gap: 16 }}>
           <div style={iconWrap}>
             <BookOpen className="w-4 h-4" style={{ color: theme.textSecondary }} />
           </div>
