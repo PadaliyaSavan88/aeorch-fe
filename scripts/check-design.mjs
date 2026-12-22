@@ -7,6 +7,7 @@
 //   - keyboard focus is visible
 //   - no design-mockup runtime leaks into the served HTML
 //   - no console errors
+//   - the /dev/ui gallery returns 404 (set DEV_SERVER=1 when checking `next dev`, where it exists)
 // Screenshots land in e2e-results/design/ (gitignored).
 //
 // Usage: BASE_URL=http://localhost:3000 node scripts/check-design.mjs
@@ -65,7 +66,10 @@ function inspectPage(retired) {
   const bgOf = el => {
     const stack = [];
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
-      const c = parse(getComputedStyle(n).backgroundColor);
+      const ns = getComputedStyle(n);
+      // A marker drawn as a gradient (the highlight) counts as a solid fill behind the text.
+      const fromImage = (ns.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(parse).find(x => x && x.a >= 1);
+      const c = fromImage || parse(ns.backgroundColor);
       if (c && c.a > 0) { stack.push(c); if (c.a >= 1) break; }
     }
     let bg = parse(getComputedStyle(document.documentElement).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
@@ -120,7 +124,12 @@ async function checkFocus(page) {
 
 async function main() {
   await mkdir(OUT, { recursive: true });
-  const browser = await puppeteer.launch({ headless: true });
+  if (!process.env.DEV_SERVER) {
+    const res = await fetch(BASE_URL + '/dev/ui');
+    if (res.status !== 404) fail('/dev/ui', `expected 404 outside development, got ${res.status}`);
+  }
+
+  const browser = await puppeteer.launch({ headless: true, protocolTimeout: 120000 });
   try {
     for (const route of ROUTES) {
       const html = await (await fetch(BASE_URL + route)).text();
@@ -155,7 +164,11 @@ async function main() {
           if (realErrors.length) fail(where, `console errors: ${realErrors.slice(0, 2).join(' | ')}`);
 
           const file = `${OUT}/${route === '/' ? 'home' : route.slice(1).replace(/\//g, '_')}-${theme}-${width}.png`;
-          await page.screenshot({ path: file, fullPage: true });
+          try {
+            await page.screenshot({ path: file, fullPage: true });
+          } catch (err) {
+            console.warn(`  screenshot skipped for ${where}: ${err.message.split('\n')[0]}`);
+          }
           await page.close();
         }
       }

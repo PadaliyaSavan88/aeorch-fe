@@ -98,11 +98,11 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd} />
 
       <SiteThemeProvider>
-        <MarketingHeader showCta />
+        <MarketingHeader />
         <main>
           <LandingBody />
         </main>
-        <SiteFooter links={[{ href: '/free-tool', label: 'Free Tool' }, { href: '/pricing', label: 'Pricing' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );

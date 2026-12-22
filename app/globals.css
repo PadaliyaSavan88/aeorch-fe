@@ -8,8 +8,12 @@
  * inline script in app/layout.tsx and kept in sync by SiteThemeProvider.
  */
 @layer base {
-  :root {
+  /* [data-theme] also works on any element, so a section can show the other theme (used by /dev/ui). */
+  :root,
+  [data-theme='light'] {
     color-scheme: light;
+    --show-on-light: inline;
+    --show-on-dark: none;
     --surface: #fafaf6;
     --surface-raised: #ffffff;
     --surface-sunken: #f1f1ea;
@@ -54,6 +58,8 @@
 
   [data-theme='dark'] {
     color-scheme: dark;
+    --show-on-light: none;
+    --show-on-dark: inline;
     --surface: #161613;
     --surface-raised: #20201c;
     --surface-sunken: #0f0f0d;
@@ -129,6 +135,45 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Pick the right file for the ground, e.g. the Vebitix wordmark, without JavaScript. */
+@layer utilities {
+  .show-on-light { display: var(--show-on-light); }
+  .show-on-dark { display: var(--show-on-dark); }
+}
+
+/*
+ * The highlight: a square-cornered marker stroke behind dark text. The one brand animation is
+ * a 400ms wipe from the left, once per visit, on the main heading only (see components/ui/Highlight).
+ */
+.hl {
+  background-image: linear-gradient(transparent 14%, var(--highlight) 14%, var(--highlight) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--on-highlight);
+  padding: 0 0.09em;
+  margin: 0 -0.09em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hl[data-wipe='pending'] {
+  background-size: 0% 100%;
+  color: inherit;
+}
+.hl[data-wipe='run'] {
+  animation: hl-wipe 400ms ease-out both;
+}
+@keyframes hl-wipe {
+  from { background-size: 0% 100%; color: inherit; }
+  to { background-size: 100% 100%; color: var(--on-highlight); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl[data-wipe] {
+    animation: none;
+    background-size: 100% 100%;
+    color: var(--on-highlight);
   }
 }
 

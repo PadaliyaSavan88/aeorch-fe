@@ -37,7 +37,7 @@ export default function BlogPage() {
       <SiteThemeProvider>
         <MarketingHeader active="blog" />
         <BlogListClient posts={posts} />
-        <SiteFooter variant="center" links={[{ href: '/', label: 'Home' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );

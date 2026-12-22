@@ -68,7 +68,7 @@ export default function FreeToolPage() {
       <SiteThemeProvider>
         <MarketingHeader active="free-tool" />
         <FreeToolBody />
-        <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/pricing', label: 'Pricing' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );
