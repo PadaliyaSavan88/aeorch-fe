@@ -133,7 +133,9 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* none, not a short duration: transition-property defaults to all, so a forced duration would
+         turn every style change into a transition and can leave a stale frame painted. */
+      transition: none !important;
     }
   }
 }

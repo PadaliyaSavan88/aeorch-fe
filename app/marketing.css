@@ -2,9 +2,8 @@
  * Public page styles, ported from the redesign mockups' shared stylesheet so the pages match
  * the designs exactly. Everything is scoped under .mk (the wrapper MarketingPage renders), and
  * the mockups' short variable names are aliases of the design tokens in globals.css, so the
- * theme still comes from <html data-theme>. The mockups' container queries are media queries
- * here: .mk always spans the window, and container queries hit a Chrome repaint bug on the
- * highlighted heading text. Spec: docs/specs/redesign-public-pages.md.
+ * theme still comes from <html data-theme>. The mockups' container queries (the canvas embeds
+ * pages in frames) are media queries here, since .mk always spans the window. Spec: docs/specs/redesign-public-pages.md.
  */
 .mk {
   --pg: var(--surface);
