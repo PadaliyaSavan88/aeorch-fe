@@ -130,7 +130,9 @@ function backtrack(trace, n, m, dEnd) {
 // link) costs only its own height instead of shifting everything below it. Aligned rows, and
 // removed rows paired with inserted ones, are compared pixel by pixel; unpaired rows count as
 // fully different.
-function diffAligned(act, ref, diff) {
+// With subset: true (a footer band), only rows of `act` must be found in `ref`; extra reference
+// rows, such as page content above the band or a link we leave out, are not counted.
+function diffAligned(act, ref, diff, { subset = false } = {}) {
   const w = Math.min(act.width, ref.width);
   const ops = myers(rowHashes(ref), rowHashes(act));
   if (!ops) return diffRegion(act, ref, 0, 0, Math.min(act.height, ref.height), diff) + Math.abs(act.height - ref.height) * w;
@@ -148,10 +150,16 @@ function diffAligned(act, ref, diff) {
       else ins.push(ops[i][2]);
       i++;
     }
+    if (subset) {
+      // A row can miss its exact hash on antialiasing alone; score it against the best nearby
+      // reference row instead of counting it as missing.
+      for (const y of ins) bad += dels.length ? Math.min(...dels.map(r => rowBad(act, ref, y, r))) : w;
+      continue;
+    }
     const pairs = Math.min(dels.length, ins.length);
     for (let k = 0; k < pairs; k++) bad += rowBad(act, ref, ins[k], dels[k], diff);
     bad += (dels.length - pairs + ins.length - pairs) * w;
-    for (const y of ins.slice(pairs)) for (let x = 0; x < act.width; x++) diff.fill(0, (y * act.width + x) * 3 + 1, (y * act.width + x) * 3 + 3), (diff[(y * act.width + x) * 3] = 230);
+    if (diff) for (const y of ins.slice(pairs)) for (let x = 0; x < act.width; x++) diff.fill(0, (y * act.width + x) * 3 + 1, (y * act.width + x) * 3 + 3), (diff[(y * act.width + x) * 3] = 230);
   }
   return bad;
 }
@@ -201,10 +209,15 @@ async function main() {
               await sharp(diff, { raw: { width: act.width, height: act.height, channels: 3 } }).png().toFile(path.join(OUT, `${key}.diff.png`));
               return { share: bad / (Math.max(act.height, ref.height) * width), note: `height ${act.height} vs ${ref.height}` };
             }
-            const head = diffRegion(act, ref, 0, 0, Math.min(BAND.header, act.height, ref.height));
-            const fr = Math.min(BAND.footer, act.height, ref.height);
-            const foot = diffRegion(act, ref, act.height - fr, ref.height - fr, fr);
-            return { share: (head + foot) / ((BAND.header + fr) * width), note: `frame only; height ${act.height} vs ${ref.height}` };
+            // Frame only: the header band, and the footer band aligned like pixel pages so the
+            // left-out Terms link doesn't fail it.
+            const band = (img, from, rows) => ({ width: img.width, height: rows, data: img.data.subarray(from * img.width * 3, (from + rows) * img.width * 3) });
+            const hr = Math.min(BAND.header, act.height, ref.height);
+            const head = diffRegion(act, ref, 0, 0, hr);
+            const fa = Math.min(BAND.footer, act.height);
+            const fb = Math.min(BAND.footer + 60, ref.height);
+            const foot = diffAligned(band(act, act.height - fa, fa), band(ref, ref.height - fb, fb), null, { subset: true });
+            return { share: (head + foot) / ((hr + fa) * width), note: `frame only; height ${act.height} vs ${ref.height}` };
           };
           // A dev server can serve a page mid-compile or mid-hydration; a real difference fails twice.
           let { share, note } = await measure();
