@@ -1,158 +1,145 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, MessageSquare, CheckCircle, Loader2 } from 'lucide-react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { contactApi } from '@/lib/api';
-import { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
+import { CONTACT_FAQ } from './contactFaq';
 
-const SUBJECTS = ['General question', 'Premium plan enquiry', 'Bug report', 'Partnership', 'Other'];
+/*
+ * Contact page body, built from the redesign mockup (canvas board "Contact") on the .mk styles
+ * in app/marketing.css. The form sends to the real contact endpoint, as before.
+ */
 
-const FAQS = [
-  { q: 'How fast does Aeorch respond to messages?', a: 'We typically respond within one business day.' },
-  { q: 'How do I report a bug?', a: "Select \"Bug report\" from the subject dropdown below and describe the issue — we read every submission." },
-  { q: 'Do you offer white-label reports for agencies?', a: 'White-label PDF export is an Agency-tier feature — reach out via Premium plan enquiry for agency onboarding.' },
-];
+const SUBJECTS = ['General question', 'Agency plan question', 'Bug report', 'Partnership', 'Other'];
+const EMPTY = { name: '', email: '', subject: SUBJECTS[0], message: '' };
+type Field = 'name' | 'email' | 'message';
+
+function validate(form: typeof EMPTY): Partial<Record<Field, string>> {
+  const errors: Partial<Record<Field, string>> = {};
+  if (!form.name.trim()) errors.name = 'Enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Enter an email address we can reply to, like you@agency.com.';
+  if (!form.message.trim()) errors.message = 'Write a message so we know how to help.';
+  return errors;
+}
 
 export default function ContactBody() {
-  const { theme } = useSiteTheme();
-  const [form, setForm] = useState({ name: '', email: '', subject: SUBJECTS[0], message: '' });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [error, setError] = useState('');
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [failure, setFailure] = useState('');
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+  function change(e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+    setErrors(er => ({ ...er, [e.target.name]: undefined }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function send(e: FormEvent) {
     e.preventDefault();
-    setStatus('loading');
-    setError('');
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    setSending(true);
+    setFailure('');
     try {
       await contactApi.submit(form);
-      setStatus('success');
-      setForm({ name: '', email: '', subject: SUBJECTS[0], message: '' });
-    } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      setError(msg || 'Something went wrong. Please try again.');
-      setStatus('error');
+      setForm(EMPTY);
+      setSent(true);
+    } catch (err: any) {
+      setFailure(err.response?.data?.message ?? "Your message didn't send. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
-  const card: React.CSSProperties = { border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card };
-  const inputStyle: React.CSSProperties = {
-    width: '100%', boxSizing: 'border-box', background: theme.bg, border: `1px solid ${theme.border}`,
-    borderRadius: 6, padding: '10px 12px', fontSize: 14, color: theme.textPrimary, fontFamily: 'inherit',
-  };
-  const label: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 };
+  const fieldProps = (name: Field) => ({
+    name,
+    value: form[name],
+    onChange: change,
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${name}-error` : undefined,
+  });
+  const fieldError = (name: Field) =>
+    errors[name] ? (
+      <span id={`${name}-error`} className="sm" style={{ color: 'var(--bd)' }}>
+        {errors[name]}
+      </span>
+    ) : null;
 
   return (
     <>
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '90px 24px 50px', textAlign: 'center' }}>
-        <h1 style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 16px' }}>Get in touch</h1>
-        <p style={{ fontSize: 17, color: theme.textSecondary, margin: 0 }}>Questions, premium enquiries, or just want to say hi.</p>
-      </section>
-
-      <section style={{ maxWidth: 720, margin: '0 auto', padding: '0 24px 100px' }}>
-        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 20, marginBottom: 32 }}>
-          <div style={{ ...card, padding: 24 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 10, background: 'color-mix(in srgb, var(--action) 13%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
-              <Mail className="w-5 h-5" style={{ color: SITE_ACCENT }} />
-            </div>
-            <h2 style={{ fontWeight: 700, fontSize: 15, margin: '0 0 4px' }}>General enquiries</h2>
-            <p style={{ fontSize: 13, color: theme.textSecondary, margin: 0 }}>Questions about the product, your account, or feedback — use the form below.</p>
-          </div>
-          <div style={{ ...card, background: SITE_CTA_BG, border: 'none', padding: 24 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 10, background: 'color-mix(in srgb, var(--on-action) 10%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
-              <MessageSquare className="w-5 h-5" style={{ color: 'var(--on-action)' }} />
-            </div>
-            <h2 style={{ fontWeight: 700, fontSize: 15, margin: '0 0 4px', color: 'var(--on-action)' }}>Premium plans</h2>
-            <p style={{ fontSize: 13, color: 'var(--on-action)', margin: 0 }}>
-              Unlimited credits, API access, white-label reports, and custom plans for agencies and power users — use the form below.
-            </p>
-          </div>
+      <section className="w g" style={{ paddingTop: '56px', paddingBottom: '96px', alignItems: 'start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '460px' }}>
+          <h1 className="s">Get in touch</h1>
+          <p className="ld">Questions about the product, your account or the Agency plan. We usually reply within one business day.</p>
         </div>
-
-        <div style={{ ...card, padding: 32 }}>
-          {status === 'success' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 14, padding: '32px 0' }}>
-              <CheckCircle className="w-11 h-11" style={{ color: SITE_ACCENT }} />
-              <h2 style={{ fontWeight: 700, fontSize: 19, margin: 0 }}>Message sent!</h2>
-              <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>Thanks for reaching out. We typically respond within one business day.</p>
-              <button
-                onClick={() => setStatus('idle')}
-                className="transition-colors hover:!text-[var(--action)]"
-                style={{ fontSize: 13, color: SITE_ACCENT, background: 'none', border: 'none', cursor: 'pointer', marginTop: 4 }}
-              >
-                Send another message
+        <div className="cd" style={{ padding: '32px' }}>
+          {sent ? (
+            <div role="status" style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
+              <h2 style={{ fontSize: '24px', lineHeight: '30px' }}>Message sent</h2>
+              <p className="mu">Thanks. We&apos;ll reply by email, usually within one business day.</p>
+              <button className="b" type="button" onClick={() => setSent(false)}>
+                Send another
               </button>
             </div>
           ) : (
-            <>
-              <h2 style={{ fontWeight: 700, fontSize: 19, margin: '0 0 4px' }}>Send us a message</h2>
-              <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: '0 0 24px' }}>We typically respond within one business day.</p>
-
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16 }}>
-                  <div>
-                    <label style={label}>Name</label>
-                    <input name="name" type="text" placeholder="Jane Smith" value={form.name} onChange={handleChange} required className="focus:!border-action focus:!outline-none" style={inputStyle} />
-                  </div>
-                  <div>
-                    <label style={label}>Email</label>
-                    <input name="email" type="email" placeholder="jane@company.com" value={form.email} onChange={handleChange} required className="focus:!border-action focus:!outline-none" style={inputStyle} />
-                  </div>
-                </div>
-
-                <div>
-                  <label style={label}>Subject</label>
-                  <select name="subject" value={form.subject} onChange={handleChange} className="focus:!border-action focus:!outline-none" style={inputStyle}>
-                    {SUBJECTS.map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-
-                <div>
-                  <label style={label}>Message</label>
-                  <textarea
-                    name="message"
-                    rows={5}
-                    placeholder="Tell us how we can help…"
-                    value={form.message}
-                    onChange={handleChange}
-                    required
-                    className="focus:!border-action focus:!outline-none"
-                    style={{ ...inputStyle, resize: 'none' }}
-                  />
-                </div>
-
-                {status === 'error' && (
-                  <p style={{ fontSize: 13, color: 'var(--bad)', background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', borderRadius: 6, padding: '10px 14px', margin: 0 }}>{error}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="flex items-center justify-center gap-2"
-                  style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: status === 'loading' ? 'default' : 'pointer', opacity: status === 'loading' ? 0.7 : 1, fontFamily: 'inherit' }}
-                  onMouseEnter={e => status !== 'loading' && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-                  onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-                >
-                  {status === 'loading' ? (<><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>) : 'Send message'}
-                </button>
-              </form>
-            </>
+            <form onSubmit={send} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label htmlFor="cn" style={{ fontWeight: 600 }}>
+                  Name
+                </label>
+                <input className="f" id="cn" type="text" autoComplete="name" {...fieldProps('name')} />
+                {fieldError('name')}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label htmlFor="ce" style={{ fontWeight: 600 }}>
+                  Email
+                </label>
+                <input className="f" id="ce" type="email" autoComplete="email" {...fieldProps('email')} />
+                {fieldError('email')}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label htmlFor="cs" style={{ fontWeight: 600 }}>
+                  Subject
+                </label>
+                <select className="f" id="cs" name="subject" value={form.subject} onChange={change}>
+                  {SUBJECTS.map(s => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <label htmlFor="cm" style={{ fontWeight: 600 }}>
+                  Message
+                </label>
+                <textarea className="f" id="cm" rows={5} style={{ height: '148px', paddingTop: '12px', resize: 'vertical' }} {...fieldProps('message')} />
+                {fieldError('message')}
+              </div>
+              {failure && (
+                <span className="sm" role="alert" style={{ color: 'var(--bd)' }}>
+                  {failure}
+                </span>
+              )}
+              <button className="b p" type="submit" disabled={sending} style={{ alignSelf: 'flex-start' }}>
+                {sending ? 'Sending...' : 'Send message'}
+              </button>
+            </form>
           )}
         </div>
       </section>
-
-      <section style={{ maxWidth: 720, margin: '0 auto', padding: '0 24px 100px' }}>
-        <h2 style={{ fontSize: 24, fontWeight: 700, margin: '0 0 24px' }}>Questions</h2>
-        {FAQS.map(item => (
-          <div key={item.q} style={{ borderBottom: `1px solid ${theme.border}`, padding: '18px 0' }}>
-            <h3 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 6px' }}>{item.q}</h3>
-            <div style={{ fontSize: 14, color: theme.textSecondary, lineHeight: 1.6 }}>{item.a}</div>
+      <section style={{ background: 'var(--sk)' }}>
+        <div className="w sec g">
+          <h2>Questions</h2>
+          <div style={{ borderBottom: '1px solid var(--ln)' }}>
+            {CONTACT_FAQ.map((item, i) => (
+              <details key={item.question} open={i === 0} style={{ borderTop: '1px solid var(--ln)' }}>
+                <summary className="q">{item.question}</summary>
+                <p className="mu" style={{ paddingBottom: '24px' }}>
+                  {item.answer}
+                </p>
+              </details>
+            ))}
           </div>
-        ))}
+        </div>
       </section>
     </>
   );

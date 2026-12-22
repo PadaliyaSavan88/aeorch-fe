@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import ContactBody from '@/components/contact/ContactBody';
+import { CONTACT_FAQ } from '@/components/contact/contactFaq';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 
@@ -30,15 +29,15 @@ const webPageJsonLd = {
   dateModified: '2026-08-18',
 };
 
-// Kept in sync with the FAQS array in components/contact/ContactBody.tsx — structured data should match visible content.
+// Generated from the visible questions so the structured data always matches the page.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'How fast does Aeorch respond to messages?', acceptedAnswer: { '@type': 'Answer', text: 'We typically respond within one business day.' } },
-    { '@type': 'Question', name: 'How do I report a bug?', acceptedAnswer: { '@type': 'Answer', text: 'Select "Bug report" from the subject dropdown below and describe the issue — we read every submission.' } },
-    { '@type': 'Question', name: 'Do you offer white-label reports for agencies?', acceptedAnswer: { '@type': 'Answer', text: 'White-label PDF export is an Agency-tier feature — reach out via Premium plan enquiry for agency onboarding.' } },
-  ],
+  mainEntity: CONTACT_FAQ.map(item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
 };
 
 export default function ContactPage() {
@@ -47,11 +46,9 @@ export default function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader />
+      <MarketingPage>
         <ContactBody />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }
