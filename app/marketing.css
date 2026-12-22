@@ -1,0 +1,177 @@
+/*
+ * Public page styles, ported from the redesign mockups' shared stylesheet so the pages match
+ * the designs exactly. Everything is scoped under .mk (the wrapper MarketingPage renders), and
+ * the mockups' short variable names are aliases of the design tokens in globals.css, so the
+ * theme still comes from <html data-theme>. Spec: docs/specs/redesign-public-pages.md.
+ */
+.mk {
+  --pg: var(--surface);
+  --cd: var(--surface-raised);
+  --sk: var(--surface-sunken);
+  --ln: var(--line);
+  --ls: var(--line-strong);
+  --mu: var(--ink-muted);
+  --hl: var(--highlight);
+  --hs: var(--highlight-soft);
+  --ac: var(--action);
+  --oa: var(--on-action);
+  --gd: var(--good);
+  --gs: var(--good-soft);
+  --bd: var(--bad);
+  --bs: var(--bad-soft);
+  container-type: inline-size;
+  min-height: 100vh;
+  background: var(--pg);
+  color: var(--ink);
+  font: 400 16px/26px var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+/*
+ * The mockups have no CSS reset, so restore the browser defaults Tailwind's preflight changes:
+ * content-box sizing (elements that want border-box say so) and block margins.
+ */
+.mk *,
+.mk *::before,
+.mk *::after {
+  box-sizing: content-box;
+}
+.mk h1,
+.mk h2,
+.mk h3,
+.mk p,
+.mk ul,
+.mk ol {
+  margin: 0;
+  padding: 0;
+}
+.mk ul,
+.mk ol {
+  list-style: none;
+}
+.mk h1,
+.mk h2 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+.mk p {
+  text-wrap: pretty;
+}
+.mk h1 { font-size: 68px; line-height: 72px; letter-spacing: -0.04em; }
+.mk h1.s { font-size: 52px; line-height: 56px; letter-spacing: -0.035em; }
+.mk h2 { font-size: 36px; line-height: 42px; letter-spacing: -0.03em; }
+.mk h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Tailwind's preflight strips link underlines; the designs keep them on body links. */
+.mk a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.mk a:hover { color: var(--mu); }
+.mk a.mu:hover { color: var(--ink); }
+.mk nav a,
+.mk footer a,
+.mk .q { text-decoration: none; }
+
+.mk .w { box-sizing: border-box; max-width: 1216px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+.mk .sec { padding-top: 96px; padding-bottom: 96px; }
+.mk .ld { font-size: 20px; line-height: 31px; color: var(--mu); }
+.mk .mu { color: var(--mu); }
+.mk .sm { font-size: 14px; line-height: 21px; }
+.mk .n { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Buttons: outlined by default, .p is the one filled button per view. */
+.mk .b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ls);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 600 16px/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mk .b:hover { background: var(--sk); color: var(--ink); }
+.mk .b.p,
+.mk .b.p:hover { background: var(--ac); border-color: var(--ac); color: var(--oa); }
+.mk .b:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* Text field. */
+.mk .f {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--ls);
+  border-radius: 8px;
+  background: var(--cd);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-sans);
+}
+.mk .f::placeholder { color: var(--mu); opacity: 1; }
+.mk textarea.f { height: auto; padding: 12px 16px; resize: vertical; }
+.mk .f[aria-invalid='true'] { border-color: var(--bd); }
+
+.mk :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; box-shadow: none; }
+
+/* Points badge on example fixes: highlight fill, always dark text. */
+.mk .pt {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.mk .cd { background: var(--cd); border: 1px solid var(--ln); border-radius: 14px; }
+.mk .r { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--ln); }
+
+.mk .t { border-collapse: separate; border-spacing: 0; width: 100%; overflow: clip; }
+.mk .t th,
+.mk .t td { padding: 16px; text-align: left; border-bottom: 1px solid var(--ln); }
+.mk .t td { font-variant-numeric: tabular-nums; }
+.mk .t th { font-weight: 600; }
+.mk .t tbody tr:last-child th,
+.mk .t tbody tr:last-child td { border-bottom: 0; }
+
+.mk .q { display: block; padding: 20px 0; font-size: 18px; font-weight: 600; cursor: pointer; }
+.mk .g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 64px; }
+
+/* Status tag: always a word, tone only for severity or change. */
+.mk .k {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  background: var(--sk);
+  color: var(--mu);
+  white-space: nowrap;
+}
+.mk .k.g1 { background: var(--gs); color: var(--gd); }
+.mk .k.b1 { background: var(--bs); color: var(--bd); }
+.mk .co { font: 400 14px/24px var(--font-mono); }
+
+.mk .he { display: grid; grid-template-columns: 600px minmax(0, 1fr); }
+.mk .vl { display: var(--show-on-light); }
+.mk .vd { display: var(--show-on-dark); }
+.mk .mb { display: none; }
+
+@container (max-width: 1160px) {
+  .mk .he { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 760px) {
+  .mk .w { padding-left: 24px; padding-right: 24px; }
+  .mk .sec { padding-top: 64px; padding-bottom: 64px; }
+  .mk h1,
+  .mk h1.s { font-size: 44px; line-height: 48px; }
+  .mk h2 { font-size: 30px; line-height: 36px; }
+  .mk .ld { font-size: 18px; line-height: 28px; }
+  .mk .dn { display: none !important; }
+  .mk .mb { display: inline-flex !important; }
+}

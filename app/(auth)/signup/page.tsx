@@ -17,6 +17,8 @@ function SignupForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const refCode = searchParams.get('ref') || '';
+  // Set by the home page hero form, so the visitor lands on a scan of the site they typed.
+  const scanUrl = searchParams.get('url') || '';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -33,7 +35,7 @@ function SignupForm() {
     try {
       const { data: body } = await authApi.register(name, email, password, refCode || undefined);
       saveTokens(body.data.accessToken, body.data.refreshToken);
-      router.push('/dashboard');
+      router.push(scanUrl ? `/scan?url=${encodeURIComponent(scanUrl)}` : '/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {

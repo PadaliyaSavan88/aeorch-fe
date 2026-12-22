@@ -3,12 +3,11 @@
 import Link from 'next/link';
 import { useSiteTheme } from './SiteThemeProvider';
 import Logo from '@/components/site/Logo';
-import { Button } from '@/components/ui/Button';
-import { Endorsement } from '@/components/ui/Endorsement';
 
 /*
- * One footer for every Public Page. Terms is left out on purpose until the draft terms are
- * complete and reviewed; add it to Company when they are.
+ * One footer for every Public Page, built on the mockup markup and the .mk styles.
+ * Terms is left out on purpose until the draft terms are complete and reviewed; add it to
+ * Company when they are.
  */
 const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] = [
   {
@@ -39,19 +38,19 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
 export default function SiteFooter() {
   const { themeName, toggleTheme } = useSiteTheme();
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1216px] flex-col gap-12 px-6 pb-10 pt-14 md:px-12">
-        <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
-          <div className="flex max-w-[280px] flex-col gap-[14px]">
+    <footer style={{ borderTop: '1px solid var(--ln)' }}>
+      <div className="w" style={{ paddingTop: 56, paddingBottom: 40, display: 'flex', flexDirection: 'column', gap: 48 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '40px 64px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 280 }}>
             <Logo height={24} />
-            <span className="text-ink-muted">Know what to fix first.</span>
+            <span className="mu">Know what to fix first.</span>
           </div>
-          <div className="flex flex-wrap gap-x-[72px] gap-y-8">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 72px' }}>
             {COLUMNS.map(col => (
-              <div key={col.heading} className="flex flex-col gap-2">
-                <p className="font-semibold">{col.heading}</p>
+              <div key={col.heading} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <b style={{ fontWeight: 600 }}>{col.heading}</b>
                 {col.links.map(link => (
-                  <Link key={link.href} href={link.href} className="text-ink-muted no-underline transition-colors duration-150 hover:text-ink">
+                  <Link key={link.href} className="mu" href={link.href}>
                     {link.label}
                   </Link>
                 ))}
@@ -59,12 +58,18 @@ export default function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 text-small text-ink-muted">
+        <div className="mu sm" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
           <span>&copy; {new Date().getFullYear()} Aeorch</span>
-          <Button variant="quiet" size="sm" className="text-ink-muted md:hidden" onClick={toggleTheme}>
+          <button className="b mb" type="button" style={{ border: 0, padding: 0, height: 44, fontWeight: 500 }} onClick={toggleTheme}>
             {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
-          </Button>
-          <Endorsement />
+          </button>
+          <a href="https://vebitix.com" style={{ display: 'inline-flex', alignItems: 'baseline', gap: 5, fontSize: 15 }}>
+            by
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="vl" src="/logo/vebitix-wordmark.svg" alt="vebitix" style={{ height: 16 }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="vd" src="/logo/vebitix-wordmark-reversed.svg" alt="vebitix" style={{ height: 16 }} />
+          </a>
         </div>
       </div>
     </footer>

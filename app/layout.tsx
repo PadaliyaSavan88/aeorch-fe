@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Schibsted_Grotesk, Spline_Sans_Mono } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
+import './marketing.css';
 
 const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
