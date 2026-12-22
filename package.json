@@ -11,7 +11,9 @@
     "e2e": "node scripts/e2e-full-flow.mjs",
     "seo:check": "node scripts/check-indexing.mjs",
     "llms:generate": "node scripts/generate-llms-txt.mjs",
-    "design:check": "node scripts/check-design.mjs"
+    "design:check": "node scripts/check-design.mjs",
+    "visual:check": "node scripts/visual/compare.mjs",
+    "visual:references": "node scripts/visual/render-references.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^15.2.4",
