@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { getAllPosts } from '@/lib/blog';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import BlogListClient from '@/components/blog/BlogListClient';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
@@ -34,11 +32,9 @@ export default function BlogPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader active="blog" />
+      <MarketingPage active="blog">
         <BlogListClient posts={posts} />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }
