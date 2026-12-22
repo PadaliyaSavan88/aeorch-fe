@@ -1,64 +1,91 @@
-'use client';
-
-import Link from 'next/link';
-import { Target, Zap, Users, ArrowRight } from 'lucide-react';
-import { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
-
-const PILLARS = [
-  { icon: Target, title: 'Our mission', desc: 'Help every website owner understand and improve their presence in the AI era of search.' },
-  { icon: Zap, title: 'Free first', desc: '20 page credits per month, forever free. Earn more by referring friends — no cap.' },
-  { icon: Users, title: 'Built for everyone', desc: 'From solo bloggers to marketing teams. No SEO expertise required.' },
-];
+/*
+ * About page body, built from the redesign mockup (canvas board "About") on the .mk styles
+ * in app/marketing.css.
+ */
 
 export default function AboutBody() {
-  const { theme } = useSiteTheme();
-  const card: React.CSSProperties = { border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card };
-
   return (
     <>
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '90px 24px 50px', textAlign: 'center' }}>
-        <h1 style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 16px' }}>About Aeorch</h1>
-        <p style={{ fontSize: 17, color: theme.textSecondary, margin: 0, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
-          We built the SEO audit tool we wished existed when AI search became mainstream.
+      <section className="w" style={{ paddingTop: "56px", paddingBottom: "64px", display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
+        <h1 className="s" style={{ maxWidth: "820px" }}>
+          Search changed. The
+          {' '}
+          <span className="hl">
+            reports
+          </span>
+          {' '}
+          hadn&apos;t.
+        </h1>
+        <p className="ld" style={{ maxWidth: "640px" }}>
+          We built the audit tool we wished existed when AI search became mainstream.
         </p>
       </section>
-
-      <section style={{ maxWidth: 720, margin: '0 auto', padding: '0 24px 24px' }}>
-        <div className="prose-blog">
-          <h2>Why we built Aeorch</h2>
+      <section className="w g" style={{ paddingBottom: "96px" }}>
+        <h2>
+          Why we built Aeorch
+        </h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", fontSize: "18px", lineHeight: "30px", maxWidth: "640px" }}>
           <p>
-            When AI-powered search tools — <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a>, <a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer">Perplexity</a>, <a href="https://blog.google/products/search/generative-ai-search/" target="_blank" rel="noopener noreferrer">Google AI Overviews</a> — became mainstream, most website owners had no way to know whether their sites were optimised for this new layer of discovery. Traditional SEO tools check Google signals. Nobody was checking AI signals.
+            When ChatGPT, Perplexity and Google AI Overviews became mainstream, most site owners had no way to know whether their sites were ready for this new layer of discovery. Traditional SEO tools check Google signals. Nobody was checking AI signals.
           </p>
           <p>
-            Aeorch was built to fill that gap. We check not just whether your website ranks in Google, but whether it&apos;s discoverable, readable, and citable by the AI engines that are increasingly where people go for answers.
+            Aeorch fills that gap. It checks not only whether a site ranks in Google, but whether AI engines can find it, read it and cite it.
           </p>
-          <h2>What Aeorch checks</h2>
-          <p>Every Aeorch scan checks five dimensions:</p>
+          <p>
+            Agencies feel this first. Clients ask why ChatGPT doesn&apos;t mention them, and someone has to answer with more than a shrug. Aeorch gives that person a score, a cause and a next step.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 20, margin: '32px 0 48px' }}>
-          {PILLARS.map(({ icon: Icon, title, desc }) => (
-            <div key={title} style={{ ...card, padding: 24, textAlign: 'center' }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'color-mix(in srgb, var(--action) 13%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
-                <Icon className="w-5 h-5" style={{ color: SITE_ACCENT }} />
-              </div>
-              <h3 style={{ fontWeight: 700, fontSize: 14.5, margin: '0 0 6px' }}>{title}</h3>
-              <p style={{ fontSize: 13, color: theme.textSecondary, margin: 0, lineHeight: 1.6 }}>{desc}</p>
+      </section>
+      <section style={{ background: "var(--sk)" }}>
+        <div className="w sec" style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
+          <h2>
+            What we hold to
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "32px 48px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Say what to do next
+              </h3>
+              <p className="mu">
+                A list of 6,000 issues helps nobody. Three ranked fixes do.
+              </p>
             </div>
-          ))}
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Plain words
+              </h3>
+              <p className="mu">
+                No SEO expertise needed to read a report, and none needed to present one.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Free to start
+              </h3>
+              <p className="mu">
+                20 page credits every month, and a free llms.txt generator with no login.
+              </p>
+            </div>
+          </div>
         </div>
-
-        <div style={{ textAlign: 'center', paddingBottom: 60 }}>
-          <Link
-            href="/scan"
-            className="inline-flex items-center gap-2"
-            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
-            onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-            onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-          >
-            Try Aeorch free <ArrowRight className="w-4 h-4" />
-          </Link>
+      </section>
+      <section className="w sec g" style={{ alignItems: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
+          <h2>
+            Made by Vebitix
+          </h2>
+          <p className="mu" style={{ maxWidth: "460px" }}>
+            Vebitix is an independent product studio behind a family of small, focused apps and the Beyond Semicolon YouTube channel. Aeorch is one of them.
+          </p>
+          <a href="https://vebitix.com" style={{ fontWeight: "600" }}>
+            See what else Vebitix makes
+          </a>
+        </div>
+        <div className="cd" style={{ height: "240px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="vl" src="/logo/vebitix-wordmark.svg" alt="vebitix" style={{ height: "44px" }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="vd" src="/logo/vebitix-wordmark-reversed.svg" alt="vebitix" style={{ height: "44px" }} />
         </div>
       </section>
     </>
