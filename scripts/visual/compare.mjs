@@ -31,25 +31,127 @@ async function raw(file) {
   return { data, width: info.width, height: info.height };
 }
 
+function rowBad(a, b, ya, yb, diff) {
+  let bad = 0;
+  const w = Math.min(a.width, b.width);
+  for (let x = 0; x < w; x++) {
+    const ia = (ya * a.width + x) * 3;
+    const ib = (yb * b.width + x) * 3;
+    const d = Math.abs(a.data[ia] - b.data[ib]) + Math.abs(a.data[ia + 1] - b.data[ib + 1]) + Math.abs(a.data[ia + 2] - b.data[ib + 2]);
+    if (d > CHANNEL_TOLERANCE) {
+      bad++;
+      if (diff) {
+        diff[ia] = 230;
+        diff[ia + 1] = 30;
+        diff[ia + 2] = 30;
+      }
+    }
+  }
+  return bad;
+}
+
 // Compares rows [fromA, fromA+rows) of a against [fromB, fromB+rows) of b.
 function diffRegion(a, b, fromA, fromB, rows, diff) {
   let bad = 0;
-  const w = Math.min(a.width, b.width);
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < w; x++) {
-      const ia = ((fromA + y) * a.width + x) * 3;
-      const ib = ((fromB + y) * b.width + x) * 3;
-      const d = Math.abs(a.data[ia] - b.data[ib]) + Math.abs(a.data[ia + 1] - b.data[ib + 1]) + Math.abs(a.data[ia + 2] - b.data[ib + 2]);
-      if (d > CHANNEL_TOLERANCE) {
-        bad++;
-        if (diff) {
-          const id = ((fromA + y) * a.width + x) * 3;
-          diff[id] = 230;
-          diff[id + 1] = 30;
-          diff[id + 2] = 30;
-        }
-      }
+  for (let y = 0; y < rows; y++) bad += rowBad(a, b, fromA + y, fromB + y, diff);
+  return bad;
+}
+
+// Row signature: channels quantized so tiny antialiasing changes still hash alike.
+function rowHashes(img) {
+  const out = new Array(img.height);
+  for (let y = 0; y < img.height; y++) {
+    let h = 2166136261;
+    const start = y * img.width * 3;
+    for (let i = start; i < start + img.width * 3; i++) {
+      h ^= img.data[i] >> 5;
+      h = Math.imul(h, 16777619);
     }
+    out[y] = h >>> 0;
+  }
+  return out;
+}
+
+// Myers diff over row hashes. Returns the edit script as runs of 'eq', 'del' (ref only) and
+// 'ins' (actual only), or null when the pages are too different to align.
+function myers(a, b, maxD = 3000) {
+  const n = a.length;
+  const m = b.length;
+  const max = n + m;
+  const trace = [];
+  let v = new Int32Array(2 * max + 2);
+  const off = max + 1;
+  for (let d = 0; d <= Math.min(max, maxD); d++) {
+    trace.push(v.slice(off - d - 1, off + d + 2));
+    for (let k = -d; k <= d; k += 2) {
+      let x = k === -d || (k !== d && v[off + k - 1] < v[off + k + 1]) ? v[off + k + 1] : v[off + k - 1] + 1;
+      let y = x - k;
+      while (x < n && y < m && a[x] === b[y]) {
+        x++;
+        y++;
+      }
+      v[off + k] = x;
+      if (x >= n && y >= m) return backtrack(trace, a.length, b.length, d);
+    }
+  }
+  return null;
+}
+
+function backtrack(trace, n, m, dEnd) {
+  const ops = [];
+  let x = n;
+  let y = m;
+  for (let d = dEnd; d > 0; d--) {
+    const vs = trace[d];
+    const get = k => vs[k + d + 1];
+    const k = x - y;
+    const prevK = k === -d || (k !== d && get(k - 1) < get(k + 1)) ? k + 1 : k - 1;
+    const prevX = get(prevK);
+    const prevY = prevX - prevK;
+    while (x > prevX && y > prevY) {
+      ops.push(['eq', x - 1, y - 1]);
+      x--;
+      y--;
+    }
+    if (x === prevX) ops.push(['ins', null, y - 1]);
+    else ops.push(['del', x - 1, null]);
+    x = prevX;
+    y = prevY;
+  }
+  while (x > 0 && y > 0) {
+    ops.push(['eq', x - 1, y - 1]);
+    x--;
+    y--;
+  }
+  return ops.reverse();
+}
+
+// Shift-tolerant comparison. Rows are aligned with a diff, so an intended change (a removed
+// link) costs only its own height instead of shifting everything below it. Aligned rows, and
+// removed rows paired with inserted ones, are compared pixel by pixel; unpaired rows count as
+// fully different.
+function diffAligned(act, ref, diff) {
+  const w = Math.min(act.width, ref.width);
+  const ops = myers(rowHashes(ref), rowHashes(act));
+  if (!ops) return diffRegion(act, ref, 0, 0, Math.min(act.height, ref.height), diff) + Math.abs(act.height - ref.height) * w;
+  let bad = 0;
+  for (let i = 0; i < ops.length; ) {
+    if (ops[i][0] === 'eq') {
+      bad += rowBad(act, ref, ops[i][2], ops[i][1], diff);
+      i++;
+      continue;
+    }
+    const dels = [];
+    const ins = [];
+    while (i < ops.length && ops[i][0] !== 'eq') {
+      if (ops[i][0] === 'del') dels.push(ops[i][1]);
+      else ins.push(ops[i][2]);
+      i++;
+    }
+    const pairs = Math.min(dels.length, ins.length);
+    for (let k = 0; k < pairs; k++) bad += rowBad(act, ref, ins[k], dels[k], diff);
+    bad += (dels.length - pairs + ins.length - pairs) * w;
+    for (const y of ins.slice(pairs)) for (let x = 0; x < act.width; x++) diff.fill(0, (y * act.width + x) * 3 + 1, (y * act.width + x) * 3 + 3), (diff[(y * act.width + x) * 3] = 230);
   }
   return bad;
 }
@@ -97,8 +199,7 @@ async function main() {
           let note;
           if (p.mode === 'pixel') {
             const diff = Buffer.from(act.data).map(v => Math.round(v * 0.35 + 165));
-            const rows = Math.min(act.height, ref.height);
-            const bad = diffRegion(act, ref, 0, 0, rows, diff) + Math.abs(heightDelta) * width;
+            const bad = diffAligned(act, ref, diff);
             share = bad / (Math.max(act.height, ref.height) * width);
             await sharp(diff, { raw: { width: act.width, height: act.height, channels: 3 } }).png().toFile(path.join(OUT, `${key}.diff.png`));
             note = `height ${act.height} vs ${ref.height}`;
