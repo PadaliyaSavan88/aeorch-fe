@@ -176,3 +176,34 @@
   .mk .dn { display: none !important; }
   .mk .mb { display: inline-flex !important; }
 }
+
+/*
+ * Article body: a post's Markdown, styled to the Article mockup. Every block is a flex item
+ * 24px apart; the first paragraph is the lead.
+ */
+.mk .art { display: flex; flex-direction: column; gap: 24px; }
+.mk .art > * { margin: 0; }
+.mk .art p { font-size: 18px; line-height: 30px; }
+.mk .art.prose-blog > p:first-child { font-size: 20px; line-height: 31px; }
+.mk .art h2 { font-size: 28px; line-height: 34px; padding-top: 20px; }
+.mk .art h3 { font-size: 20px; line-height: 28px; padding-top: 8px; }
+.mk .art ul,
+.mk .art ol { display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 30px; list-style: none; padding: 0; }
+.mk .art li { position: relative; padding-left: 22px; }
+.mk .art ul > li::before { content: ''; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; background: var(--ink); }
+.mk .art ol { counter-reset: art; }
+.mk .art ol > li { counter-increment: art; padding-left: 28px; }
+.mk .art ol > li::before { content: counter(art) '.'; position: absolute; left: 0; font-weight: 600; }
+.mk .art li > ul,
+.mk .art li > ol { margin-top: 12px; }
+.mk .art strong { font-weight: 700; }
+.mk .art code { font: 400 15px/24px var(--font-mono); padding: 1px 5px; border-radius: 4px; background: var(--sk); }
+.mk .art pre { padding: 24px; border: 1px solid var(--ln); border-radius: 14px; background: var(--sk); white-space: pre-wrap; overflow-wrap: anywhere; }
+.mk .art pre code { padding: 0; background: none; font-size: 14px; }
+.mk .art blockquote { padding-left: 20px; border-left: 4px solid var(--ln); color: var(--mu); }
+.mk .art hr { border: 0; border-top: 1px solid var(--ln); }
+.mk .art img { max-width: 100%; height: auto; }
+.mk .art .cd { overflow-x: auto; }
+.mk .art table p,
+.mk .art td,
+.mk .art th { font-size: 16px; line-height: 24px; }
