@@ -49,6 +49,7 @@ Scanning a competitor's site to get a comparison score means analyzing a site yo
 ## Further Reading
 
 - [How Agencies Report AI Search Visibility to Clients](/blog/agency-ai-visibility-reporting)
+- [AI Share of Voice: How to Measure Competitors in AI Search](/blog/ai-share-of-voice)
 - [Google: how search ranking works](https://www.google.com/search/howsearchworks/how-search-works/ranking-results/)
 - [Website Authority Checker: What It Measures](/blog/website-authority-checker)
 - [Best AEO Tools for Agencies in 2026 (Compared)](/blog/best-aeo-tools-for-agencies)

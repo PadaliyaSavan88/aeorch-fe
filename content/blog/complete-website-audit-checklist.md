@@ -115,6 +115,7 @@ The free plan covers 20 pages per month, enough to fully audit most small-to-mid
 ## Further Reading
 
 - [SEO vs AEO vs GEO: The Complete Guide](/blog/seo-aeo-geo-guide)
+- [Free AEO Audit Template for Agencies (47 Checks)](/blog/aeo-audit-template)
 - [Google Search Central: Structured Data Documentation](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
 - [llmstxt.org: the llms.txt standard](https://llmstxt.org)
 
