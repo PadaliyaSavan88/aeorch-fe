@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import FreeToolBody from '@/components/free-tool/FreeToolBody';
+import { FREE_TOOL_FAQ } from '@/components/free-tool/freeToolFaq';
+import { FREE_TOOL_STEPS } from '@/components/free-tool/freeToolSteps';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 
@@ -35,27 +35,27 @@ const webPageJsonLd = {
   dateModified: '2026-08-18',
 };
 
-// Kept in sync with the STEPS array in components/free-tool/FreeToolBody.tsx — structured data should match visible content.
+// Generated from the visible steps so the structured data always matches the page.
 const howToJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to generate an llms.txt file for your site',
-  step: [
-    { '@type': 'HowToStep', name: 'Paste your site URL', text: 'No login or credits required — just the domain you want to check.' },
-    { '@type': 'HowToStep', name: 'Aeorch checks AI-crawler access', text: 'We check whether major AI bots (GPTBot, ClaudeBot, Google-Extended, PerplexityBot) can access your site, and whether llms.txt and ai-plugin.json already exist.' },
-    { '@type': 'HowToStep', name: 'Download or copy the generated files', text: 'If either file is missing, Aeorch generates it from your site so you can drop it straight in.' },
-  ],
+  step: FREE_TOOL_STEPS.map(step => ({
+    '@type': 'HowToStep',
+    name: step.title.replace(/^\d+\.\s*/, ''),
+    text: step.text,
+  })),
 };
 
-// Kept in sync with the FAQS array in components/free-tool/FreeToolBody.tsx — structured data should match visible content.
+// Generated from the visible questions so the structured data always matches the page.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'Is the llms.txt generator really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — no login, no scan credits, no card required. Every check is free.' } },
-    { '@type': 'Question', name: 'What does the free tool check?', acceptedAnswer: { '@type': 'Answer', text: 'It checks whether major AI bots can access your site, and whether you already have an llms.txt and ai-plugin.json file.' } },
-    { '@type': 'Question', name: 'What if my site already has these files?', acceptedAnswer: { '@type': 'Answer', text: "You'll see a confirmation that llms.txt and ai-plugin.json are already present — nothing to generate." } },
-  ],
+  mainEntity: FREE_TOOL_FAQ.map(item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
 };
 
 export default function FreeToolPage() {
@@ -65,11 +65,9 @@ export default function FreeToolPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader active="free-tool" />
+      <MarketingPage active="free-tool">
         <FreeToolBody />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }

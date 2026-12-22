@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { MDXRemote } from 'next-mdx-remote/rsc';
-import remarkGfm from 'remark-gfm';
 import { getPost, getAllPosts } from '@/lib/blog';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
-import BlogReaderClient from '@/components/blog/BlogReaderClient';
+import MarketingPage from '@/components/site/MarketingPage';
+import ArticleView from '@/components/blog/ArticleView';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 
@@ -100,13 +96,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
-      <SiteThemeProvider>
-        <MarketingHeader active="blog" />
-        <BlogReaderClient post={post}>
-          <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
-        </BlogReaderClient>
-        <SiteFooter />
-      </SiteThemeProvider>
+      <MarketingPage active="blog">
+        <ArticleView post={post} />
+      </MarketingPage>
     </>
   );
 }

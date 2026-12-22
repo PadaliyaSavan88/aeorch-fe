@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import FeaturesBody from '@/components/features/FeaturesBody';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
@@ -20,10 +18,8 @@ export const metadata: Metadata = {
 
 export default function FeaturesPage() {
   return (
-    <SiteThemeProvider>
-      <MarketingHeader active="product" />
+    <MarketingPage active="product">
       <FeaturesBody />
-      <SiteFooter />
-    </SiteThemeProvider>
+    </MarketingPage>
   );
 }

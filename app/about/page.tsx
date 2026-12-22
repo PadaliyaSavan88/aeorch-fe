@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import AboutBody from '@/components/about/AboutBody';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
@@ -49,11 +47,9 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader />
+      <MarketingPage>
         <AboutBody />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }

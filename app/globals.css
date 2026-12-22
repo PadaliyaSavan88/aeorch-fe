@@ -133,7 +133,9 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* none, not a short duration: transition-property defaults to all, so a forced duration would
+         turn every style change into a transition and can leave a stale frame painted. */
+      transition: none !important;
     }
   }
 }
@@ -192,73 +194,74 @@
 }
 
 /*
- * Long-form prose (blog posts, About, Privacy). The post body is rendered on the server,
- * so it reads the theme from CSS variables rather than from React state.
+ * Long-form prose (About, Privacy until their redesign). The redesigned article body keeps the
+ * class for its structured data but is styled by .art in marketing.css, hence :not(.art).
+ * It reads the theme from CSS variables rather than from React state.
  */
-.prose-blog {
+.prose-blog:not(.art) {
   color: var(--ink);
   /* Widths stay with each page's layout until its own redesign step. */
   max-width: none;
 }
-.prose-blog h2 {
+.prose-blog:not(.art) h2 {
   font-size: 24px;
   line-height: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 40px 0 14px;
 }
-.prose-blog h3 {
+.prose-blog:not(.art) h3 {
   font-size: 20px;
   line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 28px 0 10px;
 }
-.prose-blog p {
+.prose-blog:not(.art) p {
   font-size: 16px;
   line-height: 26px;
   margin: 0 0 20px;
 }
-.prose-blog ul,
-.prose-blog ol {
+.prose-blog:not(.art) ul,
+.prose-blog:not(.art) ol {
   font-size: 16px;
   line-height: 26px;
   margin: 0 0 20px;
   padding-left: 22px;
 }
-.prose-blog ul {
+.prose-blog:not(.art) ul {
   list-style-type: disc;
 }
-.prose-blog ol {
+.prose-blog:not(.art) ol {
   list-style-type: decimal;
 }
-.prose-blog li {
+.prose-blog:not(.art) li {
   margin-bottom: 6px;
 }
-.prose-blog li::marker {
+.prose-blog:not(.art) li::marker {
   color: var(--ink-muted);
 }
-.prose-blog a {
+.prose-blog:not(.art) a {
   color: var(--link);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 150ms ease-out;
 }
-.prose-blog a:hover {
+.prose-blog:not(.art) a:hover {
   color: var(--ink-muted);
 }
-.prose-blog strong {
+.prose-blog:not(.art) strong {
   font-weight: 700;
 }
-.prose-blog :not(pre) > code {
+.prose-blog:not(.art) :not(pre) > code {
   font-family: var(--font-mono);
   background: var(--surface-sunken);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
   font-size: 0.9em;
 }
-.prose-blog pre {
+.prose-blog:not(.art) pre {
   font-family: var(--font-mono);
   background: var(--surface-sunken);
   border: 1px solid var(--line);
@@ -269,11 +272,11 @@
   line-height: 22px;
   margin: 0 0 20px;
 }
-.prose-blog pre code {
+.prose-blog:not(.art) pre code {
   background: none;
   padding: 0;
 }
-.prose-blog table {
+.prose-blog:not(.art) table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
@@ -281,18 +284,18 @@
   font-variant-numeric: tabular-nums;
   margin: 0 0 24px;
 }
-.prose-blog th {
+.prose-blog:not(.art) th {
   text-align: left;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line-strong);
   font-weight: 600;
 }
-.prose-blog td {
+.prose-blog:not(.art) td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
-.prose-blog blockquote {
+.prose-blog:not(.art) blockquote {
   border-left: 3px solid var(--line-strong);
   padding-left: 16px;
   color: var(--ink-muted);

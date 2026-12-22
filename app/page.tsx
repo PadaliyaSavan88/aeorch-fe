@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
-import LandingBody from '@/components/landing/LandingBody';
+import MarketingPage from '@/components/site/MarketingPage';
+import HomeBody from '@/components/landing/HomeBody';
+import { HOME_FAQ } from '@/components/landing/homeFaq';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 
@@ -74,19 +73,15 @@ const howToJsonLd = {
   ],
 };
 
+// Generated from the visible questions so the structured data always matches the page.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'What is AEO (Answer Engine Optimization)?', acceptedAnswer: { '@type': 'Answer', text: 'AEO stands for Answer Engine Optimization — the practice of structuring your content so AI-powered search engines like ChatGPT, Perplexity, and Google AI Overviews can extract and surface your answers as direct citations rather than just links.' } },
-    { '@type': 'Question', name: 'What is GEO (Generative Engine Optimization)?', acceptedAnswer: { '@type': 'Answer', text: 'GEO (Generative Engine Optimization) focuses on making your content trustworthy enough for large language models (LLMs) to reference and generate around. Key GEO signals include content depth, named author attribution, publication dates, and external citations to authoritative sources.' } },
-    { '@type': 'Question', name: 'What is the difference between SEO, AEO and GEO?', acceptedAnswer: { '@type': 'Answer', text: 'SEO targets traditional search engines like Google for ranked results. AEO targets AI answer engines (ChatGPT, Perplexity, AI Overviews) for direct citations using structured data like FAQPage and HowTo schemas. GEO targets LLMs for content generation trust, using signals like authorship, depth, and external citations.' } },
-    { '@type': 'Question', name: 'How do I improve my AEO score?', acceptedAnswer: { '@type': 'Answer', text: 'To improve your AEO score: (1) Add FAQPage structured data to Q&A pages, (2) Use question-based H2/H3 headings (What, How, Why), (3) Add HowTo and Article schema for instructional content, (4) Write concise direct answers after each question heading, (5) Ensure AI bots like GPTBot and ClaudeBot can crawl your site via robots.txt.' } },
-    { '@type': 'Question', name: 'How do I check my GEO relevance score?', acceptedAnswer: { '@type': 'Answer', text: 'Aeorch checks your GEO score by analyzing content depth (minimum word count per page), definitional sentences ("What is X"), statistical references, named author attribution, publication dates, and external citations to authoritative sources. Each signal contributes to your GEO score out of 100.' } },
-    { '@type': 'Question', name: 'What is an llms.txt file and why do I need one?', acceptedAnswer: { '@type': 'Answer', text: 'An llms.txt file (at yourdomain.com/llms.txt) tells AI models which pages on your site are most important and how to summarise your content — similar to robots.txt but designed for large language models. Aeorch auto-generates a complete llms.txt from your crawled pages.' } },
-    { '@type': 'Question', name: 'Is Aeorch a free SEO audit tool?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — Aeorch is free with 20 page credits per month. One credit equals one page scanned. You earn an additional 20 credits for every friend you refer (and they get 20 too). There is no credit card required.' } },
-    { '@type': 'Question', name: 'How is Aeorch different from other SEO audit tools?', acceptedAnswer: { '@type': 'Answer', text: 'Most SEO tools only audit traditional Google signals. Aeorch is built for the AI era — it audits AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), and AI Compatibility alongside classic SEO. It checks whether 10+ major AI bots including GPTBot, ClaudeBot, Google-Extended, and PerplexityBot can access your site, and generates llms.txt and ai-plugin.json files automatically.' } },
-  ],
+  mainEntity: HOME_FAQ.map(item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
 };
 
 export default function HomePage() {
@@ -97,13 +92,9 @@ export default function HomePage() {
       <JsonLd data={howToJsonLd} />
       <JsonLd data={faqJsonLd} />
 
-      <SiteThemeProvider>
-        <MarketingHeader />
-        <main>
-          <LandingBody />
-        </main>
-        <SiteFooter />
-      </SiteThemeProvider>
+      <MarketingPage>
+        <HomeBody />
+      </MarketingPage>
     </>
   );
 }
