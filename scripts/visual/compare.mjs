@@ -192,23 +192,25 @@ async function main() {
             continue;
           }
           const actualFile = path.join(OUT, `${key}.actual.png`);
-          await capture(browser, p.route, theme, width, actualFile);
-          const [act, ref] = await Promise.all([raw(actualFile), raw(refFile)]);
-          const heightDelta = act.height - ref.height;
-          let share;
-          let note;
-          if (p.mode === 'pixel') {
-            const diff = Buffer.from(act.data).map(v => Math.round(v * 0.35 + 165));
-            const bad = diffAligned(act, ref, diff);
-            share = bad / (Math.max(act.height, ref.height) * width);
-            await sharp(diff, { raw: { width: act.width, height: act.height, channels: 3 } }).png().toFile(path.join(OUT, `${key}.diff.png`));
-            note = `height ${act.height} vs ${ref.height}`;
-          } else {
+          const measure = async () => {
+            await capture(browser, p.route, theme, width, actualFile);
+            const [act, ref] = await Promise.all([raw(actualFile), raw(refFile)]);
+            if (p.mode === 'pixel') {
+              const diff = Buffer.from(act.data).map(v => Math.round(v * 0.35 + 165));
+              const bad = diffAligned(act, ref, diff);
+              await sharp(diff, { raw: { width: act.width, height: act.height, channels: 3 } }).png().toFile(path.join(OUT, `${key}.diff.png`));
+              return { share: bad / (Math.max(act.height, ref.height) * width), note: `height ${act.height} vs ${ref.height}` };
+            }
             const head = diffRegion(act, ref, 0, 0, Math.min(BAND.header, act.height, ref.height));
             const fr = Math.min(BAND.footer, act.height, ref.height);
             const foot = diffRegion(act, ref, act.height - fr, ref.height - fr, fr);
-            share = (head + foot) / ((BAND.header + fr) * width);
-            note = `frame only; height ${act.height} vs ${ref.height}`;
+            return { share: (head + foot) / ((BAND.header + fr) * width), note: `frame only; height ${act.height} vs ${ref.height}` };
+          };
+          // A dev server can serve a page mid-compile or mid-hydration; a real difference fails twice.
+          let { share, note } = await measure();
+          if (share > THRESHOLD) {
+            ({ share, note } = await measure());
+            note += ', recaptured';
           }
           const ok = share <= THRESHOLD;
           results.push({ key, ok, share, note });
