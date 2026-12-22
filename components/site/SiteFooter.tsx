@@ -42,7 +42,7 @@ export default function SiteFooter() {
       <div className="w" style={{ paddingTop: 56, paddingBottom: 40, display: 'flex', flexDirection: 'column', gap: 48 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '40px 64px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 280 }}>
-            <Logo height={24} />
+            <Logo height={24} width={133} />
             <span className="mu">Know what to fix first.</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 72px' }}>

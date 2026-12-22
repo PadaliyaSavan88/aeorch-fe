@@ -16,22 +16,24 @@ type LogoProps = {
   variant?: 'lockup' | 'mark-small';
   /** Rendered height in px. */
   height?: number;
+  /** Rendered width in px; defaults to the width that keeps the aspect ratio. */
+  width?: number;
   /** Accessible name. Pass an empty string when a parent link already names it. */
   label?: string;
   className?: string;
 };
 
-export default function Logo({ variant = 'lockup', height = 26, label = 'Aeorch', className }: LogoProps) {
+export default function Logo({ variant = 'lockup', height = 26, width, label = 'Aeorch', className }: LogoProps) {
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
   if (variant === 'mark-small') {
     return (
-      <svg viewBox="4 8 88 80" height={height} width={(height * 88) / 80} className={className} {...a11y}>
+      <svg viewBox="4 8 88 80" height={height} width={width ?? (height * 88) / 80} className={className} {...a11y}>
         <path fill="var(--action)" d={MARK_SMALL} />
       </svg>
     );
   }
   return (
-    <svg viewBox="4 8 449.41 81.33" height={height} width={(height * 449.41) / 81.33} className={className} {...a11y}>
+    <svg viewBox="4 8 449.41 81.33" height={height} width={width ?? (height * 449.41) / 81.33} className={className} {...a11y}>
       <path fill="var(--action)" d={MARK} />
       <path fill="var(--ink)" d={WORDMARK} />
     </svg>

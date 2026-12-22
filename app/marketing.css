@@ -2,7 +2,9 @@
  * Public page styles, ported from the redesign mockups' shared stylesheet so the pages match
  * the designs exactly. Everything is scoped under .mk (the wrapper MarketingPage renders), and
  * the mockups' short variable names are aliases of the design tokens in globals.css, so the
- * theme still comes from <html data-theme>. Spec: docs/specs/redesign-public-pages.md.
+ * theme still comes from <html data-theme>. The mockups' container queries are media queries
+ * here: .mk always spans the window, and container queries hit a Chrome repaint bug on the
+ * highlighted heading text. Spec: docs/specs/redesign-public-pages.md.
  */
 .mk {
   --pg: var(--surface);
@@ -19,7 +21,6 @@
   --gs: var(--good-soft);
   --bd: var(--bad);
   --bs: var(--bad-soft);
-  container-type: inline-size;
   min-height: 100vh;
   background: var(--pg);
   color: var(--ink);
@@ -162,10 +163,10 @@
 .mk .vd { display: var(--show-on-dark); }
 .mk .mb { display: none; }
 
-@container (max-width: 1160px) {
+@media (max-width: 1160px) {
   .mk .he { grid-template-columns: minmax(0, 1fr); }
 }
-@container (max-width: 760px) {
+@media (max-width: 760px) {
   .mk .w { padding-left: 24px; padding-right: 24px; }
   .mk .sec { padding-top: 64px; padding-bottom: 64px; }
   .mk h1,
