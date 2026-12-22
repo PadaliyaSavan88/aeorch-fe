@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import PricingBody from '@/components/pricing/PricingBody';
+import { PRICING_FAQ } from '@/components/pricing/pricingFaq';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 
@@ -35,16 +34,15 @@ const webPageJsonLd = {
   dateModified: '2026-08-18',
 };
 
-// Kept in sync with the FAQS array in components/pricing/PricingBody.tsx — structured data should match visible content.
+// Generated from the visible questions so the structured data always matches the page.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'Can I switch plans later?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, upgrade or downgrade anytime, billing prorates automatically.' } },
-    { '@type': 'Question', name: 'What counts as a "site"?', acceptedAnswer: { '@type': 'Answer', text: 'One root domain. Subdomains you monitor separately count as additional sites.' } },
-    { '@type': 'Question', name: 'Do you offer white-label branding on Starter?', acceptedAnswer: { '@type': 'Answer', text: 'White-label PDF export is an Agency-tier feature, Starter reports carry the Aeorch mark.' } },
-    { '@type': 'Question', name: 'Is there a free option?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The llms.txt generator is free with no login, and every account starts with 20 free page credits (1 credit scores 1 page) across all 5 audit dimensions.' } },
-  ],
+  mainEntity: PRICING_FAQ.map(item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
 };
 
 export default function PricingPage() {
@@ -53,11 +51,9 @@ export default function PricingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader active="pricing" />
+      <MarketingPage active="pricing">
         <PricingBody />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }
