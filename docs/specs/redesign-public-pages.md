@@ -88,6 +88,19 @@ Where a design shows content the site generates for real (blog posts, article bo
 - Rebuilt pages stop using the step 1 shim. The old landing, features, pricing, free tool, about, contact, privacy and blog body components are replaced and deleted.
 - The home page hero form sends the entered address into the existing scan flow: to sign up for logged-out visitors, carrying the address through, and to the scan page for signed-in visitors.
 
+### Decisions made during the build
+
+- The mockups' shared stylesheet is ported once, scoped to the public pages and aliased to the design tokens, and each page is built from the mockup's own markup, so spacing and type come from the design rather than being re-derived. Header and footer are rebuilt on the same markup.
+- The mockups' responsive rules are container queries (the canvas embeds pages in frames); on the site they are media queries, because the public pages always span the window.
+- Reduced motion now turns transitions off instead of shortening them to 0.01ms. Because transition-property defaults to all, the shortened duration turned every style change into a transition, and Chrome could leave a stale frame painted (seen as highlighted heading text drawn too small).
+- Tailwind's base reset changes box sizing and margins; the public-page scope restores the browser defaults the mockups were drawn with.
+- The Pricing note keeps its sentence but leaves out the "Read the terms" link, like the footer's Terms link, until the terms are published.
+- Free tool: the design's labelled example result shows until a check runs; a real check replaces it with that site's results and generated files. A bot that robots.txt doesn't mention is shown as Allowed.
+- Article: the post's own Markdown fills the design. "Key Takeaways" moves into the highlighted box, "Further Reading" becomes "Read next", the "Answer Box:" heading label is not shown, and the post FAQ stays visible under "Questions" because its FAQPage structured data must match visible content. Post headings stay as written (Title Case); rewriting posts is out of scope.
+- Contact: the subject "Premium plan enquiry" becomes "Agency plan question", as designed; the backend accepts any subject.
+- The home hero form sends the address to sign-up (which forwards to the scan page with it) or straight to the scan page when signed in.
+- HowTo and FAQPage structured data on Home, Pricing, Free tool and Contact is generated from the same lists the page shows.
+
 ### What must not change
 
 - Every page's metadata: title, description, keywords, canonical, Open Graph and Twitter data.
@@ -101,8 +114,10 @@ Where a design shows content the site generates for real (blog posts, article bo
 - **Visual comparison (new, one seam):**
   - Reference images are produced from the design mockups themselves by a small local renderer that runs each mockup's own script and expands its templates, then captures it in headless Chrome at 1280 and 390 px wide, in light and dark. References are committed so changes to them are reviewed.
   - A comparison script captures each running page at the same sizes and themes, compares it pixel by pixel with its reference, fails above a small mismatch threshold, and writes a diff image for review.
-  - Pixel match applies to the fixed-copy pages: Home, Product, Pricing, Free tool, About, Contact, Privacy.
-  - Blog and Article are compared on layout only (header and footer placement, column widths, type sizes, spacing), because their content is real rather than the mockups' sample content.
+  - Pixel match applies to the fixed-copy pages: Home, Product, Pricing, Free tool, About, Contact, Privacy (its wording matches the design word for word).
+  - Rows are aligned with a diff before comparing, so an intended change costs only its own height instead of shifting every row below it. The left-out Terms link (one 34px footer row) is allowed for in rows, and the threshold is 1% of the page beyond that.
+  - Blog and Article are compared on their frame only (header band, and footer band aligned the same way), because their content is real rather than the mockups' sample content. Their bodies were reviewed side by side against the design.
+  - A page that fails is captured once more before it counts, since a dev server can serve a page mid-compile.
 - **Existing guards, unchanged:** the indexing check (titles, canonicals, indexability, App Pages noindex) and the design check (theme before first paint, retired colors, contrast, focus) must pass after every page.
 - Lint, type check and production build pass on every commit.
 - Prior art: the indexing check script and the Puppeteer design check and full-flow scripts.

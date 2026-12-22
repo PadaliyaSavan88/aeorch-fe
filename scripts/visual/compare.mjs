@@ -7,7 +7,7 @@
 //   band and the page height are compared.
 //
 // Usage: BASE_URL=http://localhost:3000 node scripts/visual/compare.mjs [page ...]
-// Env: THRESHOLD (share of differing pixels, default 0.02), WIDTHS, THEMES.
+// Env: THRESHOLD (share of differing pixels beyond ALLOW_ROWS, default 0.01), WIDTHS, THEMES.
 // Output: e2e-results/visual/<page>-<theme>-<width>.{actual,diff}.png and a summary.
 
 import puppeteer from 'puppeteer';
@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const REF = path.join(ROOT, 'visual/references');
 const OUT = path.join(ROOT, 'e2e-results/visual');
 const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
-const THRESHOLD = Number(process.env.THRESHOLD || 0.02);
+const THRESHOLD = Number(process.env.THRESHOLD || 0.01);
 const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : ALL_WIDTHS;
 const THEMES = process.env.THEMES ? process.env.THEMES.split(',') : ALL_THEMES;
 const CHANNEL_TOLERANCE = 40; // per-pixel sum of channel deltas below this counts as equal (antialiasing)
