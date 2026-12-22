@@ -108,7 +108,7 @@ function component(html, props) {
   return c.renderVals();
 }
 
-async function renderPage(file, dark) {
+async function renderPage(file, dark, omit = []) {
   const html = await readFile(path.join(MOCKUPS_DIR, file), 'utf8');
   const helmet = (html.match(/<helmet>([\s\S]*?)<\/helmet>/) || [])[1] || '';
   const body = (html.match(/<x-dc>([\s\S]*?)<\/x-dc>/) || [])[1].replace(/<helmet>[\s\S]*?<\/helmet>/, '');
@@ -118,8 +118,13 @@ async function renderPage(file, dark) {
   rendered = rendered
     .replace(/<img class="vl" src="\/_blob\/[^"]+"/g, `<img class="vl" src="file://${LOGO}/vebitix-wordmark.svg"`)
     .replace(/<img class="vd" src="\/_blob\/[^"]+"/g, `<img class="vd" src="file://${LOGO}/vebitix-wordmark-reversed.svg"`);
+  // Agreed departures from the design (pages.mjs "omit"), so the reference shows what should ship.
+  for (const text of omit) {
+    if (!rendered.includes(text)) throw new Error(`${file}: omit text not found: ${text}`);
+    rendered = rendered.replace(text, '');
+  }
   if (/<sc-|\{\{|<dc-import/.test(rendered)) throw new Error(`${file}: unexpanded template left`);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">${helmet}</head><body>${rendered}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">${helmet}<style>body>div{min-height:100vh}</style></head><body>${rendered}</body></html>`;
 }
 
 async function main() {
@@ -131,7 +136,7 @@ async function main() {
     for (const p of PAGES.filter(p => !only.length || only.includes(p.name))) {
       for (const theme of THEMES) {
         const file = path.join(tmp, `${p.name}-${theme}.html`);
-        await writeFile(file, await renderPage(p.mockup, theme === 'dark'));
+        await writeFile(file, await renderPage(p.mockup, theme === 'dark', p.omit));
         for (const width of WIDTHS) {
           const page = await browser.newPage();
           await page.setViewport({ width, height: 900 });
