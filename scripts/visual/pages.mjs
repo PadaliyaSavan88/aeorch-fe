@@ -10,7 +10,7 @@ export const PAGES = [
   { name: 'article', route: '/blog/explaining-aeo-geo-scores-to-clients', mockup: 'Article.dc.html', mode: 'layout' },
   { name: 'about', route: '/about', mockup: 'About.dc.html', mode: 'pixel' },
   { name: 'contact', route: '/contact', mockup: 'Contact.dc.html', mode: 'pixel' },
-  { name: 'privacy', route: '/privacy', mockup: 'Privacy.dc.html', mode: 'layout' },
+  { name: 'privacy', route: '/privacy', mockup: 'Privacy.dc.html', mode: 'pixel' },
 ];
 
 export const WIDTHS = [1280, 390];

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import SiteThemeProvider from '@/components/site/SiteThemeProvider';
-import MarketingHeader from '@/components/site/MarketingHeader';
-import SiteFooter from '@/components/site/SiteFooter';
+import MarketingPage from '@/components/site/MarketingPage';
 import PrivacyBody from '@/components/privacy/PrivacyBody';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
@@ -36,11 +34,9 @@ export default function PrivacyPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
-      <SiteThemeProvider>
-        <MarketingHeader />
+      <MarketingPage>
         <PrivacyBody />
-        <SiteFooter />
-      </SiteThemeProvider>
+      </MarketingPage>
     </>
   );
 }
