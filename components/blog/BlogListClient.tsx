@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { SITE_CATEGORIES, SITE_ACCENT, categoryColor } from '@/lib/siteTheme';
+import { SITE_CATEGORIES, SITE_ACCENT, categoryColor, scoreLabel } from '@/lib/siteTheme';
 
 export interface BlogListPost {
   slug: string;
@@ -50,12 +50,12 @@ function PostCard({ post }: { post: BlogListPost }) {
             letterSpacing: '.04em',
             textTransform: 'uppercase',
             color: catColor,
-            background: `${catColor}22`,
+            background: `color-mix(in srgb, ${catColor} 13%, transparent)`,
             padding: '4px 10px',
             borderRadius: 20,
           }}
         >
-          {post.category}
+          {scoreLabel(post.category)}
         </span>
         <span style={{ fontSize: 12, color: theme.textSecondary }}>
           {fmtDate(post.publishedAt)} · {post.readingTime} min read
@@ -72,7 +72,7 @@ function CategoryPill({ label, active, onClick }: { label: string; active: boole
   return (
     <button
       onClick={onClick}
-      className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070] focus:outline focus:outline-2 focus:outline-[#3CD070] focus:outline-offset-2"
+      className="transition-colors hover:!border-action hover:!text-action focus:outline focus:outline-2 focus:outline-action focus:outline-offset-2"
       style={{
         border: active ? `1px solid ${SITE_ACCENT}` : `1px solid ${theme.border}`,
         background: 'none',
@@ -119,7 +119,7 @@ export default function BlogListClient({ posts }: { posts: BlogListPost[] }) {
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Search articles"
-          className="focus:!outline focus:!outline-2 focus:!outline-[#3CD070] focus:!outline-offset-2 focus:!border-[#3CD070]"
+          className="focus:!outline focus:!outline-2 focus:!outline-action focus:!outline-offset-2 focus:!border-action"
           style={{
             flex: 1,
             minWidth: 220,
@@ -135,7 +135,7 @@ export default function BlogListClient({ posts }: { posts: BlogListPost[] }) {
           }}
         />
         {SITE_CATEGORIES.map(c => (
-          <CategoryPill key={c} label={c} active={category === c} onClick={() => setCategory(c)} />
+          <CategoryPill key={c} label={scoreLabel(c)} active={category === c} onClick={() => setCategory(c)} />
         ))}
         <div style={{ marginLeft: 'auto', fontSize: 12.5, color: theme.textSecondary }}>{resultCount}</div>
       </section>

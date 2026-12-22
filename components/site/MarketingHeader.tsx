@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { useSiteTheme } from './SiteThemeProvider';
 import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
+import Logo from '@/components/site/Logo';
 
 export type MarketingNavKey = 'free-tool' | 'product' | 'pricing' | 'blog';
 
@@ -14,19 +15,6 @@ const navLinks: { key: MarketingNavKey; href: string; label: string }[] = [
   { key: 'pricing', href: '/pricing', label: 'Pricing' },
   { key: 'blog', href: '/blog', label: 'Blog' },
 ];
-
-function Logo() {
-  const { themeName } = useSiteTheme();
-  return (
-    <img
-      src={themeName === 'dark' ? '/logo/icon-dark.png' : '/logo/icon-light.png'}
-      alt="Aeorch"
-      width={28}
-      height={28}
-      style={{ flexShrink: 0, borderRadius: 7 }}
-    />
-  );
-}
 
 export default function MarketingHeader({
   active,
@@ -54,10 +42,7 @@ export default function MarketingHeader({
       }}
     >
       <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Logo />
-        <span style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em', color: theme.textPrimary }}>
-          Aeorch
-        </span>
+        <Logo height={28} />
       </Link>
 
       {/* Desktop nav */}
@@ -71,7 +56,7 @@ export default function MarketingHeader({
             <Link
               key={link.key}
               href={link.href}
-              className="transition-colors hover:!text-[#3CD070]"
+              className="transition-colors hover:!text-action"
               style={{ color: theme.textPrimary }}
             >
               {link.label}
@@ -89,7 +74,7 @@ export default function MarketingHeader({
         </Link>
         <button
           onClick={toggleTheme}
-          className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070] focus:outline focus:outline-2 focus:outline-[#3CD070] focus:outline-offset-2"
+          className="transition-colors hover:!border-action hover:!text-action focus:outline focus:outline-2 focus:outline-action focus:outline-offset-2"
           style={{
             background: 'none',
             border: `1px solid ${theme.border}`,
@@ -109,7 +94,7 @@ export default function MarketingHeader({
             className="transition-all"
             style={{
               background: SITE_CTA_BG,
-              color: '#F9F9F8',
+              color: 'var(--on-action)',
               padding: '9px 18px',
               borderRadius: 8,
               fontWeight: 600,
@@ -178,7 +163,7 @@ export default function MarketingHeader({
               onClick={() => setMobileOpen(false)}
               style={{
                 background: SITE_CTA_BG,
-                color: '#F9F9F8',
+                color: 'var(--on-action)',
                 padding: '10px 12px',
                 borderRadius: 8,
                 fontWeight: 600,

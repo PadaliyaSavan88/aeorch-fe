@@ -8,30 +8,64 @@ export interface SiteThemeTokens {
   textSecondary: string;
 }
 
-/** Design tokens from the Claude Design "Website redesign project" — not the site's old light/blue theme. */
-export const SITE_THEMES: Record<SiteThemeName, SiteThemeTokens> = {
-  dark: { bg: '#121314', card: '#1D1F21', border: '#34373B', textPrimary: '#F9F9F8', textSecondary: '#8E918F' },
-  light: { bg: '#F7F6F2', card: '#FFFFFF', border: '#E2DFD8', textPrimary: '#1C1D1B', textSecondary: '#6B6E69' },
+/*
+ * Transitional shim for the highlighter redesign.
+ *
+ * Colors now live in CSS variables (app/globals.css) that switch with <html data-theme>.
+ * These exports keep their old names but return references to those variables, so every
+ * page still written with inline styles follows the new palette and the active theme
+ * without per-page edits. Pages drop these imports as they are rebuilt with components/ui.
+ *
+ * Because the values are var() references, never append hex alpha digits to them
+ * (`${theme.border}88` produces an invalid color). Use withAlpha() instead.
+ */
+const TOKENS: SiteThemeTokens = {
+  bg: 'var(--surface)',
+  card: 'var(--surface-raised)',
+  border: 'var(--line)',
+  textPrimary: 'var(--ink)',
+  textSecondary: 'var(--ink-muted)',
 };
 
-/** Accent and category colors are constant across both themes. */
-export const SITE_ACCENT = '#3CD070';
-export const SITE_ACCENT_HOVER = '#5ddb8c';
+/** Both entries are identical on purpose: the active theme is chosen by CSS, not by JS. */
+export const SITE_THEMES: Record<SiteThemeName, SiteThemeTokens> = { dark: TOKENS, light: TOKENS };
 
-/** Deep-green CTA button color (sidebar/primary-button color) — constant across both themes. */
-export const SITE_CTA_BG = '#2A4736';
-export const SITE_CTA_BG_HOVER = '#35573F';
+/** Former bright-green accent. Now the action color: ink on light, yellow on dark. */
+export const SITE_ACCENT = 'var(--action)';
+export const SITE_ACCENT_HOVER = 'var(--action)';
 
-export const SITE_CATEGORY_COLORS: Record<string, string> = {
-  SEO: '#3CD070',
-  AEO: '#D9A441',
-  GEO: '#7FB2FF',
-  Authority: '#B57FE0',
-  'AI Compatibility': '#E0533C',
+/** Former deep-green call-to-action fill. Pair with SITE_ON_CTA for text on top of it. */
+export const SITE_CTA_BG = 'var(--action)';
+export const SITE_CTA_BG_HOVER = 'var(--action)';
+export const SITE_ON_CTA = 'var(--on-action)';
+
+/** Mix a color (hex or var()) with transparency. pct is 0 to 100. */
+export function withAlpha(color: string, pct: number): string {
+  return `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+}
+
+/*
+ * The five scores. Always shown in this order and with these labels. The keys are the
+ * values stored in blog frontmatter and sent by the API; they never change.
+ */
+export const SCORE_ORDER = ['SEO', 'AEO', 'GEO', 'AI Compatibility', 'Authority'] as const;
+
+const SCORE_LABELS: Record<string, string> = {
+  SEO: 'SEO',
+  AEO: 'AEO',
+  GEO: 'GEO',
+  'AI Compatibility': 'AI compatibility',
+  Authority: 'Authority',
 };
 
-export const SITE_CATEGORIES = ['All', 'SEO', 'AEO', 'GEO', 'Authority', 'AI Compatibility'] as const;
+/** Display label for a score key, in sentence case. Unknown keys pass through. */
+export function scoreLabel(key: string): string {
+  return SCORE_LABELS[key] ?? key;
+}
 
-export function categoryColor(category: string, fallback: string): string {
-  return SITE_CATEGORY_COLORS[category] ?? fallback;
+export const SITE_CATEGORIES = ['All', ...SCORE_ORDER] as const;
+
+/** Scores are no longer told apart by color; each is named in words. */
+export function categoryColor(_category: string, fallback: string): string {
+  return fallback;
 }

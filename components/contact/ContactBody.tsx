@@ -56,18 +56,18 @@ export default function ContactBody() {
       <section style={{ maxWidth: 720, margin: '0 auto', padding: '0 24px 100px' }}>
         <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 20, marginBottom: 32 }}>
           <div style={{ ...card, padding: 24 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 10, background: '#3CD07022', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+            <div style={{ width: 38, height: 38, borderRadius: 10, background: 'color-mix(in srgb, var(--action) 13%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
               <Mail className="w-5 h-5" style={{ color: SITE_ACCENT }} />
             </div>
             <h2 style={{ fontWeight: 700, fontSize: 15, margin: '0 0 4px' }}>General enquiries</h2>
             <p style={{ fontSize: 13, color: theme.textSecondary, margin: 0 }}>Questions about the product, your account, or feedback — use the form below.</p>
           </div>
           <div style={{ ...card, background: SITE_CTA_BG, border: 'none', padding: 24 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 10, background: '#ffffff1a', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
-              <MessageSquare className="w-5 h-5" style={{ color: '#7FB2FF' }} />
+            <div style={{ width: 38, height: 38, borderRadius: 10, background: 'color-mix(in srgb, var(--on-action) 10%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+              <MessageSquare className="w-5 h-5" style={{ color: 'var(--on-action)' }} />
             </div>
-            <h2 style={{ fontWeight: 700, fontSize: 15, margin: '0 0 4px', color: '#F9F9F8' }}>Premium plans</h2>
-            <p style={{ fontSize: 13, color: '#D7DED9', margin: 0 }}>
+            <h2 style={{ fontWeight: 700, fontSize: 15, margin: '0 0 4px', color: 'var(--on-action)' }}>Premium plans</h2>
+            <p style={{ fontSize: 13, color: 'var(--on-action)', margin: 0 }}>
               Unlimited credits, API access, white-label reports, and custom plans for agencies and power users — use the form below.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function ContactBody() {
               <p style={{ fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>Thanks for reaching out. We typically respond within one business day.</p>
               <button
                 onClick={() => setStatus('idle')}
-                className="transition-colors hover:!text-[#5ddb8c]"
+                className="transition-colors hover:!text-[var(--action)]"
                 style={{ fontSize: 13, color: SITE_ACCENT, background: 'none', border: 'none', cursor: 'pointer', marginTop: 4 }}
               >
                 Send another message
@@ -96,17 +96,17 @@ export default function ContactBody() {
                 <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16 }}>
                   <div>
                     <label style={label}>Name</label>
-                    <input name="name" type="text" placeholder="Jane Smith" value={form.name} onChange={handleChange} required className="focus:!border-[#3CD070] focus:!outline-none" style={inputStyle} />
+                    <input name="name" type="text" placeholder="Jane Smith" value={form.name} onChange={handleChange} required className="focus:!border-action focus:!outline-none" style={inputStyle} />
                   </div>
                   <div>
                     <label style={label}>Email</label>
-                    <input name="email" type="email" placeholder="jane@company.com" value={form.email} onChange={handleChange} required className="focus:!border-[#3CD070] focus:!outline-none" style={inputStyle} />
+                    <input name="email" type="email" placeholder="jane@company.com" value={form.email} onChange={handleChange} required className="focus:!border-action focus:!outline-none" style={inputStyle} />
                   </div>
                 </div>
 
                 <div>
                   <label style={label}>Subject</label>
-                  <select name="subject" value={form.subject} onChange={handleChange} className="focus:!border-[#3CD070] focus:!outline-none" style={inputStyle}>
+                  <select name="subject" value={form.subject} onChange={handleChange} className="focus:!border-action focus:!outline-none" style={inputStyle}>
                     {SUBJECTS.map(s => <option key={s}>{s}</option>)}
                   </select>
                 </div>
@@ -120,20 +120,20 @@ export default function ContactBody() {
                     value={form.message}
                     onChange={handleChange}
                     required
-                    className="focus:!border-[#3CD070] focus:!outline-none"
+                    className="focus:!border-action focus:!outline-none"
                     style={{ ...inputStyle, resize: 'none' }}
                   />
                 </div>
 
                 {status === 'error' && (
-                  <p style={{ fontSize: 13, color: '#E0533C', background: '#E0533C1a', border: '1px solid #E0533C55', borderRadius: 6, padding: '10px 14px', margin: 0 }}>{error}</p>
+                  <p style={{ fontSize: 13, color: 'var(--bad)', background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', borderRadius: 6, padding: '10px 14px', margin: 0 }}>{error}</p>
                 )}
 
                 <button
                   type="submit"
                   disabled={status === 'loading'}
                   className="flex items-center justify-center gap-2"
-                  style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: status === 'loading' ? 'default' : 'pointer', opacity: status === 'loading' ? 0.7 : 1, fontFamily: 'inherit' }}
+                  style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: status === 'loading' ? 'default' : 'pointer', opacity: status === 'loading' ? 0.7 : 1, fontFamily: 'inherit' }}
                   onMouseEnter={e => status !== 'loading' && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
                   onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
                 >

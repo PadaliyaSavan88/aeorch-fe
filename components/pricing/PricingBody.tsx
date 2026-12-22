@@ -50,7 +50,7 @@ function PlanCard({
       {featured && (
         <div
           style={{
-            position: 'absolute', top: -13, right: 28, background: SITE_ACCENT, color: '#121314',
+            position: 'absolute', top: -13, right: 28, background: SITE_ACCENT, color: 'var(--on-action)',
             fontSize: 11, fontWeight: 700, letterSpacing: '.03em', textTransform: 'uppercase',
             padding: '5px 12px', borderRadius: 20,
           }}
@@ -68,10 +68,10 @@ function PlanCard({
       <div style={{ fontSize: 13, color: theme.textSecondary, marginBottom: 28 }}>{blurb}</div>
       <Link
         href="/signup"
-        className={featured ? undefined : 'transition-colors hover:!border-[#3CD070] hover:![background:#3CD07014]'}
+        className={featured ? undefined : 'transition-colors hover:!border-action hover:!bg-surface-sunken'}
         style={
           featured
-            ? { display: 'block', textAlign: 'center', background: '#2A4736', color: '#F9F9F8', padding: 12, borderRadius: 8, fontWeight: 600, fontSize: 14, marginBottom: 28 }
+            ? { display: 'block', textAlign: 'center', background: 'var(--action)', color: 'var(--on-action)', padding: 12, borderRadius: 8, fontWeight: 600, fontSize: 14, marginBottom: 28 }
             : { display: 'block', textAlign: 'center', border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: 12, borderRadius: 8, fontWeight: 600, fontSize: 14, marginBottom: 28 }
         }
       >

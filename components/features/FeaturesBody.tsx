@@ -8,35 +8,35 @@ import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
 const PILLARS = [
   {
     icon: Search,
-    color: '#3CD070',
+    color: 'var(--action)',
     title: 'SEO Score',
     description: 'Audit titles, meta descriptions, H1 tags, canonical URLs, Open Graph tags and more. Fix the fundamentals that Google still rewards.',
     checks: ['Title & meta tags', 'Heading structure', 'Canonical URLs', 'OG tags'],
   },
   {
     icon: MessageSquare,
-    color: '#B57FE0',
+    color: 'var(--ink)',
     title: 'AEO Score',
     description: 'Answer Engine Optimization. Measure how well your content is structured for ChatGPT, Perplexity and other AI answer engines.',
     checks: ['FAQPage schema', 'Q&A headings', 'HowTo markup', 'Article schema'],
   },
   {
     icon: MapPin,
-    color: '#7FB2FF',
+    color: 'var(--ink)',
     title: 'GEO Score',
     description: 'Generative Engine Optimization. Ensure your content depth, citations, and signals make AI models confident enough to surface your site.',
     checks: ['Content depth', 'Author attribution', 'External citations', 'Publication dates'],
   },
   {
     icon: Bot,
-    color: '#D99E32',
+    color: 'var(--warn)',
     title: 'AI Compatibility',
     description: 'Check if 10+ AI bots can actually access your site. Generate llms.txt and ai-plugin.json to help AI engines understand your content.',
     checks: ['robots.txt AI directives', 'llms.txt file', 'ai-plugin.json', '10 AI bots checked'],
   },
   {
     icon: ShieldCheck,
-    color: '#E0533C',
+    color: 'var(--bad)',
     title: 'Authority Score',
     description: 'Trust signals that both Google and AI engines use to verify credibility — from About and Contact pages to HTTPS, social profiles and Organization schema.',
     checks: ['About & Contact pages', 'HTTPS sitewide', 'Social profile links', 'Organization schema'],
@@ -72,7 +72,7 @@ export default function FeaturesBody() {
     <>
       {/* Hero */}
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '90px 24px 50px', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: SITE_ACCENT, background: '#3CD07026', border: '1px solid #3CD07066', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
+        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: SITE_ACCENT, background: 'color-mix(in srgb, var(--action) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--action) 40%, transparent)', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
           Features & Pricing
         </div>
         <h1 className="[text-wrap:pretty]" style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 16px' }}>
@@ -85,7 +85,7 @@ export default function FeaturesBody() {
           <Link
             href="/signup"
             className="flex items-center gap-2"
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
             onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
           >
@@ -93,7 +93,7 @@ export default function FeaturesBody() {
           </Link>
           <Link
             href="/pricing"
-            className="transition-colors hover:!border-[#3CD070]"
+            className="transition-colors hover:!border-action"
             style={{ border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
           >
             View pricing
@@ -112,7 +112,7 @@ export default function FeaturesBody() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{ gap: 20 }}>
           {PILLARS.map(p => (
             <div key={p.title} style={{ ...card, padding: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ width: 42, height: 42, borderRadius: 10, background: `${p.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 42, height: 42, borderRadius: 10, background: `color-mix(in srgb, ${p.color} 13%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <p.icon className="w-5 h-5" style={{ color: p.color }} />
               </div>
               <div>
@@ -148,7 +148,7 @@ export default function FeaturesBody() {
                 <h3 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>Free</h3>
                 <p style={{ fontSize: 13, color: theme.textSecondary, margin: '4px 0 0' }}>Everything you need to get started</p>
               </div>
-              <span style={{ fontSize: 11, fontWeight: 600, color: '#121314', background: SITE_ACCENT, padding: '3px 10px', borderRadius: 20, flexShrink: 0 }}>Current plan</span>
+              <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--on-action)', background: SITE_ACCENT, padding: '3px 10px', borderRadius: 20, flexShrink: 0 }}>Current plan</span>
             </div>
             <div style={{ marginBottom: 20 }}>
               <span style={{ fontSize: 36, fontWeight: 700 }}>$0</span>
@@ -167,7 +167,7 @@ export default function FeaturesBody() {
             <Link
               href="/signup"
               className="flex items-center justify-center gap-2"
-              style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
+              style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
               onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
               onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
             >
@@ -177,17 +177,17 @@ export default function FeaturesBody() {
 
           <div style={{ ...card, background: SITE_CTA_BG, border: 'none', padding: 32 }}>
             <div style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 4px', color: '#F9F9F8' }}>Premium</h3>
-              <p style={{ fontSize: 13, color: '#D7DED9', margin: 0 }}>Custom plans for agencies and power users</p>
+              <h3 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 4px', color: 'var(--on-action)' }}>Premium</h3>
+              <p style={{ fontSize: 13, color: 'var(--on-action)', margin: 0 }}>Custom plans for agencies and power users</p>
             </div>
             <div style={{ marginBottom: 20 }}>
-              <span style={{ fontSize: 36, fontWeight: 700, color: '#F9F9F8' }}>Custom</span>
-              <span style={{ fontSize: 13, color: '#D7DED9', marginLeft: 8 }}>pricing</span>
+              <span style={{ fontSize: 36, fontWeight: 700, color: 'var(--on-action)' }}>Custom</span>
+              <span style={{ fontSize: 13, color: 'var(--on-action)', marginLeft: 8 }}>pricing</span>
             </div>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: '0 0 24px', padding: 0, listStyle: 'none' }}>
               {PREMIUM_FEATURES.map(f => (
-                <li key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: '#F9F9F8' }}>
-                  <Check className="w-4 h-4 flex-shrink-0" style={{ color: '#7FB2FF' }} />
+                <li key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: 'var(--on-action)' }}>
+                  <Check className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--on-action)' }} />
                   {f}
                 </li>
               ))}
@@ -195,7 +195,7 @@ export default function FeaturesBody() {
             <Link
               href="/contact"
               className="flex items-center justify-center gap-2"
-              style={{ background: '#F9F9F8', color: SITE_CTA_BG, padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
+              style={{ background: 'var(--on-action)', color: SITE_CTA_BG, padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
             >
               Contact for pricing <ArrowRight className="w-4 h-4" />
             </Link>
@@ -218,7 +218,7 @@ export default function FeaturesBody() {
           <Link
             href="/signup"
             className="flex items-center justify-center gap-2"
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15, width: 'fit-content', margin: '0 auto' }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15, width: 'fit-content', margin: '0 auto' }}
             onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
           >

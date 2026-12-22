@@ -173,17 +173,17 @@ function DashboardBody() {
         <form onSubmit={handleCreateOrg} style={{ ...card, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
             <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Agency name</label>
-            <input required value={newOrgName} onChange={e => setNewOrgName(e.target.value)} placeholder="Bright Peak Marketing" className="focus:!border-[#3CD070] focus:!outline-none" style={inputStyle} />
+            <input required value={newOrgName} onChange={e => setNewOrgName(e.target.value)} placeholder="Bright Peak Marketing" className="focus:!border-action focus:!outline-none" style={inputStyle} />
           </div>
           <div>
             <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Website</label>
-            <input required value={newOrgUrl} onChange={e => setNewOrgUrl(e.target.value)} placeholder="https://youragency.com" className="focus:!border-[#3CD070] focus:!outline-none" style={{ ...inputStyle, fontFamily: 'ui-monospace,monospace' }} />
+            <input required value={newOrgUrl} onChange={e => setNewOrgUrl(e.target.value)} placeholder="https://youragency.com" className="focus:!border-action focus:!outline-none" style={{ ...inputStyle, fontFamily: 'ui-monospace,monospace' }} />
           </div>
-          {createError && <p style={{ color: '#E0533C', fontSize: 13, margin: 0 }}>{createError}</p>}
+          {createError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: 0 }}>{createError}</p>}
           <button
             type="submit"
             disabled={creating}
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '11px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: creating ? 'default' : 'pointer', opacity: creating ? 0.7 : 1 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '11px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: creating ? 'default' : 'pointer', opacity: creating ? 0.7 : 1 }}
             onMouseEnter={e => !creating && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => !creating && (e.currentTarget.style.background = SITE_CTA_BG)}
           >
@@ -214,8 +214,8 @@ function DashboardBody() {
         {canManage && (
           <button
             onClick={() => setAddingSite(a => !a)}
-            className="transition-colors hover:!background-[#345940]"
-            style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '11px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}
+            className="transition-colors "
+            style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '11px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}
           >
             + Add site
           </button>
@@ -230,13 +230,13 @@ function DashboardBody() {
             value={newSiteUrl}
             onChange={e => setNewSiteUrl(e.target.value)}
             placeholder="https://client-site.com"
-            className="focus:!border-[#3CD070] focus:!outline-none"
+            className="focus:!border-action focus:!outline-none"
             style={{ ...inputStyle, flex: 1, minWidth: 220, fontFamily: 'ui-monospace,monospace' }}
           />
           <button
             type="submit"
             disabled={addSiteSubmitting}
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: addSiteSubmitting ? 'default' : 'pointer', opacity: addSiteSubmitting ? 0.7 : 1 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '10px 18px', borderRadius: 6, fontWeight: 600, fontSize: 13, cursor: addSiteSubmitting ? 'default' : 'pointer', opacity: addSiteSubmitting ? 0.7 : 1 }}
           >
             {addSiteSubmitting ? 'Adding…' : 'Add'}
           </button>
@@ -247,7 +247,7 @@ function DashboardBody() {
           >
             Cancel
           </button>
-          {addSiteError && <p style={{ color: '#E0533C', fontSize: 13, margin: 0, width: '100%' }}>{addSiteError}</p>}
+          {addSiteError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: 0, width: '100%' }}>{addSiteError}</p>}
         </form>
       )}
 
@@ -276,15 +276,15 @@ function DashboardBody() {
               const href = site.lastScanId ? `/report/${site.lastScanId}` : `/scan?url=${encodeURIComponent(site.url)}`;
               return (
                 <div key={site._id} className="group grid grid-cols-1 sm:[grid-template-columns:2fr_1fr_1fr_1fr_1fr_auto]" style={{ padding: '16px 24px', borderBottom: `1px solid ${theme.border}`, alignItems: 'center', gap: 4 }}>
-                  <Link href={href} className="transition-colors hover:!text-[#3CD070]" style={{ fontSize: 14, fontWeight: 600, color: theme.textPrimary }}>{site.url.replace(/^https?:\/\//, '')}</Link>
+                  <Link href={href} className="transition-colors hover:!text-action" style={{ fontSize: 14, fontWeight: 600, color: theme.textPrimary }}>{site.url.replace(/^https?:\/\//, '')}</Link>
                   <div style={{ fontSize: 14, fontWeight: 600 }}>{site.score ?? '—'}</div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: site.trend === null ? theme.textSecondary : site.trend >= 0 ? SITE_ACCENT : '#E0533C' }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: site.trend === null ? theme.textSecondary : site.trend >= 0 ? SITE_ACCENT : 'var(--bad)' }}>
                     {site.trend === null ? '—' : `${site.trend >= 0 ? '▲' : '▼'} ${site.trend >= 0 ? '+' : ''}${site.trend}`}
                   </div>
                   <div style={{ fontSize: 13, color: theme.textSecondary }}>{relativeTime(site.lastScan)}</div>
                   <div>
                     {status && (
-                      <span style={{ fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 12, background: status === 'Healthy' ? '#3CD07026' : '#D99E3226', color: status === 'Healthy' ? '#3CD070' : '#D99E32' }}>
+                      <span style={{ fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 12, background: status === 'Healthy' ? 'color-mix(in srgb, var(--action) 15%, transparent)' : 'var(--warn-soft)', color: status === 'Healthy' ? 'var(--action)' : 'var(--warn)' }}>
                         {status}
                       </span>
                     )}
@@ -295,7 +295,7 @@ function DashboardBody() {
                         onClick={() => handleRemoveSite(site._id)}
                         disabled={removingSiteId === site._id}
                         title="Remove site"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity hover:!text-[#E0533C]"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity hover:!text-[var(--bad)]"
                         style={{ background: 'none', border: 'none', color: theme.textSecondary, cursor: 'pointer', padding: 4 }}
                       >
                         <X className="w-4 h-4" />

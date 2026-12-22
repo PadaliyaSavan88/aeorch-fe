@@ -15,14 +15,14 @@ function Hero() {
       <div
         style={{
           position: 'absolute', top: -120, left: '50%', transform: 'translateX(-50%)',
-          width: 900, height: 500, background: 'radial-gradient(circle,#3CD07022,transparent 70%)',
+          width: 900, height: 500, background: 'radial-gradient(circle,color-mix(in srgb, var(--action) 13%, transparent),transparent 70%)',
           pointerEvents: 'none', zIndex: 0,
         }}
       />
       <div
         style={{
           display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase',
-          color: SITE_ACCENT, background: '#3CD07026', border: '1px solid #3CD07066', padding: '6px 14px',
+          color: SITE_ACCENT, background: 'color-mix(in srgb, var(--action) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--action) 40%, transparent)', padding: '6px 14px',
           borderRadius: 20, marginBottom: 24, position: 'relative',
         }}
       >
@@ -37,7 +37,7 @@ function Hero() {
       <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
         <Link
           href="/scan"
-          style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+          style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
           onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
           onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
         >
@@ -45,7 +45,7 @@ function Hero() {
         </Link>
         <Link
           href="/pricing"
-          className="transition-colors hover:!border-[#3CD070]"
+          className="transition-colors hover:!border-action"
           style={{ border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
         >
           See pricing
@@ -78,7 +78,7 @@ function SamplePreview() {
             </div>
             {SAMPLE_ISSUES.map(issue => (
               <div key={issue.rank} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: `1px solid ${theme.border}` }}>
-                <div style={{ width: 26, height: 26, borderRadius: 6, background: '#3CD07026', color: SITE_ACCENT, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 26, height: 26, borderRadius: 6, background: 'color-mix(in srgb, var(--action) 15%, transparent)', color: SITE_ACCENT, fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {issue.rank}
                 </div>
                 <div style={{ flex: 1, fontSize: 14, fontWeight: 500 }}>{issue.title}</div>
@@ -86,7 +86,7 @@ function SamplePreview() {
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: theme.card, borderRadius: 6, border: `1px solid ${theme.border}`, boxShadow: '0 12px 32px -8px #3CD07033' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: theme.card, borderRadius: 6, border: `1px solid ${theme.border}`, boxShadow: '0 12px 32px -8px color-mix(in srgb, var(--action) 20%, transparent)' }}>
             <div style={{ fontSize: 56, fontWeight: 700 }}>72</div>
             <div style={{ fontSize: 11, color: theme.textSecondary, textTransform: 'uppercase', letterSpacing: '.05em' }}>AEO Score</div>
           </div>
@@ -99,10 +99,10 @@ function SamplePreview() {
 // ─── Feature grid ───────────────────────────────────────────────────────────────
 
 const FEATURES = [
-  { title: 'Prioritized fixes', desc: 'Every issue scored by impact × ease, so you fix the 3 things that matter instead of scrolling a wall of 6,000.', bg: '#3CD07026' },
-  { title: 'Competitor comparison', desc: "See how a client's AI visibility stacks up against named competitors, side by side.", bg: '#D99E3226' },
-  { title: 'White-label PDF export', desc: 'Drop in your agency logo and hand clients a report that looks like it came from you.', bg: '#2A473680' },
-  { title: 'Multi-site dashboard', desc: 'Monitor every client site from one view, with monthly re-scans and regression alerts.', bg: '#E0533C26' },
+  { title: 'Prioritized fixes', desc: 'Every issue scored by impact × ease, so you fix the 3 things that matter instead of scrolling a wall of 6,000.', bg: 'color-mix(in srgb, var(--action) 15%, transparent)' },
+  { title: 'Competitor comparison', desc: "See how a client's AI visibility stacks up against named competitors, side by side.", bg: 'var(--warn-soft)' },
+  { title: 'White-label PDF export', desc: 'Drop in your agency logo and hand clients a report that looks like it came from you.', bg: 'color-mix(in srgb, var(--action) 50%, transparent)' },
+  { title: 'Multi-site dashboard', desc: 'Monitor every client site from one view, with monthly re-scans and regression alerts.', bg: 'var(--bad-soft)' },
 ];
 
 function Features() {
@@ -154,19 +154,19 @@ function FreeToolTeaser() {
   return (
     <section style={{ background: SITE_CTA_BG, padding: '80px 24px' }}>
       <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: '#D99E32', background: '#D99E3226', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
+        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--warn)', background: 'var(--warn-soft)', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
           Free, no login
         </div>
-        <h2 style={{ color: '#F9F9F8', fontSize: 32, fontWeight: 700, margin: '0 0 14px', letterSpacing: '-0.01em' }}>
+        <h2 style={{ color: 'var(--on-action)', fontSize: 32, fontWeight: 700, margin: '0 0 14px', letterSpacing: '-0.01em' }}>
           Generate an llms.txt file for any site
         </h2>
-        <p style={{ color: '#D7DED9', fontSize: 16, margin: '0 0 32px', lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--on-action)', fontSize: 16, margin: '0 0 32px', lineHeight: 1.6 }}>
           The free tool agencies use to check and fix AI-crawler access before running a full audit.
         </p>
         <Link
           href="/free-tool"
           className="transition-transform hover:!-translate-y-0.5"
-          style={{ display: 'inline-block', background: '#F9F9F8', color: SITE_CTA_BG, padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+          style={{ display: 'inline-block', background: 'var(--on-action)', color: SITE_CTA_BG, padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
         >
           Try the free tool
         </Link>
@@ -189,7 +189,7 @@ function PricingTeaser() {
       </p>
       <Link
         href="/pricing"
-        style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+        style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
         onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
         onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
       >
@@ -219,7 +219,7 @@ function HowItWorks() {
         {STEPS.map(s => (
           <div key={s.step} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 18 }}>
             <div style={{ position: 'relative' }}>
-              <div style={{ width: 68, height: 68, borderRadius: 16, background: '#3CD07026', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 68, height: 68, borderRadius: 16, background: 'color-mix(in srgb, var(--action) 15%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <s.Icon className="w-7 h-7" style={{ color: SITE_ACCENT }} />
               </div>
               <span

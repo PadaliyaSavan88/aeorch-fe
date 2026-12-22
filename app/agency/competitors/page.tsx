@@ -48,8 +48,8 @@ const METRICS: { key: 'final' | keyof Breakdown; label: string }[] = [
   { key: 'seo', label: 'SEO' },
   { key: 'aeo', label: 'AEO' },
   { key: 'geo', label: 'GEO' },
+  { key: 'aiCompatibility', label: 'AI compat.' },
   { key: 'authority', label: 'Authority' },
-  { key: 'aiCompatibility', label: 'AI Compat.' },
 ];
 
 function metricValue(entity: ScoredEntity, key: (typeof METRICS)[number]['key']): number | null {
@@ -241,19 +241,19 @@ function CompetitorsBody() {
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
             placeholder="Add a competitor URL…"
-            className="focus:!border-[#3CD070] focus:!outline-none"
+            className="focus:!border-action focus:!outline-none"
             style={{ flex: 1, minWidth: 200, background: theme.card, border: `1px solid ${theme.border}`, borderRadius: 8, padding: '11px 14px', fontSize: 14, color: theme.textPrimary, fontFamily: 'ui-monospace,monospace' }}
           />
           <button
             type="submit"
             disabled={addSubmitting}
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '11px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: addSubmitting ? 'default' : 'pointer', opacity: addSubmitting ? 0.7 : 1 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '11px 20px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: addSubmitting ? 'default' : 'pointer', opacity: addSubmitting ? 0.7 : 1 }}
             onMouseEnter={(e) => !addSubmitting && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={(e) => !addSubmitting && (e.currentTarget.style.background = SITE_CTA_BG)}
           >
             {addSubmitting ? 'Adding…' : 'Add competitor'}
           </button>
-          {addError && <p style={{ color: '#E0533C', fontSize: 13, margin: 0, width: '100%' }}>{addError}</p>}
+          {addError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: 0, width: '100%' }}>{addError}</p>}
         </form>
       )}
 
@@ -275,7 +275,7 @@ function CompetitorsBody() {
                       onClick={() => handleRemoveCompetitor(c._id)}
                       disabled={removingId === c._id}
                       title="Remove competitor"
-                      className="transition-colors hover:!text-[#E0533C]"
+                      className="transition-colors hover:!text-[var(--bad)]"
                       style={{ position: 'absolute', top: 12, right: 8, background: 'none', border: 'none', color: theme.textSecondary, cursor: 'pointer', padding: 4 }}
                     >
                       <X className="w-3.5 h-3.5" />
@@ -300,14 +300,14 @@ function CompetitorsBody() {
                             entity.lastScanId ? (
                               <span style={{ fontSize: 13, color: theme.textSecondary }}>—</span>
                             ) : (
-                              <Link href={`/scan?url=${encodeURIComponent(entity.url)}`} className="transition-colors hover:!text-[#3CD070]" style={{ fontSize: 12, color: theme.textSecondary }}>
+                              <Link href={`/scan?url=${encodeURIComponent(entity.url)}`} className="transition-colors hover:!text-action" style={{ fontSize: 12, color: theme.textSecondary }}>
                                 Not scanned
                               </Link>
                             )
                           ) : (
                             <>
                               <span style={{ fontSize: 13.5, fontWeight: 600, color: isBest ? SITE_ACCENT : theme.textPrimary }}>{v}</span>
-                              {isBest && <span style={{ fontSize: 10, fontWeight: 700, color: SITE_ACCENT, background: '#3CD07026', padding: '2px 6px', borderRadius: 10 }}>BEST</span>}
+                              {isBest && <span style={{ fontSize: 10, fontWeight: 700, color: SITE_ACCENT, background: 'color-mix(in srgb, var(--action) 15%, transparent)', padding: '2px 6px', borderRadius: 10 }}>BEST</span>}
                             </>
                           )}
                         </div>

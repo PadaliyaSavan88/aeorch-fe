@@ -2,95 +2,184 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Aeorch design tokens, from the redesign handoff (tokens.css). Light is the default; dark
+ * applies when <html data-theme="dark">. The attribute is set before first paint by the
+ * inline script in app/layout.tsx and kept in sync by SiteThemeProvider.
+ */
 @layer base {
   :root {
-    --brand: #2563eb;
-    --brand-dark: #1d4ed8;
-    --accent: #06b6d4;
-    --navy: #0f172a;
+    color-scheme: light;
+    --surface: #fafaf6;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f1f1ea;
+    --line: #e2e2d9;
+    --line-strong: #7f7f74;
+    --ink: #191916;
+    --ink-muted: #5c5c53;
+    --highlight: #ffe14a;
+    --on-highlight: #191916;
+    --highlight-soft: #fff6c7;
+    --action: #191916;
+    --on-action: #ffffff;
+    --score: #191916;
+    --score-track: #e2e2d9;
+    --good: #1c6545;
+    --good-soft: #dff0e6;
+    --warn: #8a4600;
+    --warn-soft: #fbe9d3;
+    --bad: #a82a1f;
+    --bad-soft: #fbe3df;
+    --link: var(--ink);
+    --shadow-hover: 0 1px 2px #1919160d, 0 8px 24px -8px #19191626;
+    --focus-ring: 0 0 0 2px #fafaf6, 0 0 0 4px #191916;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-24: 96px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+    --content-max: 1120px;
+    --prose-max: 640px;
+    /* --font-schibsted and --font-spline are set on <html> by next/font in app/layout.tsx. */
+    --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: var(--font-spline), ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --surface: #161613;
+    --surface-raised: #20201c;
+    --surface-sunken: #0f0f0d;
+    --line: #383831;
+    --line-strong: #7d7d71;
+    --ink: #f5f5ee;
+    --ink-muted: #b0b0a4;
+    --highlight: #ffe14a;
+    --on-highlight: #191916;
+    --highlight-soft: #35320f;
+    --action: #ffe14a;
+    --on-action: #191916;
+    --score: #ffe14a;
+    --score-track: #383831;
+    --good: #86d3ab;
+    --good-soft: #16301f;
+    --warn: #f2b36b;
+    --warn-soft: #3a2610;
+    --bad: #ff9d90;
+    --bad-soft: #3d1c17;
+    --shadow-hover: 0 8px 24px -8px #000000b3;
+    --focus-ring: 0 0 0 2px #161613, 0 0 0 4px #ffe14a;
   }
 
   html {
     scroll-behavior: smooth;
+    background: var(--surface);
+    color: var(--ink);
   }
 
   body {
-    @apply text-navy-900 antialiased;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
+/* Type styles from the handoff tokens. */
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 active:bg-brand-800 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-200 bg-white text-navy-900 font-semibold text-sm hover:bg-slate-50 transition-colors duration-150;
-  }
-
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-brand-600 text-brand-600 font-semibold text-sm hover:bg-brand-50 transition-colors duration-150;
-  }
-
-  .input-field {
-    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-navy-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow;
-  }
-
-  .card {
-    @apply bg-white rounded-2xl border border-slate-100 shadow-sm;
-  }
-
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-navy-900 tracking-tight;
-  }
-
-  .section-subtitle {
-    @apply text-lg text-slate-500 max-w-2xl;
-  }
-
-  .badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
-  }
+  .text-display { font-family: var(--font-sans); font-size: 68px; line-height: 72px; font-weight: 700; letter-spacing: -0.04em; }
+  .text-display-sm { font-family: var(--font-sans); font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -0.035em; }
+  .text-heading { font-family: var(--font-sans); font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.03em; }
+  .text-title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .text-lead { font-family: var(--font-sans); font-size: 20px; line-height: 31px; font-weight: 400; }
+  .text-body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+  .text-small { font-family: var(--font-sans); font-size: 14px; line-height: 21px; font-weight: 400; }
+  .text-figure { font-family: var(--font-sans); font-size: 72px; line-height: 72px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .text-figure-sm { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .text-code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
 }
 
-/* Site redesign prose — colors come from --site-* custom properties set by SiteThemeProvider,
-   since the post body is rendered server-side via MDXRemote and can't know the client's theme
-   choice ahead of time. Deliberately separate from .prose-brand above, which the /privacy and
-   /about pages still use. */
+/*
+ * Long-form prose (blog posts, About, Privacy). The post body is rendered on the server,
+ * so it reads the theme from CSS variables rather than from React state.
+ */
 .prose-blog {
-  color: var(--site-text);
+  color: var(--ink);
+  /* Widths stay with each page's layout until its own redesign step. */
   max-width: none;
 }
 .prose-blog h2 {
-  font-size: 23px;
+  font-size: 24px;
+  line-height: 30px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 38px 0 14px;
-  color: var(--site-text);
+  letter-spacing: -0.02em;
+  margin: 40px 0 14px;
 }
 .prose-blog h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 26px 0 10px;
-  color: var(--site-text);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 28px 0 10px;
 }
 .prose-blog p {
   font-size: 16px;
-  line-height: 1.75;
-  margin: 0 0 22px;
-  color: var(--site-text);
+  line-height: 26px;
+  margin: 0 0 20px;
 }
 .prose-blog ul,
 .prose-blog ol {
-  font-size: 15.5px;
-  line-height: 1.85;
-  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 26px;
+  margin: 0 0 20px;
   padding-left: 22px;
-  color: var(--site-text);
 }
 .prose-blog ul {
   list-style-type: disc;
@@ -98,36 +187,42 @@
 .prose-blog ol {
   list-style-type: decimal;
 }
+.prose-blog li {
+  margin-bottom: 6px;
+}
 .prose-blog li::marker {
-  color: var(--site-text-secondary);
+  color: var(--ink-muted);
 }
 .prose-blog a {
-  color: #3cd070;
+  color: var(--link);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 150ms ease-out;
 }
 .prose-blog a:hover {
-  color: #5ddb8c;
+  color: var(--ink-muted);
 }
 .prose-blog strong {
   font-weight: 700;
-  color: var(--site-text);
 }
 .prose-blog :not(pre) > code {
-  background: #00000022;
+  font-family: var(--font-mono);
+  background: var(--surface-sunken);
   padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.92em;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
 }
 .prose-blog pre {
-  background: var(--site-code-bg);
-  border: 1px solid var(--site-border);
-  border-radius: 8px;
+  font-family: var(--font-mono);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   padding: 16px 18px;
   overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 22px;
+  margin: 0 0 20px;
 }
 .prose-blog pre code {
   background: none;
@@ -136,27 +231,24 @@
 .prose-blog table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
-  margin: 0 0 26px;
+  font-size: 14px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 24px;
 }
 .prose-blog th {
   text-align: left;
   padding: 10px 14px;
-  border-bottom: 2px solid var(--site-border);
-  font-weight: 700;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
 }
 .prose-blog td {
   padding: 10px 14px;
-  border-bottom: 1px solid var(--site-border);
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 .prose-blog blockquote {
-  border-left: 3px solid var(--site-border);
+  border-left: 3px solid var(--line-strong);
   padding-left: 16px;
-  color: var(--site-text-secondary);
-}
-
-/* Score ring animation */
-@keyframes score-fill {
-  from { stroke-dashoffset: 283; }
+  color: var(--ink-muted);
 }

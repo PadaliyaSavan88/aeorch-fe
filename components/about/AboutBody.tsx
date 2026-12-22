@@ -40,7 +40,7 @@ export default function AboutBody() {
         <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 20, margin: '32px 0 48px' }}>
           {PILLARS.map(({ icon: Icon, title, desc }) => (
             <div key={title} style={{ ...card, padding: 24, textAlign: 'center' }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: '#3CD07022', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'color-mix(in srgb, var(--action) 13%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
                 <Icon className="w-5 h-5" style={{ color: SITE_ACCENT }} />
               </div>
               <h3 style={{ fontWeight: 700, fontSize: 14.5, margin: '0 0 6px' }}>{title}</h3>
@@ -53,7 +53,7 @@ export default function AboutBody() {
           <Link
             href="/scan"
             className="inline-flex items-center gap-2"
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
+            style={{ background: SITE_CTA_BG, color: 'var(--on-action)', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
             onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
             onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
           >
