@@ -25,6 +25,9 @@ const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : 
 const THEMES = process.env.THEMES ? process.env.THEMES.split(',') : ALL_THEMES;
 const CHANNEL_TOLERANCE = 40; // per-pixel sum of channel deltas below this counts as equal (antialiasing)
 const BAND = { header: 90, footer: 260 };
+// The footer leaves out the designs' Terms link until the terms are published (one 34px row).
+// That known difference is allowed for in rows, so short pages aren't failed by it.
+const ALLOW_ROWS = Number(process.env.ALLOW_ROWS || 40);
 
 async function raw(file) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -207,7 +210,8 @@ async function main() {
               const diff = Buffer.from(act.data).map(v => Math.round(v * 0.35 + 165));
               const bad = diffAligned(act, ref, diff);
               await sharp(diff, { raw: { width: act.width, height: act.height, channels: 3 } }).png().toFile(path.join(OUT, `${key}.diff.png`));
-              return { share: bad / (Math.max(act.height, ref.height) * width), note: `height ${act.height} vs ${ref.height}` };
+              const area = Math.max(act.height, ref.height) * width;
+              return { share: Math.max(0, bad - ALLOW_ROWS * width) / area, note: `height ${act.height} vs ${ref.height}, raw ${((bad / area) * 100).toFixed(2)}%` };
             }
             // Frame only: the header band, and the footer band aligned like pixel pages so the
             // left-out Terms link doesn't fail it.
