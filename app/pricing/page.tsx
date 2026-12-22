@@ -56,7 +56,7 @@ export default function PricingPage() {
       <SiteThemeProvider>
         <MarketingHeader active="pricing" />
         <PricingBody />
-        <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/free-tool', label: 'Free Tool' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );

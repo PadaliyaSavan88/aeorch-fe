@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       <SiteThemeProvider>
         <MarketingHeader />
         <PrivacyBody />
-        <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/contact', label: 'Contact' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );

@@ -52,7 +52,7 @@ export default function AboutPage() {
       <SiteThemeProvider>
         <MarketingHeader />
         <AboutBody />
-        <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/contact', label: 'Contact' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );

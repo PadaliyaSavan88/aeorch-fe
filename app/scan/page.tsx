@@ -92,7 +92,7 @@ function ScanFlow() {
   const iconBox = (bg: string): React.CSSProperties => ({ width: 56, height: 56, borderRadius: 14, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' });
 
   return (
-    <AppShell maxWidth={520}>
+    <AppShell active="scan" maxWidth={520}>
       <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center' }}>
         <div style={{ width: '100%' }}>
           {(stage === 'input' || stage === 'discovering') && (

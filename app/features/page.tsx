@@ -23,7 +23,7 @@ export default function FeaturesPage() {
     <SiteThemeProvider>
       <MarketingHeader active="product" />
       <FeaturesBody />
-      <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/pricing', label: 'Pricing' }]} />
+      <SiteFooter />
     </SiteThemeProvider>
   );
 }

@@ -50,7 +50,7 @@ export default function ContactPage() {
       <SiteThemeProvider>
         <MarketingHeader />
         <ContactBody />
-        <SiteFooter links={[{ href: '/', label: 'Home' }, { href: '/about', label: 'About' }]} />
+        <SiteFooter />
       </SiteThemeProvider>
     </>
   );
