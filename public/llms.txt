@@ -17,6 +17,7 @@
 
 ### AEO
 
+- [Free AEO Audit Checklist and Template (47 Checks)](https://aeorch.com/blog/aeo-audit-template): A free AEO audit checklist with 47 checks across SEO, AEO, GEO, Authority and AI Compatibility. Download the template for Google Sheets or Excel.
 - [AEOChecker.ai Alternative for Agencies: Aeorch vs AEOChecker](https://aeorch.com/blog/aeochecker-alternative): Aeorch vs AEOChecker.ai for agencies: prompt monitoring versus site audits, competitor comparison, white-label PDFs and cost per client.
 - [Best AEO Tools for Agencies in 2026 (Compared)](https://aeorch.com/blog/best-aeo-tools-for-agencies): The best AEO tools for agencies in 2026, compared on multi-client scale, competitor benchmarking, white-label reporting, fix guidance and price per client.
 - [The Agency's Guide to Explaining AEO/GEO Scores to Clients](https://aeorch.com/blog/explaining-aeo-geo-scores-to-clients): How to explain AEO and GEO scores to non-technical clients without jargon, using analogies and a fixed structure that survives every monthly call.
@@ -48,6 +49,7 @@
 
 ### GEO
 
+- [AI Share of Voice: How to Measure Competitors in AI Search](https://aeorch.com/blog/ai-share-of-voice): AI share of voice is the percentage of AI answers that mention your brand versus competitors. Here is the formula and a manual method for agencies.
 - [How to Compare a Client's AI Visibility Against Competitors](https://aeorch.com/blog/compare-client-ai-visibility-against-competitors): How agencies benchmark a client's AEO and GEO scores against named competitors, and why relative positioning matters more than an absolute score.
 - [Does Publish Date Affect AEO and GEO Rankings?](https://aeorch.com/blog/content-freshness-ai-search): Publish dates feed GEO's trust signals, but a stale date paired with outdated content hurts more than the date alone. How freshness actually factors in.
 - [How to Improve Your GEO Score: 9 Tactics](https://aeorch.com/blog/improve-geo-score): 9 concrete tactics to raise your GEO score: authorship, dates, citations, content depth, fluency, and more, ranked by typical impact.
