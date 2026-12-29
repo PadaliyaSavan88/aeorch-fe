@@ -5,9 +5,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { saveTokens } from '@/lib/auth';
 import { authApi } from '@/lib/api';
 import SiteThemeProvider, { useSiteTheme } from '@/components/site/SiteThemeProvider';
+import Logo from '@/components/site/Logo';
 
 function CallbackHandler() {
-  const { theme, themeName } = useSiteTheme();
+  const { theme } = useSiteTheme();
   const router = useRouter();
   const params = useSearchParams();
 
@@ -31,14 +32,7 @@ function CallbackHandler() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-      <img
-        className="animate-pulse"
-        src={themeName === 'dark' ? '/logo/icon-dark.png' : '/logo/icon-light.png'}
-        alt="Aeorch"
-        width={48}
-        height={48}
-        style={{ borderRadius: 14 }}
-      />
+      <Logo height={32} className="animate-pulse" />
       <p style={{ fontSize: 13.5, color: theme.textSecondary }}>Signing you in…</p>
     </div>
   );

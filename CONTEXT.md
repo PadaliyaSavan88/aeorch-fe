@@ -22,3 +22,30 @@ _Avoid_: "private page" (login is an App Page yet is reachable without an accoun
 
 **Report**:
 The result of one scan of one site, viewable only by its owner while logged in. Always an App Page.
+
+**Site**:
+A domain an Organization tracks over time. A Site has many Reports, one per scan. Paid plans are limited by the number of Sites, never by pages.
+_Avoid_: "domain", "project", "URL" (a URL is one page within a Site)
+
+**Client site**:
+How the interface names a Site when an agency is looking at it. An alias for Site in copy only, never a separate thing.
+_Avoid_: treating it as its own record or concept
+
+**Page credit**:
+What scanning one page costs. Free users get 20 every month; paid plans have no credit limit, only a Site limit.
+_Avoid_: "scan credit" (one scan can cost many credits)
+
+**Fix**:
+One issue from a Report, ranked by impact and ease, with what to do about it.
+_Avoid_: "issue" when the ranked, actionable form is meant
+
+**White-label report**:
+A client-facing report PDF that carries the agency's logo and colour and no trace of Aeorch. Agency plan only.
+_Avoid_: "branded report" (ambiguous with the Aeorch-marked report)
+
+**Aeorch-marked report**:
+A client-facing report PDF that carries the Aeorch lockup and the "by vebitix" endorsement. Used on Starter, or on Agency with white-label off.
+
+**Comparison Report**:
+A PDF comparing one Site with its Competitors, by score only. Distinct from both client report PDFs.
+_Avoid_: "competitor report"

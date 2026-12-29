@@ -1,214 +1,93 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
 import { useSiteTheme } from './SiteThemeProvider';
-import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
+import Logo from '@/components/site/Logo';
+import { isLoggedIn } from '@/lib/auth';
 
 export type MarketingNavKey = 'free-tool' | 'product' | 'pricing' | 'blog';
 
-const navLinks: { key: MarketingNavKey; href: string; label: string }[] = [
-  { key: 'free-tool', href: '/free-tool', label: 'Free Tool' },
+const NAV: { key: MarketingNavKey; href: string; label: string }[] = [
   { key: 'product', href: '/features', label: 'Product' },
   { key: 'pricing', href: '/pricing', label: 'Pricing' },
+  { key: 'free-tool', href: '/free-tool', label: 'Free tool' },
   { key: 'blog', href: '/blog', label: 'Blog' },
 ];
 
-function Logo() {
-  const { themeName } = useSiteTheme();
-  return (
-    <img
-      src={themeName === 'dark' ? '/logo/icon-dark.png' : '/logo/icon-light.png'}
-      alt="Aeorch"
-      width={28}
-      height={28}
-      style={{ flexShrink: 0, borderRadius: 7 }}
-    />
-  );
-}
+const CURRENT = { textDecoration: 'underline', textDecorationThickness: '2px', textUnderlineOffset: '6px' } as const;
 
-export default function MarketingHeader({
-  active,
-  showCta = false,
-}: {
-  active?: MarketingNavKey;
-  showCta?: boolean;
-}) {
-  const { theme, themeName, toggleTheme } = useSiteTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [loginHover, setLoginHover] = useState(false);
+/**
+ * Public header, built on the mockup markup and the .mk styles (app/marketing.css).
+ * Sign up free is outlined so the page's own primary action can be the one filled button.
+ * A signed-in visitor gets a single Dashboard link instead of Log in and Sign up.
+ */
+export default function MarketingHeader({ active }: { active?: MarketingNavKey }) {
+  const { themeName, toggleTheme } = useSiteTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Read after mount: tokens live in localStorage, which the server can't see.
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => setSignedIn(isLoggedIn()), []);
 
   return (
-    <header
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '20px 24px',
-        borderBottom: `1px solid ${theme.border}`,
-        position: 'sticky',
-        top: 0,
-        background: theme.bg,
-        zIndex: 10,
-      }}
-    >
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <Logo />
-        <span style={{ fontSize: 19, fontWeight: 700, letterSpacing: '-0.01em', color: theme.textPrimary }}>
-          Aeorch
-        </span>
-      </Link>
-
-      {/* Desktop nav */}
-      <nav className="hidden md:flex" style={{ alignItems: 'center', gap: 28, fontSize: 14, fontWeight: 500 }}>
-        {navLinks.map(link =>
-          link.key === active ? (
-            <span key={link.key} style={{ color: SITE_ACCENT, fontWeight: 700 }}>
-              {link.label}
-            </span>
-          ) : (
-            <Link
-              key={link.key}
-              href={link.href}
-              className="transition-colors hover:!text-[#3CD070]"
-              style={{ color: theme.textPrimary }}
-            >
-              {link.label}
-            </Link>
-          ),
-        )}
-        <Link
-          href="/login"
-          className="transition-colors"
-          style={{ color: loginHover ? theme.textPrimary : theme.textSecondary }}
-          onMouseEnter={() => setLoginHover(true)}
-          onMouseLeave={() => setLoginHover(false)}
-        >
-          Log in
+    <>
+      <header className="w" style={{ height: 80, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+        <Link href="/" aria-label="Aeorch home" style={{ display: 'flex' }}>
+          <Logo height={28} label="" />
         </Link>
-        <button
-          onClick={toggleTheme}
-          className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070] focus:outline focus:outline-2 focus:outline-[#3CD070] focus:outline-offset-2"
-          style={{
-            background: 'none',
-            border: `1px solid ${theme.border}`,
-            color: theme.textSecondary,
-            padding: '7px 12px',
-            borderRadius: 20,
-            fontSize: 12.5,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
-        </button>
-        {showCta && (
-          <Link
-            href="/scan"
-            className="transition-all"
-            style={{
-              background: SITE_CTA_BG,
-              color: '#F9F9F8',
-              padding: '9px 18px',
-              borderRadius: 8,
-              fontWeight: 600,
-            }}
-            onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-            onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-          >
-            Start free scan
-          </Link>
-        )}
-      </nav>
-
-      {/* Mobile toggle */}
-      <button
-        className="md:hidden"
-        onClick={() => setMobileOpen(o => !o)}
-        aria-label="Toggle menu"
-        style={{ background: 'none', border: 'none', color: theme.textPrimary, padding: 8, cursor: 'pointer' }}
-      >
-        {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-      </button>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div
-          className="md:hidden"
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            right: 0,
-            background: theme.bg,
-            borderBottom: `1px solid ${theme.border}`,
-            padding: '12px 24px 20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 4,
-          }}
-        >
-          {navLinks.map(link =>
-            link.key === active ? (
-              <span key={link.key} style={{ color: SITE_ACCENT, fontWeight: 700, padding: '10px 0', fontSize: 14 }}>
-                {link.label}
-              </span>
+        <nav className="dn" aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: 28, fontWeight: 500 }}>
+          {NAV.map(item =>
+            item.key === active ? (
+              <Link key={item.key} href={item.href} aria-current="page" style={CURRENT}>
+                {item.label}
+              </Link>
             ) : (
-              <Link
-                key={link.key}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                style={{ color: theme.textPrimary, padding: '10px 0', fontSize: 14, fontWeight: 500 }}
-              >
-                {link.label}
+              <Link key={item.key} href={item.href}>
+                {item.label}
               </Link>
             ),
           )}
-          <Link
-            href="/login"
-            onClick={() => setMobileOpen(false)}
-            style={{ color: theme.textSecondary, padding: '10px 0', fontSize: 14, fontWeight: 500 }}
-          >
-            Log in
-          </Link>
-          {showCta && (
-            <Link
-              href="/scan"
-              onClick={() => setMobileOpen(false)}
-              style={{
-                background: SITE_CTA_BG,
-                color: '#F9F9F8',
-                padding: '10px 12px',
-                borderRadius: 8,
-                fontWeight: 600,
-                fontSize: 14,
-                textAlign: 'center',
-                marginTop: 8,
-              }}
-            >
-              Start free scan
-            </Link>
-          )}
-          <button
-            onClick={() => { toggleTheme(); setMobileOpen(false); }}
-            style={{
-              marginTop: 8,
-              background: 'none',
-              border: `1px solid ${theme.border}`,
-              color: theme.textSecondary,
-              padding: '10px 12px',
-              borderRadius: 20,
-              fontSize: 12.5,
-              fontWeight: 600,
-              cursor: 'pointer',
-              textAlign: 'center',
-            }}
-          >
+        </nav>
+        <div className="dn" style={{ display: 'flex', alignItems: 'center', gap: 20, fontWeight: 500 }}>
+          <button className="b" type="button" style={{ border: 0, padding: '0 4px', fontWeight: 500 }} onClick={toggleTheme}>
             {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
+          {signedIn ? (
+            <Link className="b" href="/dashboard" style={{ height: 44 }}>
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" style={{ textDecoration: 'none' }}>
+                Log in
+              </Link>
+              <Link className="b" href="/signup" style={{ height: 44 }}>
+                Sign up free
+              </Link>
+            </>
+          )}
         </div>
+        <button className="b mb" type="button" style={{ height: 44 }} aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(o => !o)}>
+          Menu
+        </button>
+      </header>
+      {menuOpen && (
+        <nav id="site-menu" className="w" aria-label="Menu" style={{ display: 'flex', flexDirection: 'column', paddingBottom: 24, fontSize: 20, lineHeight: '48px', fontWeight: 600 }}>
+          {NAV.map(item => (
+            <Link key={item.key} href={item.href} aria-current={item.key === active ? 'page' : undefined}>
+              {item.label}
+            </Link>
+          ))}
+          {signedIn ? (
+            <Link href="/dashboard">Dashboard</Link>
+          ) : (
+            <>
+              <Link href="/login">Log in</Link>
+              <Link href="/signup">Sign up free</Link>
+            </>
+          )}
+        </nav>
       )}
-    </header>
+    </>
   );
 }

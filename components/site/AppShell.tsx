@@ -1,22 +1,23 @@
-'use client';
-
 import type { ReactNode } from 'react';
-import { useSiteTheme } from './SiteThemeProvider';
 import AppSidebar, { type AppNavKey } from './AppSidebar';
 
+/** Logged-in layout: sidebar (top bar on phones) beside the page content. */
 export default function AppShell({
-  active, maxWidth = 1080, children,
+  active,
+  maxWidth = 1080,
+  children,
 }: {
   active?: AppNavKey;
   maxWidth?: number;
   children: ReactNode;
 }) {
-  const { theme } = useSiteTheme();
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
+    <div className="min-h-screen md:flex">
       <AppSidebar active={active} />
-      <main style={{ flex: 1, minWidth: 0, padding: '36px 48px', background: theme.bg, boxSizing: 'border-box' }}>
-        <div style={{ maxWidth, margin: '0 auto' }}>{children}</div>
+      <main className="min-w-0 flex-1 bg-surface px-6 pb-14 pt-5 md:px-12 md:pb-[72px] md:pt-9">
+        <div className="mx-auto" style={{ maxWidth }}>
+          {children}
+        </div>
       </main>
     </div>
   );

@@ -56,7 +56,7 @@ const STATUS_LABEL: Record<CitationCheckData['status'], string> = {
   queued: 'Queued', running: 'Running', completed: 'Completed', failed: 'Failed',
 };
 const STATUS_COLOR: Record<CitationCheckData['status'], string> = {
-  queued: '#D99E32', running: '#D99E32', completed: '#3CD070', failed: '#E0533C',
+  queued: 'var(--warn)', running: 'var(--warn)', completed: 'var(--good)', failed: 'var(--bad)',
 };
 
 /** Hand-rolled inline SVG sparkline, same approach as ReportView.tsx's ScoreSparkline,
@@ -81,14 +81,14 @@ function TrendSparkline({ scores }: { scores: number[] }) {
       <polyline
         points={points.join(' ')}
         fill="none"
-        stroke={lastUp ? '#3CD070' : '#E0533C'}
+        stroke={lastUp ? 'var(--action)' : 'var(--bad)'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {points.map((p, i) => {
         const [x, y] = p.split(',');
-        return <circle key={i} cx={x} cy={y} r={i === points.length - 1 ? 3 : 2} fill={theme.card} stroke={lastUp ? '#3CD070' : '#E0533C'} strokeWidth={1.5} />;
+        return <circle key={i} cx={x} cy={y} r={i === points.length - 1 ? 3 : 2} fill={theme.card} stroke={lastUp ? 'var(--action)' : 'var(--bad)'} strokeWidth={1.5} />;
       })}
     </svg>
   );
@@ -100,11 +100,11 @@ function PromptRow({ result }: { result: PromptResult }) {
     <div style={{ border: `1px solid ${theme.border}`, borderRadius: 6, padding: 16 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
         {result.cited
-          ? <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: '#3CD070', marginTop: 2 }} />
+          ? <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--action)', marginTop: 2 }} />
           : <XCircle className="w-4 h-4 flex-shrink-0" style={{ color: theme.textSecondary, marginTop: 2 }} />}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13.5, fontWeight: 600 }}>{result.prompt}</div>
-          <span style={{ fontSize: 11, fontWeight: 600, color: result.cited ? '#3CD070' : theme.textSecondary }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: result.cited ? 'var(--action)' : theme.textSecondary }}>
             {result.cited ? 'Cited' : 'Not cited'}
           </span>
         </div>
@@ -279,7 +279,7 @@ function CitationsBody() {
             disabled={running || latest?.status === 'queued' || latest?.status === 'running'}
             className="flex items-center"
             style={{
-              gap: 8, background: SITE_CTA_BG, color: '#F9F9F8', border: 'none', padding: '10px 18px', borderRadius: 8,
+              gap: 8, background: SITE_CTA_BG, color: 'var(--on-action)', border: 'none', padding: '10px 18px', borderRadius: 8,
               fontWeight: 600, fontSize: 13.5, cursor: running ? 'default' : 'pointer', opacity: running ? 0.7 : 1,
             }}
             onMouseEnter={(e) => !running && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
@@ -288,7 +288,7 @@ function CitationsBody() {
             <RefreshCw className="w-3.5 h-3.5" style={{ animation: running ? 'spin 1s linear infinite' : undefined }} />
             {running ? 'Queuing…' : 'Run now'}
           </button>
-          {runError && <p style={{ color: '#E0533C', fontSize: 13, margin: 0 }}>{runError}</p>}
+          {runError && <p style={{ color: 'var(--bad)', fontSize: 13, margin: 0 }}>{runError}</p>}
         </div>
       )}
 
@@ -305,7 +305,7 @@ function CitationsBody() {
           <div style={card}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: latest.status === 'completed' ? 20 : 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', color: STATUS_COLOR[latest.status], background: `${STATUS_COLOR[latest.status]}22`, padding: '3px 10px', borderRadius: 20 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', color: STATUS_COLOR[latest.status], background: `color-mix(in srgb, ${STATUS_COLOR[latest.status]} 13%, transparent)`, padding: '3px 10px', borderRadius: 20 }}>
                   {STATUS_LABEL[latest.status]}
                 </span>
                 <span style={{ fontSize: 12, color: theme.textSecondary }}>
@@ -315,7 +315,7 @@ function CitationsBody() {
               {latest.status === 'completed' && latest.score !== null && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: latest.score > 0 ? '#3CD070' : theme.textSecondary }}>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: latest.score > 0 ? 'var(--action)' : theme.textSecondary }}>
                       {Math.round(latest.score * 100)}%
                     </div>
                     <div style={{ fontSize: 11, color: theme.textSecondary }}>
@@ -327,7 +327,7 @@ function CitationsBody() {
               )}
             </div>
             {latest.status === 'failed' && (
-              <p style={{ fontSize: 13, color: '#E0533C', margin: '8px 0 0' }}>{latest.errorMessage ?? 'This check failed unexpectedly.'}</p>
+              <p style={{ fontSize: 13, color: 'var(--bad)', margin: '8px 0 0' }}>{latest.errorMessage ?? 'This check failed unexpectedly.'}</p>
             )}
             {(latest.status === 'queued' || latest.status === 'running') && (
               <p style={{ fontSize: 13, color: theme.textSecondary, margin: '8px 0 0' }}>This check is still in progress, refresh in a moment.</p>

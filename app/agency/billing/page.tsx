@@ -116,7 +116,7 @@ function BillingBody() {
               </div>
               <button
                 onClick={() => { setSelectedPlan(plan); setView('change-plan'); }}
-                className="transition-colors hover:!border-[#3CD070] hover:!text-[#3CD070]"
+                className="transition-colors hover:!border-action hover:!text-action"
                 style={{ border: `1px solid ${theme.border}`, background: 'none', color: theme.textPrimary, padding: '10px 18px', borderRadius: 8, fontWeight: 600, fontSize: 13.5, cursor: 'pointer' }}
               >
                 Change plan
@@ -171,7 +171,7 @@ function BillingBody() {
             <div style={{ paddingTop: 16 }}>
               <button
                 onClick={() => { setCancelled(false); setView('cancel'); }}
-                className="transition-colors hover:!text-[#E0533C]"
+                className="transition-colors hover:!text-[var(--bad)]"
                 style={{ background: 'none', border: 'none', padding: 0, fontSize: 13, color: theme.textSecondary, cursor: 'pointer', textDecoration: 'underline' }}
               >
                 Cancel subscription
@@ -185,7 +185,7 @@ function BillingBody() {
         <>
           <button
             onClick={() => setView('billing')}
-            className="transition-colors hover:!text-[#5ddb8c]"
+            className="transition-colors hover:!text-[var(--action)]"
             style={{ background: 'none', border: 'none', padding: 0, fontSize: 13, fontWeight: 600, color: SITE_ACCENT, cursor: 'pointer', marginBottom: 16 }}
           >
             ← Back to billing
@@ -212,7 +212,7 @@ function BillingBody() {
           </div>
           <button
             onClick={() => { setPlan(selectedPlan); setView('billing'); }}
-            style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
+            style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
           >
             Confirm change
           </button>
@@ -223,7 +223,7 @@ function BillingBody() {
         <>
           <button
             onClick={() => setView('billing')}
-            className="transition-colors hover:!text-[#5ddb8c]"
+            className="transition-colors hover:!text-[var(--action)]"
             style={{ background: 'none', border: 'none', padding: 0, fontSize: 13, fontWeight: 600, color: SITE_ACCENT, cursor: 'pointer', marginBottom: 16 }}
           >
             ← Back to billing
@@ -232,8 +232,8 @@ function BillingBody() {
           <p style={{ fontSize: 14, color: theme.textSecondary, margin: '0 0 24px', lineHeight: 1.6 }}>
             You&apos;ll keep access to {currentPlanLabel} through the end of your current billing period (Sep 7, 2026), then your sites will stop re-scanning and white-label exports will turn off.
           </p>
-          <div style={{ border: '1px solid #E0533C55', borderRadius: 6, background: '#E0533C1a', padding: '20px 22px', marginBottom: 24 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#E0533C', marginBottom: 6 }}>This will affect {siteCount} monitored {siteCount === 1 ? 'site' : 'client sites'}</div>
+          <div style={{ border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', borderRadius: 6, background: 'var(--bad-soft)', padding: '20px 22px', marginBottom: 24 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--bad)', marginBottom: 6 }}>This will affect {siteCount} monitored {siteCount === 1 ? 'site' : 'client sites'}</div>
             <div style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 1.6 }}>Scans stop, reports go stale, and clients relying on your monthly export will notice.</div>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -242,13 +242,13 @@ function BillingBody() {
                 setCancelling(true);
                 setTimeout(() => { setCancelling(false); setCancelled(true); setView('billing'); }, 500);
               }}
-              style={{ background: 'none', border: '1px solid #E0533C', color: '#E0533C', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
+              style={{ background: 'none', border: '1px solid var(--bad)', color: 'var(--bad)', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
             >
               {cancelling ? 'Cancelling…' : 'Confirm cancellation'}
             </button>
             <button
               onClick={() => setView('billing')}
-              style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
+              style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: 'pointer' }}
             >
               Keep my plan
             </button>

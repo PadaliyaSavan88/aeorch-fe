@@ -1,230 +1,388 @@
-'use client';
-
 import Link from 'next/link';
-import { Search, MessageSquare, MapPin, Bot, ShieldCheck, Check, X, ArrowRight } from 'lucide-react';
-import { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
 
-const PILLARS = [
-  {
-    icon: Search,
-    color: '#3CD070',
-    title: 'SEO Score',
-    description: 'Audit titles, meta descriptions, H1 tags, canonical URLs, Open Graph tags and more. Fix the fundamentals that Google still rewards.',
-    checks: ['Title & meta tags', 'Heading structure', 'Canonical URLs', 'OG tags'],
-  },
-  {
-    icon: MessageSquare,
-    color: '#B57FE0',
-    title: 'AEO Score',
-    description: 'Answer Engine Optimization. Measure how well your content is structured for ChatGPT, Perplexity and other AI answer engines.',
-    checks: ['FAQPage schema', 'Q&A headings', 'HowTo markup', 'Article schema'],
-  },
-  {
-    icon: MapPin,
-    color: '#7FB2FF',
-    title: 'GEO Score',
-    description: 'Generative Engine Optimization. Ensure your content depth, citations, and signals make AI models confident enough to surface your site.',
-    checks: ['Content depth', 'Author attribution', 'External citations', 'Publication dates'],
-  },
-  {
-    icon: Bot,
-    color: '#D99E32',
-    title: 'AI Compatibility',
-    description: 'Check if 10+ AI bots can actually access your site. Generate llm.txt and ai-plugin.json to help AI engines understand your content.',
-    checks: ['robots.txt AI directives', 'llm.txt file', 'ai-plugin.json', '10 AI bots checked'],
-  },
-  {
-    icon: ShieldCheck,
-    color: '#E0533C',
-    title: 'Authority Score',
-    description: 'Trust signals that both Google and AI engines use to verify credibility — from About and Contact pages to HTTPS, social profiles and Organization schema.',
-    checks: ['About & Contact pages', 'HTTPS sitewide', 'Social profile links', 'Organization schema'],
-  },
-];
-
-const FREE_FEATURES = [
-  { label: '20 pages per month', included: true },
-  { label: '+20 pages per referral (no cap)', included: true },
-  { label: 'All 5 audit dimensions', included: true },
-  { label: 'Full HTML report', included: true },
-  { label: 'Generated llm.txt & ai-plugin.json', included: true },
-  { label: 'Unlimited scans (within credits)', included: true },
-  { label: 'API access', included: false },
-  { label: 'Scheduled scans', included: false },
-  { label: 'White-label reports', included: false },
-];
-
-const PREMIUM_FEATURES = [
-  'Unlimited page credits',
-  'API access for integrations',
-  'Scheduled automated scans',
-  'White-label PDF reports',
-  'Priority support',
-  'Multiple websites',
-];
+/*
+ * Product page body, built from the redesign mockup (canvas board "Product") on the .mk
+ * styles in app/marketing.css. The per-score results are sample data, labelled as an example.
+ */
 
 export default function FeaturesBody() {
-  const { theme } = useSiteTheme();
-  const card: React.CSSProperties = { border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card };
-
   return (
     <>
-      {/* Hero */}
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '90px 24px 50px', textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', fontSize: 12, fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', color: SITE_ACCENT, background: '#3CD07026', border: '1px solid #3CD07066', padding: '6px 14px', borderRadius: 20, marginBottom: 20 }}>
-          Features & Pricing
-        </div>
-        <h1 className="[text-wrap:pretty]" style={{ fontSize: 42, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 16px' }}>
-          One audit. Five scores. Free every month.
+      <section className="w" style={{ paddingTop: "56px", paddingBottom: "64px", display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start" }}>
+        <h1 className="s" style={{ maxWidth: "820px" }}>
+          Five scores. One list of what to
+          {' '}
+          <span className="hl">
+            fix first
+          </span>
+          .
         </h1>
-        <p className="[text-wrap:pretty]" style={{ fontSize: 17, color: theme.textSecondary, margin: '0 auto 32px', maxWidth: 620, lineHeight: 1.6 }}>
-          Aeorch checks your website across every dimension that matters in the AI era — from classic SEO to whether ChatGPT can actually find you.
+        <p className="ld" style={{ maxWidth: "640px" }}>
+          Aeorch checks a site the way search engines and AI assistants read it, then puts every issue in order.
         </p>
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link
-            href="/signup"
-            className="flex items-center gap-2"
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
-            onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-            onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-          >
-            Start for free <ArrowRight className="w-4 h-4" />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", paddingTop: "8px" }}>
+          <Link className="b p" href="/signup">
+            Run a free scan
           </Link>
-          <Link
-            href="/pricing"
-            className="transition-colors hover:!border-[#3CD070]"
-            style={{ border: `1px solid ${theme.border}`, color: theme.textPrimary, padding: '14px 26px', borderRadius: 8, fontWeight: 600, fontSize: 15 }}
-          >
-            View pricing
+          <Link className="b" href="/pricing">
+            See pricing
           </Link>
         </div>
       </section>
-
-      {/* 5 Dimensions */}
-      <section style={{ maxWidth: 1080, margin: '0 auto', padding: '20px 24px 100px' }}>
-        <h2 style={{ fontSize: 30, fontWeight: 700, textAlign: 'center', letterSpacing: '-0.01em', margin: '0 0 12px' }}>
-          One audit. Five scores.
-        </h2>
-        <p style={{ textAlign: 'center', color: theme.textSecondary, fontSize: 16, margin: '0 0 48px' }}>
-          Aeorch checks your website across every dimension that matters — from classic SEO to AI discoverability.
+      <section className="w">
+        <p className="mu sm" style={{ paddingBottom: "16px" }}>
+          Example results for clientsite.com
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{ gap: 20 }}>
-          {PILLARS.map(p => (
-            <div key={p.title} style={{ ...card, padding: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ width: 42, height: 42, borderRadius: 10, background: `${p.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <p.icon className="w-5 h-5" style={{ color: p.color }} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 17, marginBottom: 6 }}>{p.title}</div>
-                <p style={{ fontSize: 13.5, color: theme.textSecondary, lineHeight: 1.6, margin: 0 }}>{p.description}</p>
-              </div>
-              <ul style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8, padding: 0, listStyle: 'none' }}>
-                {p.checks.map(check => (
-                  <li key={check} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: theme.textSecondary }}>
-                    <span style={{ width: 5, height: 5, borderRadius: '50%', background: p.color, flexShrink: 0 }} />
-                    {check}
-                  </li>
-                ))}
-              </ul>
+        <article className="g" style={{ padding: "48px 0", borderTop: "1px solid var(--ln)", alignItems: "start" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "460px" }}>
+            <h2 style={{ fontSize: "28px", lineHeight: "34px" }}>
+              SEO
+            </h2>
+            <p className="mu">
+              The basics Google still rewards, and that every other score builds on.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", maxWidth: "320px" }}>
+              <span style={{ flex: "1", height: "10px", borderRadius: "2px", background: "var(--ln)" }}>
+                <span style={{ display: "block", width: "84%", height: "10px", borderRadius: "2px", background: "var(--ac)" }}>
+                </span>
+              </span>
+              <b className="n">
+                84
+              </b>
             </div>
-          ))}
+          </div>
+          {' '}
+          <ul>
+            <li className="r" style={{ borderTop: "0", paddingTop: "4px" }}>
+              <span>
+                Title and meta tags
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Heading structure
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Canonical URLs
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Open Graph tags
+              </span>
+              <span className="k b1">
+                Missing on 4 pages
+              </span>
+            </li>
+          </ul>
+          {' '}
+        </article>
+        <article className="g" style={{ padding: "48px 0", borderTop: "1px solid var(--ln)", alignItems: "start" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "460px" }}>
+            <h2 style={{ fontSize: "28px", lineHeight: "34px" }}>
+              AEO, answer engine optimization
+            </h2>
+            <p className="mu">
+              How easily an assistant such as ChatGPT or Perplexity can lift a direct answer from the page.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", maxWidth: "320px" }}>
+              <span style={{ flex: "1", height: "10px", borderRadius: "2px", background: "var(--ln)" }}>
+                <span style={{ display: "block", width: "72%", height: "10px", borderRadius: "2px", background: "var(--ac)" }}>
+                </span>
+              </span>
+              <b className="n">
+                72
+              </b>
+            </div>
+          </div>
+          {' '}
+          <ul>
+            <li className="r" style={{ borderTop: "0", paddingTop: "4px" }}>
+              <span>
+                FAQPage schema
+              </span>
+              <span className="k b1">
+                Missing on 12 pages
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Question-and-answer headings
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                HowTo markup
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Article schema
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+          </ul>
+          {' '}
+        </article>
+        <article className="g" style={{ padding: "48px 0", borderTop: "1px solid var(--ln)", alignItems: "start" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "460px" }}>
+            <h2 style={{ fontSize: "28px", lineHeight: "34px" }}>
+              GEO, generative engine optimization
+            </h2>
+            <p className="mu">
+              Whether the content gives AI models a reason to trust it and cite it.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", maxWidth: "320px" }}>
+              <span style={{ flex: "1", height: "10px", borderRadius: "2px", background: "var(--ln)" }}>
+                <span style={{ display: "block", width: "61%", height: "10px", borderRadius: "2px", background: "var(--ac)" }}>
+                </span>
+              </span>
+              <b className="n">
+                61
+              </b>
+            </div>
+          </div>
+          {' '}
+          <ul>
+            <li className="r" style={{ borderTop: "0", paddingTop: "4px" }}>
+              <span>
+                Content depth
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Author attribution
+              </span>
+              <span className="k b1">
+                Missing on 9 pages
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                External citations
+              </span>
+              <span className="k b1">
+                Missing on pricing
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Publication dates
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+          </ul>
+          {' '}
+        </article>
+        <article className="g" style={{ padding: "48px 0", borderTop: "1px solid var(--ln)", alignItems: "start" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "460px" }}>
+            <h2 style={{ fontSize: "28px", lineHeight: "34px" }}>
+              AI compatibility
+            </h2>
+            <p className="mu">
+              Whether AI bots can reach the site at all, and what they find when they do.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", maxWidth: "320px" }}>
+              <span style={{ flex: "1", height: "10px", borderRadius: "2px", background: "var(--ln)" }}>
+                <span style={{ display: "block", width: "78%", height: "10px", borderRadius: "2px", background: "var(--ac)" }}>
+                </span>
+              </span>
+              <b className="n">
+                78
+              </b>
+            </div>
+          </div>
+          {' '}
+          <ul>
+            <li className="r" style={{ borderTop: "0", paddingTop: "4px" }}>
+              <span>
+                10+ AI bots checked
+              </span>
+              <span className="k b1">
+                GPTBot blocked
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                robots.txt AI directives
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                llms.txt file
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                ai-plugin.json
+              </span>
+              <span className="k b1">
+                Missing
+              </span>
+            </li>
+          </ul>
+          {' '}
+        </article>
+        <article className="g" style={{ padding: "48px 0", borderTop: "1px solid var(--ln)", alignItems: "start" }}>
+          {' '}
+          <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxWidth: "460px" }}>
+            <h2 style={{ fontSize: "28px", lineHeight: "34px" }}>
+              Authority
+            </h2>
+            <p className="mu">
+              The trust signals that Google and AI engines both use to check who is behind a site.
+            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px", maxWidth: "320px" }}>
+              <span style={{ flex: "1", height: "10px", borderRadius: "2px", background: "var(--ln)" }}>
+                <span style={{ display: "block", width: "66%", height: "10px", borderRadius: "2px", background: "var(--ac)" }}>
+                </span>
+              </span>
+              <b className="n">
+                66
+              </b>
+            </div>
+          </div>
+          {' '}
+          <ul>
+            <li className="r" style={{ borderTop: "0", paddingTop: "4px" }}>
+              <span>
+                About and Contact pages
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                HTTPS on every page
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Social profile links
+              </span>
+              <span className="k g1">
+                Passed
+              </span>
+            </li>
+            <li className="r">
+              <span>
+                Organization schema
+              </span>
+              <span className="k b1">
+                Missing
+              </span>
+            </li>
+          </ul>
+          {' '}
+        </article>
+      </section>
+      <section style={{ background: "var(--sk)", marginTop: "48px" }}>
+        <div className="w sec" style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
+          <h2 style={{ maxWidth: "640px" }}>
+            From findings to a finished client call
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "32px 48px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Ranked fixes
+              </h3>
+              <p className="mu">
+                Every issue is scored by impact and ease, with the points it would add. Start at the top.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Files ready to upload
+              </h3>
+              <p className="mu">
+                Aeorch writes the missing llms.txt and ai-plugin.json files, plus schema and meta-tag snippets for example pages.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Score history
+              </h3>
+              <p className="mu">
+                Monthly re-scans show what moved, and an email tells you when a score drops.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                Competitor comparison
+              </h3>
+              <p className="mu">
+                See a client beside the competitors they name, score by score.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                White-label PDF
+              </h3>
+              <p className="mu">
+                A client-ready report with your logo and your color, and nothing of ours.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              <h3>
+                One dashboard
+              </h3>
+              <p className="mu">
+                Up to 15 client sites in one view, shared with a team of five.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Pricing */}
-      <section style={{ maxWidth: 920, margin: '0 auto', padding: '0 24px 100px' }}>
-        <h2 style={{ fontSize: 30, fontWeight: 700, textAlign: 'center', letterSpacing: '-0.01em', margin: '0 0 12px' }}>
-          Free to start. Powerful from day one.
-        </h2>
-        <p style={{ textAlign: 'center', color: theme.textSecondary, fontSize: 16, margin: '0 auto 48px', maxWidth: 560 }}>
-          Start with 20 free page credits every month. Earn more by referring friends, or connect with us for a custom premium plan.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 24 }}>
-          <div style={{ ...card, border: `2px solid ${SITE_ACCENT}`, padding: 32 }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}>
-              <div>
-                <h3 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>Free</h3>
-                <p style={{ fontSize: 13, color: theme.textSecondary, margin: '4px 0 0' }}>Everything you need to get started</p>
-              </div>
-              <span style={{ fontSize: 11, fontWeight: 600, color: '#121314', background: SITE_ACCENT, padding: '3px 10px', borderRadius: 20, flexShrink: 0 }}>Current plan</span>
-            </div>
-            <div style={{ marginBottom: 20 }}>
-              <span style={{ fontSize: 36, fontWeight: 700 }}>$0</span>
-              <span style={{ fontSize: 13, color: theme.textSecondary, marginLeft: 8 }}>/ month</span>
-            </div>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: '0 0 24px', padding: 0, listStyle: 'none' }}>
-              {FREE_FEATURES.map(f => (
-                <li key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5 }}>
-                  {f.included
-                    ? <Check className="w-4 h-4 flex-shrink-0" style={{ color: SITE_ACCENT }} />
-                    : <X className="w-4 h-4 flex-shrink-0" style={{ color: theme.border }} />}
-                  <span style={{ color: f.included ? theme.textPrimary : theme.textSecondary }}>{f.label}</span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/signup"
-              className="flex items-center justify-center gap-2"
-              style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
-              onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-              onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-            >
-              Get started free <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div style={{ ...card, background: SITE_CTA_BG, border: 'none', padding: 32 }}>
-            <div style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 4px', color: '#F9F9F8' }}>Premium</h3>
-              <p style={{ fontSize: 13, color: '#D7DED9', margin: 0 }}>Custom plans for agencies and power users</p>
-            </div>
-            <div style={{ marginBottom: 20 }}>
-              <span style={{ fontSize: 36, fontWeight: 700, color: '#F9F9F8' }}>Custom</span>
-              <span style={{ fontSize: 13, color: '#D7DED9', marginLeft: 8 }}>pricing</span>
-            </div>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: '0 0 24px', padding: 0, listStyle: 'none' }}>
-              {PREMIUM_FEATURES.map(f => (
-                <li key={f} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13.5, color: '#F9F9F8' }}>
-                  <Check className="w-4 h-4 flex-shrink-0" style={{ color: '#7FB2FF' }} />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/contact"
-              className="flex items-center justify-center gap-2"
-              style={{ background: '#F9F9F8', color: SITE_CTA_BG, padding: '13px', borderRadius: 8, fontWeight: 600, fontSize: 14 }}
-            >
-              Contact for pricing <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: theme.textSecondary, marginTop: 32 }}>
-          💡 Refer a friend and both of you get +20 free page credits. No cap on referrals.{' '}
-          <Link href="/signup" style={{ color: SITE_ACCENT, fontWeight: 600 }}>Start referring →</Link>
-        </p>
-      </section>
-
-      {/* Bottom CTA */}
-      <section style={{ padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: 480, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 26, fontWeight: 700, margin: '0 0 12px' }}>Ready to audit your site?</h2>
-          <p style={{ fontSize: 14, color: theme.textSecondary, margin: '0 0 24px' }}>
-            Free, no credit card required. 20 page credits per month to get you started.
+      <section className="w sec" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "24px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "640px" }}>
+          <h2>
+            Start with 20 free credits a month
+          </h2>
+          <p className="mu">
+            One credit scores one page. Refer a friend and you both get 20 more, with no cap.
           </p>
-          <Link
-            href="/signup"
-            className="flex items-center justify-center gap-2"
-            style={{ background: SITE_CTA_BG, color: '#F9F9F8', padding: '14px 28px', borderRadius: 8, fontWeight: 600, fontSize: 15, width: 'fit-content', margin: '0 auto' }}
-            onMouseEnter={e => (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-            onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-          >
-            Get started free <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
+        <Link className="b p" href="/signup">
+          Sign up free
+        </Link>
       </section>
     </>
   );

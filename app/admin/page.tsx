@@ -109,8 +109,8 @@ function AdminBody() {
         <span style={{ color: theme.textSecondary, fontSize: 13 }} className="hidden sm:inline">|</span>
         <span className="hidden sm:inline" style={{ fontSize: 13, color: theme.textSecondary }}>{currentUser?.email}</span>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Link href="/dashboard" className="transition-colors hover:!text-[#3CD070]" style={{ fontSize: 13, color: theme.textSecondary }}>Dashboard</Link>
-          <button onClick={handleLogout} className="transition-colors hover:!text-[#3CD070]" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: theme.textSecondary, background: 'none', border: 'none', cursor: 'pointer' }}>
+          <Link href="/dashboard" className="transition-colors hover:!text-action" style={{ fontSize: 13, color: theme.textSecondary }}>Dashboard</Link>
+          <button onClick={handleLogout} className="transition-colors hover:!text-action" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: theme.textSecondary, background: 'none', border: 'none', cursor: 'pointer' }}>
             <LogOut className="w-4 h-4" /> Sign out
           </button>
         </div>
@@ -132,7 +132,7 @@ function AdminBody() {
                 onClick={() => setTab(t.id)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 8, fontSize: 13, fontWeight: 500,
-                  border: 'none', cursor: 'pointer', background: active ? '#2A4736' : 'none', color: active ? '#F9F9F8' : theme.textSecondary,
+                  border: 'none', cursor: 'pointer', background: active ? 'var(--action)' : 'none', color: active ? 'var(--on-action)' : theme.textSecondary,
                 }}
               >
                 <Icon className="w-4 h-4" />
@@ -175,11 +175,11 @@ function OverviewTab() {
 
   const cards = [
     { label: 'Total users', value: stats.totalUsers, icon: Users, color: SITE_ACCENT },
-    { label: 'Total scans', value: stats.totalScans, icon: Zap, color: '#B57FE0' },
-    { label: 'Completed scans', value: stats.completedScans, icon: BarChart2, color: '#3CD070' },
-    { label: 'Referrals', value: stats.referralCount, icon: RefreshCw, color: '#D99E32' },
-    { label: 'Credits used', value: stats.totalCreditsUsed, icon: CreditCard, color: '#7FB2FF' },
-    { label: 'Contact messages', value: stats.totalContacts, icon: Mail, color: '#E0533C' },
+    { label: 'Total scans', value: stats.totalScans, icon: Zap, color: 'var(--ink)' },
+    { label: 'Completed scans', value: stats.completedScans, icon: BarChart2, color: 'var(--action)' },
+    { label: 'Referrals', value: stats.referralCount, icon: RefreshCw, color: 'var(--warn)' },
+    { label: 'Credits used', value: stats.totalCreditsUsed, icon: CreditCard, color: 'var(--ink)' },
+    { label: 'Contact messages', value: stats.totalContacts, icon: Mail, color: 'var(--bad)' },
   ];
 
   return (
@@ -188,7 +188,7 @@ function OverviewTab() {
         const Icon = c.icon;
         return (
           <div key={c.label} style={{ border: `1px solid ${theme.border}`, borderRadius: 6, background: theme.card, padding: 22 }}>
-            <div style={{ width: 38, height: 38, borderRadius: 8, background: `${c.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
+            <div style={{ width: 38, height: 38, borderRadius: 8, background: `color-mix(in srgb, ${c.color} 13%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
               <Icon className="w-5 h-5" style={{ color: c.color }} />
             </div>
             <div style={{ fontSize: 26, fontWeight: 700 }}>{c.value.toLocaleString()}</div>
@@ -257,11 +257,11 @@ function UsersTab() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { setPage(1); setQuery(search); } }}
-            className="focus:!border-[#3CD070] focus:!outline-none"
+            className="focus:!border-action focus:!outline-none"
             style={{ width: '100%', boxSizing: 'border-box', background: theme.card, border: `1px solid ${theme.border}`, borderRadius: 8, padding: '10px 12px 10px 36px', fontSize: 13.5, color: theme.textPrimary }}
           />
         </div>
-        <button onClick={() => { setPage(1); setQuery(search); }} style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '10px 18px', borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
+        <button onClick={() => { setPage(1); setQuery(search); }} style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '10px 18px', borderRadius: 8, fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
           Search
         </button>
       </div>
@@ -282,7 +282,7 @@ function UsersTab() {
                       <td style={td}>
                         <div style={{ fontWeight: 600 }}>{u.name}</div>
                         <div style={{ color: theme.textSecondary, fontSize: 11.5 }}>{u.email}</div>
-                        {u.isAdmin && <span style={{ fontSize: 10.5, fontWeight: 600, color: SITE_ACCENT, background: '#3CD07022', padding: '1px 7px', borderRadius: 20 }}>admin</span>}
+                        {u.isAdmin && <span style={{ fontSize: 10.5, fontWeight: 600, color: SITE_ACCENT, background: 'color-mix(in srgb, var(--action) 13%, transparent)', padding: '1px 7px', borderRadius: 20 }}>admin</span>}
                       </td>
                       <td style={td}>
                         <select
@@ -304,7 +304,7 @@ function UsersTab() {
                             <CreditCard className="w-3.5 h-3.5" />
                           </button>
                           {!u.isAdmin && (
-                            <button onClick={() => handleDeleteUser(u)} title="Delete user" style={{ padding: 6, borderRadius: 6, border: '1px solid #E0533C55', background: 'none', color: '#E0533C', cursor: 'pointer' }}>
+                            <button onClick={() => handleDeleteUser(u)} title="Delete user" style={{ padding: 6, borderRadius: 6, border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', background: 'none', color: 'var(--bad)', cursor: 'pointer' }}>
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           )}
@@ -331,7 +331,7 @@ function UsersTab() {
                 placeholder="e.g. 20 or -10"
                 value={creditAmt}
                 onChange={e => setCreditAmt(e.target.value)}
-                className="focus:!border-[#3CD070] focus:!outline-none"
+                className="focus:!border-action focus:!outline-none"
                 style={{ width: '100%', boxSizing: 'border-box', background: theme.bg, border: `1px solid ${theme.border}`, borderRadius: 6, padding: '10px 12px', fontSize: 14, color: theme.textPrimary }}
               />
             </div>
@@ -341,11 +341,11 @@ function UsersTab() {
                 placeholder="e.g. Compensation for failed scan"
                 value={creditReason}
                 onChange={e => setCreditReason(e.target.value)}
-                className="focus:!border-[#3CD070] focus:!outline-none"
+                className="focus:!border-action focus:!outline-none"
                 style={{ width: '100%', boxSizing: 'border-box', background: theme.bg, border: `1px solid ${theme.border}`, borderRadius: 6, padding: '10px 12px', fontSize: 14, color: theme.textPrimary }}
               />
             </div>
-            <button onClick={handleCreditSave} disabled={saving} style={{ background: '#2A4736', color: '#F9F9F8', border: 'none', padding: '12px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
+            <button onClick={handleCreditSave} disabled={saving} style={{ background: 'var(--action)', color: 'var(--on-action)', border: 'none', padding: '12px', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
               {saving ? 'Saving…' : 'Apply'}
             </button>
           </div>
@@ -367,7 +367,7 @@ function ScansTab() {
     adminApi.listScans(page).then(r => setData(r.data.data));
   }, [page]);
 
-  const statusColor: Record<string, string> = { queued: theme.textSecondary, running: '#D99E32', completed: '#3CD070', failed: '#E0533C' };
+  const statusColor: Record<string, string> = { queued: theme.textSecondary, running: 'var(--warn)', completed: 'var(--good)', failed: 'var(--bad)' };
   const th: React.CSSProperties = { padding: '10px 14px', fontWeight: 600, fontSize: 12, color: theme.textSecondary, textAlign: 'left' };
   const td: React.CSSProperties = { padding: '10px 14px', fontSize: 13 };
 
@@ -395,13 +395,13 @@ function ScansTab() {
                         </div>
                       ) : <span style={{ color: theme.textSecondary }}>—</span>}
                     </td>
-                    <td style={td}><span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `${c}22`, color: c, textTransform: 'capitalize' }}>{s.status}</span></td>
+                    <td style={td}><span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: `color-mix(in srgb, ${c} 13%, transparent)`, color: c, textTransform: 'capitalize' }}>{s.status}</span></td>
                     <td style={{ ...td, fontWeight: 600 }}>{s.finalScore !== undefined ? `${s.finalScore}/100` : '—'}</td>
                     <td style={{ ...td, color: theme.textSecondary }}>{s.creditsUsed ?? '—'}</td>
                     <td style={{ ...td, color: theme.textSecondary, fontSize: 11.5 }}>{new Date(s.createdAt).toLocaleDateString()}</td>
                     <td style={td}>
                       {s.status === 'completed' && (
-                        <Link href={`/report/${s._id}`} target="_blank" className="transition-colors hover:!text-[#5ddb8c]" style={{ color: SITE_ACCENT, fontSize: 12 }}>View →</Link>
+                        <Link href={`/report/${s._id}`} target="_blank" className="transition-colors hover:!text-[var(--action)]" style={{ color: SITE_ACCENT, fontSize: 12 }}>View →</Link>
                       )}
                     </td>
                   </tr>
@@ -462,7 +462,7 @@ function ContactsTab() {
                     <td style={{ ...td, color: theme.textSecondary, maxWidth: 240, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.message}</td>
                     <td style={{ ...td, color: theme.textSecondary, fontSize: 11.5 }}>{new Date(c.createdAt).toLocaleDateString()}</td>
                     <td style={td}>
-                      <button onClick={e => { e.stopPropagation(); handleDelete(c._id); }} style={{ padding: 6, borderRadius: 6, border: '1px solid #E0533C55', background: 'none', color: '#E0533C', cursor: 'pointer' }}>
+                      <button onClick={e => { e.stopPropagation(); handleDelete(c._id); }} style={{ padding: 6, borderRadius: 6, border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', background: 'none', color: 'var(--bad)', cursor: 'pointer' }}>
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </td>
@@ -519,7 +519,7 @@ function RevenueTab() {
 
 // ─── Logs Tab (dummy — no activity-log backend yet) ───────────────────────────
 
-const LOG_KIND_COLOR: Record<string, string> = { billing: '#3CD070', auth: '#7FB2FF', system: '#D99E32', account: '#B57FE0' };
+const LOG_KIND_COLOR: Record<string, string> = { billing: 'var(--ink)', auth: 'var(--ink)', system: 'var(--warn)', account: 'var(--ink)' };
 const SAMPLE_LOGS = [
   { time: '—', kind: 'system', message: 'Activity log not connected yet — this feed will show billing, auth, account and system events.' },
 ];
@@ -535,7 +535,7 @@ function LogsTab() {
         {SAMPLE_LOGS.map((log, i) => (
           <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 92px 1fr', padding: '12px 16px', borderBottom: i < SAMPLE_LOGS.length - 1 ? `1px solid ${theme.border}` : undefined, fontSize: 12.5, alignItems: 'center', gap: 8 }}>
             <span style={{ color: theme.textSecondary, fontVariantNumeric: 'tabular-nums' }}>{log.time}</span>
-            <span style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', color: LOG_KIND_COLOR[log.kind], background: `${LOG_KIND_COLOR[log.kind]}22`, padding: '2px 8px', borderRadius: 20, width: 'fit-content' }}>
+            <span style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', color: LOG_KIND_COLOR[log.kind], background: `color-mix(in srgb, ${LOG_KIND_COLOR[log.kind]} 13%, transparent)`, padding: '2px 8px', borderRadius: 20, width: 'fit-content' }}>
               {log.kind}
             </span>
             <span>{log.message}</span>
@@ -582,7 +582,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
       <div onClick={e => e.stopPropagation()} style={{ border: `1px solid ${theme.border}`, background: theme.card, borderRadius: 8, padding: 24, width: '100%', maxWidth: 420 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
           <h3 style={{ fontWeight: 700, fontSize: 15, margin: 0 }}>{title}</h3>
-          <button onClick={onClose} className="transition-colors hover:!text-[#3CD070]" style={{ color: theme.textSecondary, background: 'none', border: 'none', fontSize: 20, lineHeight: 1, cursor: 'pointer' }}>&times;</button>
+          <button onClick={onClose} className="transition-colors hover:!text-action" style={{ color: theme.textSecondary, background: 'none', border: 'none', fontSize: 20, lineHeight: 1, cursor: 'pointer' }}>&times;</button>
         </div>
         {children}
       </div>
