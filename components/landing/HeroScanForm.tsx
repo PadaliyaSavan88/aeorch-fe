@@ -6,7 +6,7 @@ import { isLoggedIn } from '@/lib/auth';
 
 /**
  * Home hero form. Sends the address into the real scan flow: straight to /scan when signed in,
- * otherwise through sign-up, which forwards to /scan with the same address.
+ * otherwise to the free one-page scan, which needs no account.
  */
 export default function HeroScanForm() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function HeroScanForm() {
     e.preventDefault();
     const address = url.trim();
     const query = address ? `?url=${encodeURIComponent(address)}` : '';
-    router.push(isLoggedIn() ? `/scan${query}` : `/signup${query}`);
+    router.push(isLoggedIn() ? `/scan${query}` : `/free-scan${query}`);
   }
 
   return (

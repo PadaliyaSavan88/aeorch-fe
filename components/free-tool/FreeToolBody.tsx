@@ -175,6 +175,11 @@ export default function FreeToolBody() {
           <div>
             <h2 style={{ overflowWrap: 'anywhere' }}>Results for {host}</h2>
             {!result && <p className="mu">Example result</p>}
+            {result && (
+              <p>
+                <Link href={`/free-scan?url=${encodeURIComponent(host)}`}>See this page&apos;s five scores and top fixes, no signup</Link>
+              </p>
+            )}
           </div>
           <div className="g" style={{ alignItems: 'start' }}>
             <div className="cd" style={{ padding: '12px 24px' }}>
