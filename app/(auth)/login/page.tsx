@@ -3,161 +3,50 @@
 import { useState, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Eye, EyeOff } from 'lucide-react';
 import { authApi } from '@/lib/api';
 import { saveTokens } from '@/lib/auth';
-import SiteThemeProvider, { useSiteTheme } from '@/components/site/SiteThemeProvider';
-import { SITE_ACCENT, SITE_CTA_BG, SITE_CTA_BG_HOVER } from '@/lib/siteTheme';
-import Logo from '@/components/site/Logo';
+import AuthShell, { AuthField, AuthFailure, GoogleButton } from '@/components/auth/AuthShell';
 
-const GOOGLE_AUTH_URL = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
-
-function LoginForm() {
-  const { theme, themeName, toggleTheme } = useSiteTheme();
+export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPw, setShowPw] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [failure, setFailure] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setError('');
+    setFailure('');
+    const next: typeof errors = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = 'Enter the email you signed up with.';
+    if (!password) next.password = 'Enter your password.';
+    setErrors(next);
+    if (next.email || next.password) return;
     setLoading(true);
     try {
-      const { data: body } = await authApi.login(email, password);
+      const { data: body } = await authApi.login(email.trim(), password);
       saveTokens(body.data.accessToken, body.data.refreshToken);
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Invalid email or password.');
-    } finally {
+      const status = err.response?.status;
+      setFailure(status === 401 || status === 400
+        ? "That email and password don't match. Try again."
+        : err.response?.data?.message || "You weren't logged in. Check your connection and try again.");
       setLoading(false);
     }
   }
 
-  const inputStyle: React.CSSProperties = {
-    width: '100%', boxSizing: 'border-box', background: theme.card, border: `1px solid ${theme.border}`,
-    borderRadius: 8, padding: '12px 14px', fontSize: 14, color: theme.textPrimary, marginBottom: 16,
-    transition: 'border-color 150ms ease', fontFamily: 'inherit',
-  };
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <header style={{ padding: '20px 48px', borderBottom: `1px solid ${theme.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, width: 'fit-content' }}>
-          <Logo height={26} />
-        </Link>
-        <button
-          onClick={toggleTheme}
-          className="transition-colors hover:!border-action hover:!text-action focus:outline focus:outline-2 focus:outline-action focus:outline-offset-2"
-          style={{ background: 'none', border: `1px solid ${theme.border}`, color: theme.textSecondary, padding: '7px 12px', borderRadius: 20, fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}
-        >
-          {themeName === 'dark' ? 'Light mode' : 'Dark mode'}
-        </button>
-      </header>
-
-      <div style={{ maxWidth: 400, width: '100%', margin: '0 auto', padding: '96px 24px', flex: 1 }}>
-        <h1 style={{ fontSize: 26, fontWeight: 700, margin: '0 0 8px', letterSpacing: '-0.01em' }}>Log in to Aeorch</h1>
-        <p style={{ fontSize: 14, color: theme.textSecondary, margin: '0 0 32px' }}>Welcome back, pick up where you left off.</p>
-
-        {error && (
-          <div style={{ marginBottom: 20, padding: '12px 14px', borderRadius: 8, background: 'var(--bad-soft)', border: '1px solid color-mix(in srgb, var(--bad) 33%, transparent)', fontSize: 13.5, color: 'var(--bad)' }}>
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            placeholder="you@youragency.com"
-            required
-            autoComplete="email"
-            className="focus:!border-action focus:!outline-none"
-            style={inputStyle}
-          />
-
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: theme.textSecondary, marginBottom: 6 }}>Password</label>
-          <div style={{ position: 'relative' }}>
-            <input
-              type={showPw ? 'text' : 'password'}
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              autoComplete="current-password"
-              className="focus:!border-action focus:!outline-none"
-              style={{ ...inputStyle, marginBottom: 24, paddingRight: 40 }}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPw(s => !s)}
-              style={{ position: 'absolute', right: 12, top: 12, background: 'none', border: 'none', color: theme.textSecondary, cursor: 'pointer', padding: 0 }}
-            >
-              {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              display: 'block', width: '100%', textAlign: 'center', background: SITE_CTA_BG, color: 'var(--on-action)',
-              padding: '13px 24px', borderRadius: 8, fontWeight: 600, fontSize: 15, marginBottom: 20,
-              border: 'none', cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'inherit',
-            }}
-            onMouseEnter={e => !loading && (e.currentTarget.style.background = SITE_CTA_BG_HOVER)}
-            onMouseLeave={e => (e.currentTarget.style.background = SITE_CTA_BG)}
-          >
-            {loading ? 'Signing in…' : 'Log in'}
-          </button>
-        </form>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 20px' }}>
-          <div style={{ flex: 1, height: 1, background: theme.border }} />
-          <span style={{ fontSize: 12, color: theme.textSecondary }}>or continue with</span>
-          <div style={{ flex: 1, height: 1, background: theme.border }} />
-        </div>
-
-        <a
-          href={GOOGLE_AUTH_URL}
-          className="transition-colors hover:!border-action"
-          style={{
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: '100%', boxSizing: 'border-box',
-            border: `1px solid ${theme.border}`, borderRadius: 8, padding: '12px 14px', fontSize: 14, fontWeight: 600,
-            color: theme.textPrimary, marginBottom: 20,
-          }}
-        >
-          <GoogleIcon />
-          Continue with Google
-        </a>
-
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: theme.textSecondary, margin: 0 }}>
-          Don&apos;t have an account? <Link href="/signup" style={{ color: SITE_ACCENT }}>Sign up</Link>
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <SiteThemeProvider>
-      <LoginForm />
-    </SiteThemeProvider>
-  );
-}
-
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden>
-      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-    </svg>
+    <AuthShell title="Log in" intro="Welcome back. Pick up where you left off.">
+      <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <AuthFailure message={failure} />
+        <AuthField id="le" label="Email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} error={errors.email} />
+        <AuthField id="lp" label="Password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} error={errors.password} />
+        <button className="b p" type="submit" disabled={loading}>{loading ? 'Logging in' : 'Log in'}</button>
+      </form>
+      <GoogleButton />
+      <p>New to Aeorch? <Link href="/signup" style={{ fontWeight: 600 }}>Sign up free</Link></p>
+    </AuthShell>
   );
 }

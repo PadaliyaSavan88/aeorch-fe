@@ -6,6 +6,9 @@
 
 - [https://aeorch.com/](https://aeorch.com/): Aeorch — free SEO, AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), Authority and AI Compatibility audit tool.
 - [https://aeorch.com/scan](https://aeorch.com/scan): Run a free audit of any website across SEO, AEO, GEO, Authority and AI Compatibility, with a scored report and fix recommendations.
+- [https://aeorch.com/free-scan](https://aeorch.com/free-scan): Free AEO and GEO checker: scores one page across SEO, AEO, GEO, AI compatibility and authority, with the top three fixes. No signup.
+- [https://aeorch.com/free-tool](https://aeorch.com/free-tool): Free llms.txt and ai-plugin.json generator that also checks whether AI crawlers can reach a site. No login.
+- [https://aeorch.com/pricing](https://aeorch.com/pricing): Free, Starter and Agency plans, with what each one includes.
 - [https://aeorch.com/features](https://aeorch.com/features): Overview of what Aeorch checks: structured data, AI crawler access, sitemap health, authority signals, and more.
 - [https://aeorch.com/about](https://aeorch.com/about): About Aeorch and why AI-era search visibility requires more than traditional SEO.
 - [https://aeorch.com/contact](https://aeorch.com/contact): Contact Aeorch for support, partnerships, or higher scan volume.

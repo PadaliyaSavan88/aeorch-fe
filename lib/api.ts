@@ -165,4 +165,6 @@ export const contactApi = {
 
 export const toolsApi = {
   llmTxtCheck: (url: string) => api.post('/tools/llm-txt-check', { url }),
+
+  pageScan: (url: string) => api.post('/tools/page-scan', { url }),
 };

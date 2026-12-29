@@ -19,6 +19,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://aeorch.com';
 const STATIC_PAGES = [
   { url: `${SITE_URL}/`, summary: 'Aeorch — free SEO, AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), Authority and AI Compatibility audit tool.' },
   { url: `${SITE_URL}/scan`, summary: 'Run a free audit of any website across SEO, AEO, GEO, Authority and AI Compatibility, with a scored report and fix recommendations.' },
+  { url: `${SITE_URL}/free-scan`, summary: 'Free AEO and GEO checker: scores one page across SEO, AEO, GEO, AI compatibility and authority, with the top three fixes. No signup.' },
+  { url: `${SITE_URL}/free-tool`, summary: 'Free llms.txt and ai-plugin.json generator that also checks whether AI crawlers can reach a site. No login.' },
+  { url: `${SITE_URL}/pricing`, summary: 'Free, Starter and Agency plans, with what each one includes.' },
   { url: `${SITE_URL}/features`, summary: 'Overview of what Aeorch checks: structured data, AI crawler access, sitemap health, authority signals, and more.' },
   { url: `${SITE_URL}/about`, summary: 'About Aeorch and why AI-era search visibility requires more than traditional SEO.' },
   { url: `${SITE_URL}/contact`, summary: 'Contact Aeorch for support, partnerships, or higher scan volume.' },
