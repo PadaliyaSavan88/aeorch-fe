@@ -29,7 +29,11 @@ jobs:
     steps:
       - name: Pull latest main
         working-directory: /home/heisenberg/project/aeoarch/aeorch-fe
-        run: git pull origin main
+        # The build rewrites public/llms.txt, which is tracked. Drop the server's
+        # generated copy first, or the pull aborts whenever that file changed.
+        run: |
+          git checkout -- public/llms.txt
+          git pull origin main
 
       - name: Install dependencies
         working-directory: /home/heisenberg/project/aeoarch/aeorch-fe
