@@ -6,6 +6,9 @@
 
 - [https://aeorch.com/](https://aeorch.com/): Aeorch — free SEO, AEO (Answer Engine Optimization), GEO (Generative Engine Optimization), Authority and AI Compatibility audit tool.
 - [https://aeorch.com/scan](https://aeorch.com/scan): Run a free audit of any website across SEO, AEO, GEO, Authority and AI Compatibility, with a scored report and fix recommendations.
+- [https://aeorch.com/free-scan](https://aeorch.com/free-scan): Free AEO and GEO checker: scores one page across SEO, AEO, GEO, AI compatibility and authority, with the top three fixes. No signup.
+- [https://aeorch.com/free-tool](https://aeorch.com/free-tool): Free llms.txt and ai-plugin.json generator that also checks whether AI crawlers can reach a site. No login.
+- [https://aeorch.com/pricing](https://aeorch.com/pricing): Free, Starter and Agency plans, with what each one includes.
 - [https://aeorch.com/features](https://aeorch.com/features): Overview of what Aeorch checks: structured data, AI crawler access, sitemap health, authority signals, and more.
 - [https://aeorch.com/about](https://aeorch.com/about): About Aeorch and why AI-era search visibility requires more than traditional SEO.
 - [https://aeorch.com/contact](https://aeorch.com/contact): Contact Aeorch for support, partnerships, or higher scan volume.
@@ -14,7 +17,7 @@
 
 ### AEO
 
-- [AEOChecker.ai Alternative for Agencies: Aeorch vs AEO Checker](https://aeorch.com/blog/aeochecker-alternative): Aeorch vs AEOChecker.ai for agencies: prompt monitoring versus site audits, competitor comparison, white-label PDFs and cost per client, with a use-both option.
+- [AEOChecker.ai Alternative for Agencies: Aeorch vs AEOChecker](https://aeorch.com/blog/aeochecker-alternative): Aeorch vs AEOChecker.ai for agencies: prompt monitoring versus site audits, competitor comparison, white-label PDFs and cost per client.
 - [Best AEO Tools for Agencies in 2026 (Compared)](https://aeorch.com/blog/best-aeo-tools-for-agencies): The best AEO tools for agencies in 2026, compared on multi-client scale, competitor benchmarking, white-label reporting, fix guidance and price per client.
 - [The Agency's Guide to Explaining AEO/GEO Scores to Clients](https://aeorch.com/blog/explaining-aeo-geo-scores-to-clients): How to explain AEO and GEO scores to non-technical clients without jargon, using analogies and a fixed structure that survives every monthly call.
 - [How to Price an AEO Retainer for Clients](https://aeorch.com/blog/aeo-retainer-pricing-guide): How agencies structure and price an AEO and GEO retainer as a standalone service or an add-on to existing SEO work, with real pricing anchors.

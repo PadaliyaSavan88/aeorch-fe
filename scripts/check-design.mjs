@@ -21,7 +21,7 @@ const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/
 const OUT = 'e2e-results/design';
 
 const ALL_ROUTES = [
-  '/', '/features', '/pricing', '/free-tool', '/blog', '/blog/explaining-aeo-geo-scores-to-clients',
+  '/', '/features', '/pricing', '/free-tool', '/free-scan', '/blog', '/blog/explaining-aeo-geo-scores-to-clients',
   '/about', '/contact', '/privacy', '/login', '/signup', '/scan',
   '/dashboard', '/agency', '/agency/competitors', '/agency/export', '/agency/settings', '/agency/billing',
   '/onboarding', '/admin',
