@@ -14,7 +14,7 @@
 
 ### AEO
 
-- [Free AEO Audit Template for Agencies (47 Checks)](https://aeorch.com/blog/aeo-audit-template): Download a free AEO audit template with 47 checks across SEO, AEO, GEO, Authority and AI Compatibility. Opens in Google Sheets or Excel.
+- [Free AEO Audit Checklist and Template (47 Checks)](https://aeorch.com/blog/aeo-audit-template): A free AEO audit checklist with 47 checks across SEO, AEO, GEO, Authority and AI Compatibility. Download the template for Google Sheets or Excel.
 - [AEOChecker.ai Alternative for Agencies: Aeorch vs AEOChecker](https://aeorch.com/blog/aeochecker-alternative): Aeorch vs AEOChecker.ai for agencies: prompt monitoring versus site audits, competitor comparison, white-label PDFs and cost per client.
 - [Best AEO Tools for Agencies in 2026 (Compared)](https://aeorch.com/blog/best-aeo-tools-for-agencies): The best AEO tools for agencies in 2026, compared on multi-client scale, competitor benchmarking, white-label reporting, fix guidance and price per client.
 - [The Agency's Guide to Explaining AEO/GEO Scores to Clients](https://aeorch.com/blog/explaining-aeo-geo-scores-to-clients): How to explain AEO and GEO scores to non-technical clients without jargon, using analogies and a fixed structure that survives every monthly call.

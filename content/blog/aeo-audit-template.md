@@ -1,12 +1,12 @@
 ---
-title: "Free AEO Audit Template for Agencies (47 Checks)"
-description: "Download a free AEO audit template with 47 checks across SEO, AEO, GEO, Authority and AI Compatibility. Opens in Google Sheets or Excel."
-publishedAt: "2026-10-08"
+title: "Free AEO Audit Checklist and Template (47 Checks)"
+description: "A free AEO audit checklist with 47 checks across SEO, AEO, GEO, Authority and AI Compatibility. Download the template for Google Sheets or Excel."
+publishedAt: "2027-01-05"
 author: "Aeorch Team"
 category: "AEO"
 keywords:
-  - "aeo audit template"
   - "aeo audit checklist"
+  - "aeo audit template"
   - "ai search audit spreadsheet"
   - "geo audit template"
   - "llms.txt audit"
@@ -23,7 +23,7 @@ faq:
     answer: "Start with the High priority rows: AI crawler access in robots.txt, HTTPS, llms.txt, FAQPage structured data, thin pages, and whether key content renders without JavaScript. A blocked crawler or missing page content stops everything else from mattering."
 ---
 
-This free AEO audit template is a 47-check spreadsheet that shows whether a client's site is ready to be found, read and quoted by AI answer engines. The checks are grouped into the same five categories Aeorch scores: SEO, AEO, GEO, Authority and AI Compatibility. Each check has a manual verification step, a priority and a result column.
+This free AEO audit checklist is a 47-check spreadsheet template that shows whether a client's site is ready to be found, read and quoted by AI answer engines. The checks are grouped into the same five categories Aeorch scores: SEO, AEO, GEO, Authority and AI Compatibility. Each check has a manual verification step, a priority and a result column.
 
 **[Download the AEO audit template (CSV, 47 checks)](/templates/aeo-audit-template.csv)**
 

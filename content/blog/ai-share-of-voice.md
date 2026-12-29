@@ -1,7 +1,7 @@
 ---
 title: "AI Share of Voice: How to Measure Competitors in AI Search"
 description: "AI share of voice is the percentage of AI answers that mention your brand versus competitors. Here is the formula and a manual method for agencies."
-publishedAt: "2026-10-08"
+publishedAt: "2027-01-05"
 author: "Aeorch Team"
 category: "GEO"
 keywords:
