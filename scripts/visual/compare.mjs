@@ -7,7 +7,7 @@
 //   band and the page height are compared.
 //
 // Usage: BASE_URL=http://localhost:3000 node scripts/visual/compare.mjs [page ...]
-// Env: THRESHOLD (share of differing pixels beyond ALLOW_ROWS, default 0.01), WIDTHS, THEMES.
+// Env: THRESHOLD (share of differing pixels beyond ALLOW_ROWS, default 0.01), ALLOW_ROWS (default 0), WIDTHS, THEMES.
 // Output: e2e-results/visual/<page>-<theme>-<width>.{actual,diff}.png and a summary.
 
 import puppeteer from 'puppeteer';
@@ -25,9 +25,9 @@ const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : 
 const THEMES = process.env.THEMES ? process.env.THEMES.split(',') : ALL_THEMES;
 const CHANNEL_TOLERANCE = 40; // per-pixel sum of channel deltas below this counts as equal (antialiasing)
 const BAND = { header: 90, footer: 260 };
-// The footer leaves out the designs' Terms link until the terms are published (one 34px row).
-// That known difference is allowed for in rows, so short pages aren't failed by it.
-const ALLOW_ROWS = Number(process.env.ALLOW_ROWS || 40);
+// Agreed departures from the design (such as the unpublished terms) are removed from the
+// references themselves (pages.mjs "omit"), so no rows are allowed for by default.
+const ALLOW_ROWS = Number(process.env.ALLOW_ROWS || 0);
 
 async function raw(file) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });

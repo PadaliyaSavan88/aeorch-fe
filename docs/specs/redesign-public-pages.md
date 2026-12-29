@@ -131,6 +131,15 @@ Where a design shows content the site generates for real (blog posts, article bo
 - Rewriting blog post content or changing any post's frontmatter.
 - Changing Privacy wording.
 
+## Step 4: sign-in screens and the missing page
+
+Log in, Sign up and the missing page (404) follow the same method: the mockups' markup on the ported stylesheet, compared pixel for pixel by the visual check.
+
+- Log in and Sign up keep their behaviour: email and password, Google sign-in, the referral code from `?ref=` (shown as a notice, since the design has no state for it) and the scan address from `?url=`. Errors show next to each field, and a failed request shows one message above the form.
+- Sign up says "you agree to our privacy policy" without the terms, and Log in has no "Forgot password?" link: password reset needs a backend that can send email, which does not exist yet. The Forgot password and New password screens wait for that decision.
+- The missing page uses the public header and footer and is not indexed.
+- Agreed departures from the design are removed from the reference screenshots themselves (the Terms links, the reset link), so the visual check allows no rows by default and short pages compare exactly. Reference pages fill the window, as the site's pages do.
+
 ## Further Notes
 
 - The designs' "Example" panels use sample sites (clientsite.com, competitor-a.com). They stay sample data, clearly labelled, never presented as a real client.
